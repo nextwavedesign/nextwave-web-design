@@ -4,8 +4,8 @@ import Photo from '../components/Photo.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Faqs from '../components/Faqs.astro';
 import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, TABS, FEATURES } from '../config';
-const desc = `${BIZ.NAME} offers ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
+import { BIZ, CITYST, TABS, FEATURES, TRADES } from '../config';
+const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
 ---
 <Base title="Home" description={desc} home faqSchema>
   <div class="hero">
@@ -60,8 +60,8 @@ const desc = `${BIZ.NAME} offers ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and n
 
   <section>
     <div class="wrap">
-      <p class="eyebrow">The {BIZ.SHORT} difference</p>
-      <h2>Detail-driven, reliable and easy to work with</h2>
+      <p class="eyebrow">Why {BIZ.SHORT}</p>
+      <h2>Web design built to bring in local customers</h2>
       <div class="feat">{FEATURES.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
@@ -71,6 +71,15 @@ const desc = `${BIZ.NAME} offers ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and n
       <p class="eyebrow">What we do</p>
       <h2>What we offer</h2>
       <ServiceCards />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Who we serve</p>
+      <h2>Web design for Sacramento contractors and local trades</h2>
+      <ul class="chips">{TRADES.map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
+      <p class="muted" style="margin-top:1rem">We also build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
     </div>
   </section>
 

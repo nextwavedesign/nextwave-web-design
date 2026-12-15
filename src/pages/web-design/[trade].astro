@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CityChips from '../../components/CityChips.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, CITYST, TRADES } from '../../config';
+
+export function getStaticPaths() {
+  return TRADES.map((t) => ({ params: { trade: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const first = t.services[0].toLowerCase();
+---
+<Base title={`${t.kw} Website Design in ${BIZ.CITY}`} description={`${t.kw} website design and local SEO in ${CITYST} from ${BIZ.NAME}. Pages for ${first} and every service you offer. Call ${BIZ.PHONE} for a free quote.`}>
+  <PageHead eyebrow={`For ${t.n.toLowerCase()}`} title={`${t.kw} website design in ${BIZ.CITY}`} text={`Websites and local SEO that help ${BIZ.CITY} customers find and call your ${t.kw.toLowerCase()} business.`} crumbs={[['Who we serve', '/web-design/'], [t.n, `/web-design/${t.id}/`]]} />
+  <section>
+    <div class="wrap">
+      <p class="muted" style="max-width:44rem">{t.note} NextWave builds {t.kw.toLowerCase()} websites with a page for each service and each city you cover, a tap-to-call button and a quote form, so customers searching for {first} in {BIZ.CITY} can find you and reach you fast.</p>
+      <h2 style="margin-top:2rem">Pages we build for your business</h2>
+      <ul class="ck-list">{t.services.map((s) => <li>{s}</li>)}</ul>
+      <h2 style="margin-top:2rem">Searches your customers make</h2>
+      <ul class="ck-list">{t.services.slice(0, 3).map((s) => <li>{s.toLowerCase()} {BIZ.CITY.toLowerCase()}</li>)}</ul>
+      <p class="muted">We aim to help you show up for searches like these and the same searches in nearby cities.</p>
+      <p><a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent('Website design')}`}>Get a free quote</a></p>
+      <h2 style="margin-top:2rem">Cities we build for</h2>
+      <CityChips />
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -10,11 +10,11 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props;
 ---
-<Base title={`${BIZ.SERVICE} in ${c}, ${BIZ.ST}`} description={`${BIZ.NAME} provides ${BIZ.SERVICE.toLowerCase()} in ${c}, ${BIZ.ST}. Call ${BIZ.PHONE} for a free estimate.`}>
-  <PageHead eyebrow="Service area" title={`${c} services`} text={`Websites for ${c} service businesses.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
+<Base title={`${BIZ.SERVICE} in ${c}`} description={`${BIZ.NAME} provides ${BIZ.SERVICE} for contractors and local businesses in ${c}, ${BIZ.ST}. Call ${BIZ.PHONE} for a free quote.`}>
+  <PageHead eyebrow="Service area" title={`Web design in ${c}`} text={`Websites, local SEO and AI tools for ${c} contractors and service businesses.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
   <section>
     <div class="wrap">
-      <p class="muted" style="max-width:42rem">We build websites for local service businesses in {c}. Request a free quote and tell us what you do and where you work.</p>
+      <p class="muted" style="max-width:42rem">NextWave builds websites for contractors and local service businesses in {c}: roofers, plumbers, HVAC companies, electricians and more. Each site gets a page for every service you offer, local SEO and a quick way for {c} customers to call or request a quote.</p>
       <a class="btn" href={`/get-free-estimate/?city=${encodeURIComponent(c)}`}>Get a free estimate in {c}</a>
     </div>
   </section>

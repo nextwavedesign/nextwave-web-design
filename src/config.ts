@@ -15,16 +15,18 @@ export const BIZ = {
   ST: 'CA',
   URL: 'https://www.nextwavedesign.test', // PLACEHOLDER until the real domain is connected
   SCHEMA_TYPE: 'ProfessionalService', // LocalBusiness, HouseCleaning, Plumber, HomeAndConstructionBusiness...
-  SERVICE: 'Local Business Websites', // used in page titles
+  SERVICE: 'Web Design and Local SEO', // used in page titles
+  HOME_TITLE: 'Sacramento Web Design and SEO for Contractors | NextWave', // home page title (about 60 characters)
+  HOME_DESC: 'NextWave Web Design builds websites, local SEO and AI automation for Sacramento contractors: roofers, plumbers, HVAC, electricians and more. Call (916) 813-7550.',
   TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Serving Sacramento and nearby cities.',
-  EYEBROW: 'Websites and AI automation',
+  EYEBROW: 'Sacramento web design and local SEO',
   HEADLINE: 'Grow your business with websites and AI automation.',
-  SUB: 'Get more customers, improve your online visibility and automate your business with modern technology. Built for Sacramento-area service businesses.',
+  SUB: 'NextWave is a Sacramento web design company. We build websites, local SEO and AI automation for roofers, plumbers, HVAC companies, electricians and other local service businesses, so more customers find you and call.',
   STD_H: 'Your business deserves to be seen',
   STD_P: 'Every site starts from a proven structure: clear services, a page for each city you serve, a tap-to-call button and a simple way to request a quote. We fill it with your details, your photos and your words.',
   ABOUT:
-    'NextWave Web Design is a locally owned Sacramento web design company. We build websites, Google listings, review systems and AI tools for roofers, plumbers, electricians, HVAC companies, painters, landscapers and other local businesses. You work directly with the people building it.',
-  SERVICES_SUB: 'Websites, local search, reviews, AI automation and social media for local businesses.',
+    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build contractor websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for roofers, plumbers, electricians, HVAC companies, painters, landscapers and other local businesses in Sacramento, Roseville, Elk Grove, Folsom and nearby cities. You work directly with the people building it.',
+  SERVICES_SUB: 'Website design, local SEO, Google reviews, AI chatbots and social media management for Sacramento contractors and local businesses.',
   HOURS: [['Every day', 'Open 24/7']],
   HOURS_SHORT: 'Open 24/7', // shown in the top bar
   SCHEMA_HOURS: 'Mo-Su 00:00-23:59', // for Google; leave '' if not 24/7
@@ -59,10 +61,10 @@ export interface Service {
 }
 
 export const SERVICES: Service[] = [
-  { id: 'website-design', n: 'Professional Website Design', s: 'Custom, mobile-friendly websites with hosting, maintenance and contact forms.', cta: 'Get a website quote', v: 'Website design', d: 'A clean, fast website built for local service businesses: clear services, your photos, a tap-to-call button and a simple way to request a quote. We can also host it and keep it updated.', l: ['Custom professional website', 'Mobile-friendly design', 'Website hosting and maintenance', 'Local SEO optimization', 'Service pages and landing pages', 'Contact forms and lead capture'], photo: 'd' },
-  { id: 'google-business-local-seo', n: 'Google Business and Local SEO', s: 'Be found when customers search for your services nearby.', cta: 'Get found locally', v: 'Google Business and Local SEO', d: 'We set up and manage your Google Business Profile and build search-friendly pages for your services and cities so you show up in local results.', l: ['Google Business Profile setup and management', 'Google posts and updates', 'Business photo updates', 'Local search optimization', 'Keyword ranking reports', 'Local SEO performance tracking'], photo: 'g' },
-  { id: 'google-review-automation', n: 'Google Review Automation', s: 'Automatically ask happy customers for Google reviews.', cta: 'Get more reviews', v: 'Google review automation', d: 'More reviews build trust and help your rankings. We set up automated requests by text or email so every finished job has a chance to become a five-star review.', l: ['Automated review requests', 'Customer follow-up texts and emails', 'Easy Google review links', 'Reputation management', 'Build trust with more customer reviews'], photo: 'e' },
-  { id: 'ai-business-automation', n: 'AI Business Automation', s: 'Chatbots, lead qualification and automatic scheduling.', cta: 'Automate my business', v: 'AI business automation', d: 'AI tools that answer common questions, capture leads and book estimates around the clock, so you spend less time on the phone and miss fewer opportunities.', l: ['AI website chatbots', '24/7 automated customer responses', 'AI lead qualification', 'Automated appointment scheduling', 'Customer follow-up automation', 'Automated lead capture systems'], photo: 'f' },
+  { id: 'website-design', n: 'Website Design for Local Businesses', s: 'Custom, mobile-friendly contractor websites with hosting, maintenance and contact forms.', cta: 'Get a website quote', v: 'Website design', d: 'Web design in Sacramento for contractors and local service businesses. You get a clean, fast, mobile-friendly website with clear services, your photos, a tap-to-call button and a simple way to request a quote. We can also host it and keep it updated.', l: ['Custom professional website', 'Mobile-friendly design', 'Website hosting and maintenance', 'Local SEO optimization', 'Service pages and landing pages', 'Contact forms and lead capture'], photo: 'd' },
+  { id: 'google-business-local-seo', n: 'Local SEO and Google Business Profile', s: 'Show up when Sacramento customers search for your services nearby.', cta: 'Get found locally', v: 'Google Business and Local SEO', d: 'Local SEO for Sacramento contractors. We set up and manage your Google Business Profile and build a search-friendly page for each service and each city you cover, so you show up in the map pack and in local search results.', l: ['Google Business Profile setup and management', 'Google posts and updates', 'Business photo updates', 'Local search optimization', 'Keyword ranking reports', 'Local SEO performance tracking'], photo: 'g' },
+  { id: 'google-review-automation', n: 'Google Review Automation', s: 'Automatically ask happy customers for Google reviews.', cta: 'Get more reviews', v: 'Google review automation', d: 'More Google reviews build trust and help your local rankings. We set up automated review requests by text or email so every finished job has a chance to become a five-star Google review.', l: ['Automated review requests', 'Customer follow-up texts and emails', 'Easy Google review links', 'Reputation management', 'Build trust with more customer reviews'], photo: 'e' },
+  { id: 'ai-business-automation', n: 'AI Chatbots and Business Automation', s: 'AI chatbots, lead qualification and automatic scheduling for contractors.', cta: 'Automate my business', v: 'AI business automation', d: 'An AI chatbot for your website that answers common questions, captures leads and books estimates around the clock, so you spend less time on the phone and miss fewer opportunities. Built for contractors and home service companies.', l: ['AI website chatbots', '24/7 automated customer responses', 'AI lead qualification', 'Automated appointment scheduling', 'Customer follow-up automation', 'Automated lead capture systems'], photo: 'f' },
   { id: 'social-media-management', n: 'Social Media Management', s: 'Facebook and Instagram managed for you.', cta: 'Manage my social media', v: 'Social media management', d: 'Consistent, professional posts that keep your business visible on Facebook and Instagram without taking time away from the work.', l: ['Facebook and Instagram management', 'Professional business posts', 'Content creation', 'Automated social media updates', 'Cross-platform posting'], photo: 'h' },
 ];
 
@@ -72,10 +74,10 @@ export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').r
 
 /* Hero tabs on the home page: [label, sentence] */
 export const TABS: [string, string][] = [
-  ['Roofers', 'Show off your work, rank for roof repair and replacement, and make estimates one tap away.'],
-  ['Plumbers', 'Pages for water heaters, drains and leaks in every city you serve.'],
-  ['HVAC', 'Be the result when customers search for AC repair and furnace service nearby.'],
-  ['Electricians', 'Clear service pages, a quote form and Google reviews that build trust.'],
+  ['Roofers', 'Roofing website design that ranks for roof repair and roof replacement searches and makes estimates one tap away.'],
+  ['Plumbers', 'Plumber website design with pages for water heaters, drain cleaning and leak repair in every city you serve.'],
+  ['HVAC', 'HVAC website design and local SEO so you are the result when customers search for AC repair and furnace service.'],
+  ['Electricians', 'Electrician website design with clear service pages, a quote form and Google reviews that build trust.'],
   ['Other trades', 'Painters, flooring, concrete, landscapers, junk removal, cleaning companies and general contractors.'],
 ];
 
@@ -91,13 +93,15 @@ export const FEATURES: [string, string][] = [
 
 /* FAQs: [question, answer]. They also feed FAQ schema for Google. */
 export const FAQS: [string, string][] = [
-  ['What kinds of businesses do you build for?', 'Local service businesses such as roofers, plumbers, electricians, HVAC companies, painters, flooring and concrete contractors, landscapers, junk removal, cleaning companies and general contractors.'],
-  ['What is AI business automation?', 'Tools that answer common customer questions on your website, capture leads, follow up and schedule estimates automatically, so you miss fewer opportunities.'],
-  ['How much does a website cost?', 'It depends on how many services and cities you want covered. Request a free quote and we will tell you exactly what is included before any work starts.'],
-  ['What do you need from me?', 'Your business name, phone number, the services and cities you cover, and any photos or reviews you want to show. We can use placeholders until you have them.'],
-  ['Who owns my domain?', 'You do. We recommend registering the domain in your own name and pointing it to the site we host.'],
+  ['What kinds of businesses do you build websites for?', 'Local service businesses and contractors such as roofers, plumbers, electricians, HVAC companies, painters, flooring and concrete contractors, landscapers, junk removal, cleaning companies and general contractors.'],
+  ['How much does a website cost for a contractor in Sacramento?', 'It depends on how many services and cities you want covered and whether you add local SEO or AI tools. Request a free quote and we will tell you exactly what is included before any work starts.'],
+  ['What is local SEO and do I need it?', 'Local SEO helps you show up when nearby customers search for your services, for example "roof repair Sacramento." It covers your Google Business Profile, a page for each service and city, and consistent business details. If you rely on local customers, yes.'],
+  ['Do you do SEO for roofers, plumbers and HVAC companies?', 'Yes. We build service and city pages, set up your Google Business Profile and add structured data so Google understands what you do and where you work.'],
+  ['What is an AI chatbot for a contractor website?', 'A chat assistant on your site that answers common questions, captures the visitor\'s details and can book an estimate, even when you are on a job or after hours.'],
   ['Can you guarantee a first-page Google ranking?', 'No one can honestly guarantee rankings. We build the pages, titles and structure that give you a good chance to be found for local searches.'],
-  ['What areas do you serve?', `We work with businesses in ${CITIES.join(', ')} and nearby. If you are in the Sacramento region, reach out.`],
+  ['What do you need from me to start?', 'Your business name, phone number, the services and cities you cover, and any photos or reviews you want to show. We can use placeholders until you have them.'],
+  ['Who owns my domain?', 'You do. We recommend registering the domain in your own name and pointing it to the site we host.'],
+  ['What areas do you serve?', `We build websites for businesses in ${CITIES.join(', ')} and nearby Sacramento-area cities.`],
 ];
 
 /* Reviews: [name, text]. Leave empty until you have real ones.
@@ -113,4 +117,20 @@ export const PACKAGES: Pkg[] = [
   { name: 'Website Launch', blurb: 'Get online with a professional website built for local customers.', price: '', items: ['Custom professional website', 'Mobile-friendly design', 'Service pages and landing pages', 'Contact forms and lead capture', 'Website hosting and maintenance'] },
   { name: 'Business Growth', blurb: 'A website plus the local search and review tools that bring in more calls.', price: '', featured: true, items: ['Everything in Website Launch', 'Google Business Profile setup and management', 'Local SEO optimization', 'Automated Google review requests', 'Keyword ranking reports'] },
   { name: 'AI Business Automation', blurb: 'AI tools that answer, qualify and book customers around the clock.', price: '', items: ['AI website chatbot', '24/7 automated customer responses', 'AI lead qualification', 'Automated appointment scheduling', 'Customer follow-up automation'] },
+];
+
+/* One landing page per trade at /web-design/<id>/ . Each needs its own real services so the pages are not duplicates. */
+export interface Trade { id: string; n: string; kw: string; services: string[]; note: string }
+export const TRADES: Trade[] = [
+  { id: 'roofers', n: 'Roofers', kw: 'Roofing', services: ['Roof repair', 'Roof replacement', 'Roof leak repair', 'Storm damage repair', 'Gutter installation'], note: 'Homeowners with a leak or storm damage search fast and call the first company that looks trustworthy.' },
+  { id: 'plumbers', n: 'Plumbers', kw: 'Plumber', services: ['Water heater repair and installation', 'Drain cleaning', 'Leak detection and repair', 'Repiping', 'Emergency plumbing'], note: 'Plumbing is an urgent search. Customers want a number to tap and proof you serve their city.' },
+  { id: 'hvac', n: 'HVAC Companies', kw: 'HVAC', services: ['AC repair', 'Furnace repair', 'AC installation', 'Heating and cooling maintenance', 'Duct cleaning'], note: 'Searches spike in Sacramento summers and winters, so ranking for AC repair and furnace repair matters.' },
+  { id: 'electricians', n: 'Electricians', kw: 'Electrician', services: ['Panel upgrades', 'Lighting installation', 'EV charger installation', 'Rewiring', 'Emergency electrical repair'], note: 'Customers look for licensed, local electricians and want clear services and reviews before they call.' },
+  { id: 'painters', n: 'Painters', kw: 'Painting Contractor', services: ['Interior painting', 'Exterior painting', 'Cabinet painting', 'Commercial painting'], note: 'Painting is a visual trade. A site that shows your best work and makes estimates easy wins the call.' },
+  { id: 'flooring', n: 'Flooring Contractors', kw: 'Flooring', services: ['Hardwood flooring', 'Tile installation', 'Laminate and vinyl flooring', 'Floor refinishing'], note: 'People compare flooring companies online first, so photos, services and reviews do the selling.' },
+  { id: 'concrete', n: 'Concrete Contractors', kw: 'Concrete', services: ['Driveways', 'Patios', 'Foundations', 'Stamped concrete'], note: 'Big projects mean careful buyers. A clear site with project photos builds trust before the estimate.' },
+  { id: 'landscapers', n: 'Landscapers', kw: 'Landscaping', services: ['Lawn care', 'Landscape design', 'Irrigation', 'Tree trimming'], note: 'Landscaping is local and seasonal. Pages for each service and city help you show up when people search.' },
+  { id: 'junk-removal', n: 'Junk Removal Companies', kw: 'Junk Removal', services: ['Junk hauling', 'Furniture removal', 'Estate cleanouts', 'Construction debris removal'], note: 'Customers want a quick quote and a same-week pickup, so a fast site with a tap-to-call button matters.' },
+  { id: 'cleaning-companies', n: 'Cleaning Companies', kw: 'Cleaning Company', services: ['House cleaning', 'Office cleaning', 'Move-out cleaning', 'Deep cleaning'], note: 'Recurring cleaning clients start with a search and a quote request, so make both easy.' },
+  { id: 'general-contractors', n: 'General Contractors', kw: 'General Contractor', services: ['Home remodeling', 'Additions', 'ADU construction', 'Kitchen and bath remodels'], note: 'Higher-value projects need a site that looks established and shows what you build.' },
 ];

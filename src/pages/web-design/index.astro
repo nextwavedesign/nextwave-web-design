@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, TRADES } from '../../config';
+---
+<Base title="Web Design for Contractors in Sacramento" description={`${BIZ.NAME} builds websites and local SEO for Sacramento roofers, plumbers, HVAC companies, electricians and other local trades. Call ${BIZ.PHONE}.`}>
+  <PageHead eyebrow="Who we serve" title="Web design for local trades" text="Websites, local SEO and AI tools for Sacramento-area contractors and service businesses." crumbs={[['Who we serve', '/web-design/']]} />
+  <section>
+    <div class="wrap">
+      <div class="cards">
+        {TRADES.map((t) => (
+          <div class="card"><div class="b">
+            <h3>{t.kw} website design</h3>
+            <p>{t.note}</p>
+            <a class="btn" href={`/web-design/${t.id}/`}>See how we help {t.n.toLowerCase()}</a>
+          </div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
