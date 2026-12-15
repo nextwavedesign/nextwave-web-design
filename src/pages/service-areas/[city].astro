@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, CITIES, slug } from '../../config';
+
+export function getStaticPaths() {
+  return CITIES.map((c) => ({ params: { city: slug(c) }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<Base title={`${BIZ.SERVICE} in ${c}, ${BIZ.ST}`} description={`${BIZ.NAME} provides ${BIZ.SERVICE.toLowerCase()} in ${c}, ${BIZ.ST}. Call ${BIZ.PHONE} for a free estimate.`}>
+  <PageHead eyebrow="Service area" title={`${c} services`} text={`Websites for ${c} service businesses.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
+  <section>
+    <div class="wrap">
+      <p class="muted" style="max-width:42rem">We build websites for local service businesses in {c}. Request a free quote and tell us what you do and where you work.</p>
+      <a class="btn" href={`/get-free-estimate/?city=${encodeURIComponent(c)}`}>Get a free estimate in {c}</a>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Services in {c}</h2>
+      <ServiceCards />
+    </div>
+  </section>
+  <Cta />
+</Base>

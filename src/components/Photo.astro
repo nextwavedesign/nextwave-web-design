@@ -1,0 +1,7 @@
+---
+import { PHOTOS, type PhotoKey } from '../config';
+interface Props { k: PhotoKey; class?: string; eager?: boolean }
+const { k, class: cls = 'pic', eager = false } = Astro.props;
+const p = PHOTOS[k];
+---
+<img class={cls} src={p.src} alt={p.alt} width={p.w ?? 1000} height={p.h ?? 1000} loading={eager ? 'eager' : 'lazy'} decoding="async" />

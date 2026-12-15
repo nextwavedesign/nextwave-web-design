@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
+import CityChips from '../../components/CityChips.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, CITYST, SERVICES } from '../../config';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<Base title={`${s.n} in ${CITYST}`} description={`${s.n} from ${BIZ.NAME} in ${CITYST}. ${s.s} Call ${BIZ.PHONE} for a free estimate.`}>
+  <PageHead eyebrow="Services" title={`${s.n} in ${CITYST}`} text={s.s} crumbs={[['Services', '/services/'], [s.n, `/services/${s.id}/`]]} />
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>What’s included</h2>
+        <p>{s.d}</p>
+        <ul class="ck-list">{s.l.map((x) => <li>{x}</li>)}</ul>
+        <a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent(s.v)}`}>{s.cta}</a>
+      </div>
+      <div><Photo k={s.photo} /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Where we work</h2>
+      <CityChips />
+    </div>
+  </section>
+  <Cta />
+</Base>

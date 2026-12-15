@@ -1,0 +1,16 @@
+---
+interface Props { eyebrow: string; title: string; text: string; crumbs?: [string, string][] }
+const { eyebrow, title, text, crumbs } = Astro.props;
+---
+<div class="pagehead">
+  <div class="wrap">
+    {crumbs && (
+      <p class="breadcrumb">
+        <a href="/">Home</a>{crumbs.map(([label, href]) => <> / <a href={href}>{label}</a></>)}
+      </p>
+    )}
+    <p class="eyebrow" style="color:var(--accent)">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p>{text}</p>
+  </div>
+</div>

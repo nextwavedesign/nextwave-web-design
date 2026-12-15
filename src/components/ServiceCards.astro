@@ -1,0 +1,16 @@
+---
+import { SERVICES } from '../config';
+import Photo from './Photo.astro';
+---
+<div class="cards">
+  {SERVICES.map((s) => (
+    <div class="card">
+      <Photo k={s.photo} />
+      <div class="b">
+        <h3>{s.n}</h3>
+        <p>{s.s}</p>
+        <a class="btn" href={`/services/${s.id}/`}>{s.cta}</a>
+      </div>
+    </div>
+  ))}
+</div>

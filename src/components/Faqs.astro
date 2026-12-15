@@ -1,0 +1,6 @@
+---
+import { FAQS } from '../config';
+---
+<div>
+  {FAQS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+</div>

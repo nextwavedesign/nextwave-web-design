@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, CITYST } from '../../config';
+---
+<Base title="Services" description={`${BIZ.SERVICE} and more across ${CITYST} and nearby cities from ${BIZ.NAME}.`}>
+  <PageHead eyebrow="Our services" title={`Services in ${CITYST}`} text={BIZ.SERVICES_SUB} crumbs={[['Services', '/services/']]} />
+  <section><div class="wrap"><ServiceCards /></div></section>
+  <Cta />
+</Base>

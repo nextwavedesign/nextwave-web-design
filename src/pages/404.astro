@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { BIZ } from '../config';
+---
+<Base title="Page not found" description={`That page could not be found on ${BIZ.NAME}.`}>
+  <PageHead eyebrow="404" title="We can’t find that page" text="Try the links below or call us." />
+  <section><div class="wrap"><ul class="chips"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/contact-us/">Contact Us</a></li></ul></div></section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faqs from '../components/Faqs.astro';
+import Cta from '../components/Cta.astro';
+import { BIZ } from '../config';
+---
+<Base title="FAQs" description={`Answers to common questions about ${BIZ.NAME} services, pricing and scheduling.`} faqSchema>
+  <PageHead eyebrow="FAQs" title="Questions about our services" text="Can’t find your answer? Call or text us." crumbs={[['FAQs', '/faqs/']]} />
+  <section><div class="wrap"><Faqs /></div></section>
+  <Cta />
+</Base>

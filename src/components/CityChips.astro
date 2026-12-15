@@ -1,0 +1,6 @@
+---
+import { CITIES, slug } from '../config';
+---
+<ul class="chips">
+  {CITIES.map((c) => <li><a href={`/service-areas/${slug(c)}/`}>{c}</a></li>)}
+</ul>

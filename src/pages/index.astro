@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Faqs from '../components/Faqs.astro';
+import Cta from '../components/Cta.astro';
+import { BIZ, CITYST, TABS, FEATURES } from '../config';
+const desc = `${BIZ.NAME} offers ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
+---
+<Base title="Home" description={desc} home faqSchema>
+  <div class="hero">
+    <div class="slides">
+      <Photo k="a" class="slide" eager />
+      <Photo k="b" class="slide" />
+      <Photo k="c" class="slide" />
+    </div>
+    <div class="in">
+      <div>
+        <p class="eyebrow">{BIZ.EYEBROW}</p>
+        <h1>{BIZ.HEADLINE}</h1>
+        <p>{BIZ.SUB}</p>
+        <div class="cta">
+          <a class="btn" href="/get-free-estimate/">Get a free estimate</a>
+          <a class="btn alt" href={`tel:${BIZ.TEL}`}>Call or text today</a>
+        </div>
+      </div>
+      <div class="stack">
+        <Photo k="c" eager />
+        <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local trades.</span></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Service types">
+      {TABS.map(([label, text], i) => <button role="tab" aria-selected={String(i === 0)} data-t={text}>{label}</button>)}
+      <p id="tabtxt">{TABS[0][1]}</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="strip">
+      <div><strong>Free quotes</strong><span>No-obligation estimates</span></div>
+      <div><strong>Mobile-friendly</strong><span>Fast on every phone</span></div>
+      <div><strong>Local Sacramento team</strong><span>Owner-led and reliable</span></div>
+      <div><strong>Built for trades</strong><span>Plumbers, HVAC, roofers and more</span></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">The {BIZ.SHORT} standard</p>
+        <h2>{BIZ.STD_H}</h2>
+        <div class="frame"><Photo k="c" /></div>
+      </div>
+      <div>
+        <p>{BIZ.STD_P}</p>
+        <a class="btn alt" href="/about-us/">About us</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">The {BIZ.SHORT} difference</p>
+      <h2>Detail-driven, reliable and easy to work with</h2>
+      <div class="feat">{FEATURES.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>What we offer</h2>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">Common questions</p>
+        <h2>Frequently asked questions</h2>
+        <a class="btn alt" href="/faqs/">All FAQs</a>
+      </div>
+      <Faqs />
+    </div>
+  </section>
+
+  <Cta />
+</Base>

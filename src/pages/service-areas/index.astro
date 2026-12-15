@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CityChips from '../../components/CityChips.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, CITIES, CITYST } from '../../config';
+---
+<Base title="Service Areas" description={`${BIZ.NAME} serves ${CITIES.join(', ')}.`}>
+  <PageHead eyebrow="Service areas" title={`Serving ${CITYST} and nearby cities`} text="Pick your city to see how we serve it." crumbs={[['Service Areas', '/service-areas/']]} />
+  <section><div class="wrap"><CityChips /></div></section>
+  <Cta />
+</Base>
