@@ -115,9 +115,8 @@ export const GALLERY: PhotoKey[] = ['d', 'e', 'f'];
 /* Pricing page. Leave price '' to show "Custom quote". Example: '$99' shows "$99 / month". */
 export interface Pkg { name: string; blurb: string; price: string; featured?: boolean; items: string[] }
 export const PACKAGES: Pkg[] = [
-  { name: 'Website Launch', blurb: 'Get online with a professional website built for local customers.', price: '', items: ['Custom professional website', 'Mobile-friendly design', 'Service pages and landing pages', 'Contact forms and lead capture', 'Website hosting and maintenance'] },
-  { name: 'Business Growth', blurb: 'A website plus the local search and review tools that bring in more calls.', price: '', featured: true, items: ['Everything in Website Launch', 'Google Business Profile setup and management', 'Local SEO optimization', 'Automated Google review requests', 'Keyword ranking reports'] },
-  { name: 'AI Business Automation', blurb: 'AI tools that answer, qualify and book customers around the clock.', price: '', items: ['AI website chatbot', '24/7 automated customer responses', 'AI lead qualification', 'Automated appointment scheduling', 'Customer follow-up automation'] },
+  { name: 'Website Launch', blurb: 'Everything you need to get online and start getting calls.', price: '', items: ['Custom professional website', 'Mobile-friendly design', 'Call, text and quote-request buttons', 'Google Business Profile setup', 'Local SEO basics for your city', 'Hosting and updates included'] },
+  { name: 'Business Growth', blurb: 'Your website plus AI tools that answer, follow up and book customers for you.', price: '', featured: true, items: ['Everything in Website Launch', 'AI chatbot answering questions 24/7', 'Automated Google review requests', 'Automated booking and follow-up', 'Ongoing local SEO and monthly reports'] },
 ];
 
 /* One landing page per trade at /web-design/<id>/ . Each needs its own real services so the pages are not duplicates. */
