@@ -92,7 +92,9 @@ nav ul{flex-direction:column;align-items:flex-start;gap:.3rem}
 .dd{display:block;position:static;border:0;box-shadow:none;padding:0 0 .4rem 1rem;min-width:0}
 .top .wrap>span:last-child{display:none}
 .hbtn{display:none}
-.sticky-call{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;text-align:center;border-radius:0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.sticky-call{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--navy)}
+.sticky-call .btn{flex:1;text-align:center;margin:0}
+.sticky-call .btn.alt{background:#fff;color:#071320;border-color:#fff}
 body{padding-bottom:4.5rem}}
 @media (prefers-reduced-motion:reduce){.spark{animation:none}}
 .hero{position:relative;overflow:hidden;background:var(--navy)}

@@ -10,6 +10,7 @@ import { BIZ, CITYST } from '../config';
     <div class="wrap two">
       <div>
         <p><strong>Phone:</strong> <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></p>
+        <p><strong>Text:</strong> <a href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text {BIZ.PHONE}</a></p>
         <p><strong>Email:</strong> <a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></p>
         <p><strong>Location:</strong> {CITYST}</p>
         <div class="hours">{BIZ.HOURS.map(([d, h]) => <><span>{d}</span><span>{h}</span></>)}</div>

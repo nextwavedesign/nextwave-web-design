@@ -112,7 +112,10 @@ const faq = {
       </div>
       <div class="wrap"><p style="margin-top:2rem;opacity:.7">© {new Date().getFullYear()} {BIZ.NAME}. Serving {CITYST} and nearby cities.</p></div>
     </footer>
-    <a class="btn sticky-call" href={`tel:${BIZ.TEL}`}>Call or text {BIZ.PHONE}</a>
+    <div class="sticky-call">
+      <a class="btn" href={`tel:${BIZ.TEL}`}>Call</a>
+      <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
+    </div>
 
     <script>
       // mobile menu

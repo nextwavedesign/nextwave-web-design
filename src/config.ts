@@ -9,7 +9,8 @@ export const BIZ = {
   NAME: 'NextWave Web Design',
   SHORT: 'NextWave',
   PHONE: '(916) 813-7550', // from the NextWave flyer
-  TEL: '+19168137550', // used in tel: and sms: links
+  TEL: '+19168137550',
+  SMS_BODY: 'Hi NextWave, I would like a free estimate for a website.', // used in tel: and sms: links
   EMAIL: 'juicebreath@proton.me',
   CITY: 'Sacramento',
   ST: 'CA',

@@ -21,7 +21,8 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         <p>{BIZ.SUB}</p>
         <div class="cta">
           <a class="btn" href="/get-free-estimate/">Get a free estimate</a>
-          <a class="btn alt" href={`tel:${BIZ.TEL}`}>Call or text today</a>
+          <a class="btn alt" href={`tel:${BIZ.TEL}`}>Call us</a>
+          <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
         </div>
       </div>
       <div class="stack">
