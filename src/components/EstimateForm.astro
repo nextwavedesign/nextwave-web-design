@@ -1,18 +1,25 @@
 ---
-import { BIZ, CITIES, SERVICES } from '../config';
+import { BIZ, CITIES, SERVICES, PACKAGES } from '../config';
 ---
 <div>
   <form class="qf" data-tel={BIZ.TEL}>
     <label>Your name<input name="name" required autocomplete="name" /></label>
     <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
     <label>City<select name="city">{CITIES.map((c) => <option>{c}</option>)}</select></label>
-    <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}</select></label>
+    <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}{PACKAGES.map((k) => <option>{k.name}</option>)}</select></label>
     <label>Details<textarea name="msg" rows="3" placeholder="Tell us about your project and preferred day"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="btn" type="submit">Send my request</button>
   </form>
   <div class="done" role="status">
-    <h3>Almost done</h3>
-    <p>This test site has no server yet, so tap below to send your request by text. Once live, this becomes a normal form submit.</p>
-    <a class="btn sms" href="#">Text my request</a>
+    <div class="ok" hidden>
+      <h3>Request sent</h3>
+      <p>Thanks! We got your request and will call or text you shortly. Need it faster? Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>.</p>
+    </div>
+    <div class="fb" hidden>
+      <h3>One more step</h3>
+      <p>Your email app should open with your request filled in. Just press send. If nothing opened, use a button below.</p>
+      <p><a class="btn mail" href="#" data-to={BIZ.EMAIL}>Email my request</a> <a class="btn alt sms" href="#">Text instead</a></p>
+    </div>
   </div>
 </div>
