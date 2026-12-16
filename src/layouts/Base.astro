@@ -8,9 +8,8 @@ interface Props {
   home?: boolean;
   faqSchema?: boolean;
 }
-const { title, description: rawDesc, home = false, faqSchema = false } = Astro.props;
-const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
-const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : `${title} | ${BIZ.SHORT}`;
+const { title, description, home = false, faqSchema = false } = Astro.props;
+const fullTitle = home ? `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}` : `${title} | ${BIZ.NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
@@ -22,9 +21,8 @@ const business = {
   telephone: BIZ.TEL,
   email: BIZ.EMAIL,
   url: BIZ.URL,
-  description: `${BIZ.NAME} provides ${BIZ.SERVICE} in ${CITYST} and nearby cities.`,
+  description: `${BIZ.NAME} provides ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and nearby cities.`,
   areaServed: CITIES,
-  ...(BIZ.SCHEMA_HOURS ? { openingHours: BIZ.SCHEMA_HOURS } : {}),
 };
 const faq = {
   '@context': 'https://schema.org',
@@ -56,14 +54,15 @@ const faq = {
     <a class="skip" href="#main">Skip to content</a>
     <div class="top">
       <div class="wrap">
-        <span>Serving {BIZ.CITY} and nearby cities · Free quotes</span>
-        <span>{BIZ.HOURS_SHORT} · <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span>
+        <span>Serving {BIZ.CITY} and nearby cities · Free estimates</span>
+        <span>Mon–Sat · <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span>
       </div>
     </div>
     <header id="hdr">
       <div class="wrap bar">
         <a class="logo" href="/" aria-label={`${BIZ.NAME} home`}>
-          <img src="/images/logo.png" alt={BIZ.NAME} width="460" height="64" />
+          <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 94,36 50,94 6,36" fill="var(--brand)" /><polygon points="50,6 72,36 50,94 28,36" fill="var(--accent)" opacity=".7" /></svg>
+          {BIZ.NAME}
         </a>
         <button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav" aria-label="Main">
@@ -75,9 +74,8 @@ const faq = {
             </li>
             <li>
               <a class="l" href="/services/" aria-current={is('/services') ? 'page' : undefined}>Services</a>
-              <div class="dd">{SERVICES.map((s) => <a href={`/services/${s.id}/`}>{s.n}</a>)}<a href="/web-design/">Web design by trade</a></div>
+              <div class="dd">{SERVICES.map((s) => <a href={`/services/${s.id}/`}>{s.n}</a>)}</div>
             </li>
-            <li><a class="l" href="/pricing/" aria-current={is('/pricing') ? 'page' : undefined}>Pricing</a></li>
             <li><a class="l" href="/gallery/" aria-current={is('/gallery') ? 'page' : undefined}>Gallery</a></li>
             <li><a class="l" href="/contact-us/" aria-current={is('/contact-us') ? 'page' : undefined}>Contact Us</a></li>
           </ul>
@@ -94,7 +92,7 @@ const faq = {
         <div>
           <h4>Quick links</h4>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/web-design/">Who We Serve</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/contact-us/">Contact Us</a></li>
+            <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/contact-us/">Contact Us</a></li>
           </ul>
         </div>
         <div>
@@ -110,7 +108,7 @@ const faq = {
           </ul>
         </div>
       </div>
-      <div class="wrap"><p style="margin-top:2rem;opacity:.7">© {new Date().getFullYear()} {BIZ.NAME}. Serving {CITYST} and nearby cities.</p></div>
+      <div class="wrap"><p style="margin-top:2rem;opacity:.7">© {new Date().getFullYear()} {BIZ.NAME}. Test build: email, hours, owner details and photos are placeholders.</p></div>
     </footer>
     <a class="btn sticky-call" href={`tel:${BIZ.TEL}`}>Call or text {BIZ.PHONE}</a>
 
@@ -153,11 +151,7 @@ const faq = {
           const text = `Estimate request from ${f.get('name')} (${f.get('phone')}). ${f.get('svc')} in ${f.get('city')}. ${f.get('msg') || ''}`;
           const tel = form.dataset.tel || '';
           const link = form.parentElement?.querySelector<HTMLAnchorElement>('.sms');
-          const sms = `sms:${tel}?&body=${encodeURIComponent(text)}`;
-          if (link) link.href = sms;
-          const mail = form.parentElement?.querySelector<HTMLAnchorElement>('.mail');
-          if (mail) mail.href = `mailto:${mail.dataset.to}?subject=${encodeURIComponent('Estimate request from ' + f.get('name'))}&body=${encodeURIComponent(text)}`;
-          setTimeout(() => { window.location.href = sms; }, 150);
+          if (link) link.href = `sms:${tel}?&body=${encodeURIComponent(text)}`;
           form.style.display = 'none';
           (form.parentElement?.querySelector('.done') as HTMLElement | null)?.style.setProperty('display', 'block');
         });

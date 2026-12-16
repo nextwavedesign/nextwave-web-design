@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 ---
-<Base title={`${s.n} in ${BIZ.CITY}`} description={`${s.n} from ${BIZ.NAME} in ${CITYST}. ${s.s} Call ${BIZ.PHONE} for a free estimate.`}>
+<Base title={`${s.n} in ${CITYST}`} description={`${s.n} from ${BIZ.NAME} in ${CITYST}. ${s.s} Call ${BIZ.PHONE} for a free estimate.`}>
   <PageHead eyebrow="Services" title={`${s.n} in ${CITYST}`} text={s.s} crumbs={[['Services', '/services/'], [s.n, `/services/${s.id}/`]]} />
   <section>
     <div class="wrap two">

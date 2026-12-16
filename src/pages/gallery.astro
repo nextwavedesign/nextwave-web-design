@@ -5,8 +5,8 @@ import Photo from '../components/Photo.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, GALLERY } from '../config';
 ---
-<Base title="Gallery" description={`Sample concepts from ${BIZ.NAME}.`}>
-  <PageHead eyebrow="Gallery" title="Our work" text="Sample website and automation concepts. Real client work will be added here." crumbs={[['Gallery', '/gallery/']]} />
+<Base title="Gallery" description={`Photos of work by ${BIZ.NAME}.`}>
+  <PageHead eyebrow="Gallery" title="Our work" text="Sample photos for the test build. Replace with real before and after shots." crumbs={[['Gallery', '/gallery/']]} />
   <section><div class="wrap"><div class="gal">{GALLERY.map((k) => <Photo k={k} />)}</div></div></section>
   <Cta />
 </Base>

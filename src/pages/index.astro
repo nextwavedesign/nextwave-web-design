@@ -4,8 +4,8 @@ import Photo from '../components/Photo.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Faqs from '../components/Faqs.astro';
 import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, TABS, FEATURES, TRADES } from '../config';
-const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
+import { BIZ, CITYST, TABS, FEATURES } from '../config';
+const desc = `${BIZ.NAME} offers ${BIZ.SERVICE.toLowerCase()} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
 ---
 <Base title="Home" description={desc} home faqSchema>
   <div class="hero">
@@ -25,8 +25,8 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         </div>
       </div>
       <div class="stack">
-        <Photo k="i" eager />
-        <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local trades.</span></div>
+        <Photo k="c" eager />
+        <div class="fcard"><strong>Free estimates</strong><span>Flexible scheduling. Satisfaction focused.</span></div>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Service types">
@@ -37,10 +37,10 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
 
   <div class="wrap">
     <div class="strip">
-      <div><strong>Free quotes</strong><span>No-obligation estimates</span></div>
-      <div><strong>Mobile-friendly</strong><span>Fast on every phone</span></div>
-      <div><strong>Local Sacramento team</strong><span>Owner-led and reliable</span></div>
-      <div><strong>Built for trades</strong><span>Plumbers, HVAC, roofers and more</span></div>
+      <div><strong>Free estimates</strong><span>No-obligation quotes</span></div>
+      <div><strong>Flexible scheduling</strong><span>One-time or recurring</span></div>
+      <div><strong>Local team</strong><span>Owner-led and reliable</span></div>
+      <div><strong>Satisfaction focused</strong><span>We make it right</span></div>
     </div>
   </div>
 
@@ -49,7 +49,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
       <div>
         <p class="eyebrow">The {BIZ.SHORT} standard</p>
         <h2>{BIZ.STD_H}</h2>
-        <div class="frame"><Photo k="d" /></div>
+        <div class="frame"><Photo k="c" /></div>
       </div>
       <div>
         <p>{BIZ.STD_P}</p>
@@ -60,8 +60,8 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
 
   <section>
     <div class="wrap">
-      <p class="eyebrow">Why {BIZ.SHORT}</p>
-      <h2>Web design built to bring in local customers</h2>
+      <p class="eyebrow">The {BIZ.SHORT} difference</p>
+      <h2>Detail-driven, reliable and easy to work with</h2>
       <div class="feat">{FEATURES.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
@@ -71,15 +71,6 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
       <p class="eyebrow">What we do</p>
       <h2>What we offer</h2>
       <ServiceCards />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Who we serve</p>
-      <h2>Web design for Sacramento contractors and local trades</h2>
-      <ul class="chips">{TRADES.map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
-      <p class="muted" style="margin-top:1rem">We also build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
     </div>
   </section>
 
