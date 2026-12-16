@@ -161,25 +161,27 @@ const faq = {
             box.querySelectorAll<HTMLElement>('.done > div').forEach((d) => { d.hidden = !d.classList.contains(cls); });
             (box.querySelector('.done') as HTMLElement).style.setProperty('display', 'block');
           };
-          try {
-            const r = await fetch('/api/lead', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify(Object.fromEntries(f.entries())),
-            });
-            if (!r.ok) throw new Error('send failed');
+          const text = `Estimate request from ${f.get('name')} (${f.get('phone')}). ${f.get('svc')} in ${f.get('city')}. ${f.get('msg') || ''}`;
+          const sms = `sms:${form.dataset.tel || ''}?&body=${encodeURIComponent(text)}`;
+          const mailto = (to?: string) => `mailto:${to}?subject=${encodeURIComponent('Estimate request from ' + f.get('name'))}&body=${encodeURIComponent(text)}`;
+          box.querySelectorAll<HTMLAnchorElement>('.sms').forEach((a) => { a.href = sms; });
+          box.querySelectorAll<HTMLAnchorElement>('.mail').forEach((a) => { a.href = mailto(a.dataset.to); });
+          const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && matchMedia('(pointer:coarse)').matches);
+          // copy to the owner's email in the background (works on any device)
+          const sent = fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(f.entries())),
+          }).then((r) => r.ok).catch(() => false);
+          if (phone) {
+            // phones: open their text app with the request filled in
+            show('txt');
+            setTimeout(() => { window.location.href = sms; }, 200);
+          } else if (await sent) {
             show('ok');
-          } catch {
-            // backup: open an email to the owner with the request filled in
-            const text = `Estimate request from ${f.get('name')} (${f.get('phone')}). ${f.get('svc')} in ${f.get('city')}. ${f.get('msg') || ''}`;
-            const sms = `sms:${form.dataset.tel || ''}?&body=${encodeURIComponent(text)}`;
-            const link = box.querySelector<HTMLAnchorElement>('.sms');
-            if (link) link.href = sms;
-            const mail = box.querySelector<HTMLAnchorElement>('.mail');
-            const mailto = `mailto:${mail?.dataset.to}?subject=${encodeURIComponent('Estimate request from ' + f.get('name'))}&body=${encodeURIComponent(text)}`;
-            if (mail) mail.href = mailto;
-            setTimeout(() => { window.location.href = mailto; }, 150);
+          } else {
             show('fb');
+            setTimeout(() => { window.location.href = mailto(form.parentElement?.querySelector<HTMLAnchorElement>('.mail')?.dataset.to); }, 200);
           }
         });
       });

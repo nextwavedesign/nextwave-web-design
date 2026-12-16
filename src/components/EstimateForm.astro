@@ -16,6 +16,11 @@ import { BIZ, CITIES, SERVICES, PACKAGES } from '../config';
       <h3>Request sent</h3>
       <p>Thanks! We got your request and will call or text you shortly. Need it faster? Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>.</p>
     </div>
+    <div class="txt" hidden>
+      <h3>Your text is ready to send</h3>
+      <p>Your messaging app should open with your request filled in. <strong>Just press send.</strong> If nothing opened, tap the button below.</p>
+      <p><a class="btn sms" href="#">Text my request</a> <a class="btn alt" href={`tel:${BIZ.TEL}`}>Call instead</a></p>
+    </div>
     <div class="fb" hidden>
       <h3>One more step</h3>
       <p>Your email app should open with your request filled in. Just press send. If nothing opened, use a button below.</p>
