@@ -13,7 +13,7 @@ export const BIZ = {
   EMAIL: 'juicebreath@proton.me',
   CITY: 'Sacramento',
   ST: 'CA',
-  URL: 'https://www.nextwavedesign.test', // PLACEHOLDER until the real domain is connected
+  URL: 'https://nextwavedigitaldesign.com', // real domain
   SCHEMA_TYPE: 'ProfessionalService', // LocalBusiness, HouseCleaning, Plumber, HomeAndConstructionBusiness...
   SERVICE: 'Web Design and Local SEO', // used in page titles
   HOME_TITLE: 'Sacramento Web Design and SEO for Contractors | NextWave', // home page title (about 60 characters)
