@@ -4,8 +4,8 @@ import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, PACKAGES } from '../config';
 ---
-<Base title="Web Design and SEO Pricing in Sacramento" description={`Monthly web design, local SEO and AI automation packages for Sacramento contractors from ${BIZ.NAME}. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
-  <PageHead eyebrow="Monthly packages" title="Two simple packages" text="Pick the one that fits, or ask for a custom plan. We quote every project before work starts." crumbs={[['Pricing', '/pricing/']]} />
+<Base title="Web Design and SEO Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento contractors from ${BIZ.NAME}, starting at $699. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
+  <PageHead eyebrow="Packages" title="Two simple packages" text="Pick the one that fits, or ask for a custom plan. We quote every project before work starts." crumbs={[['Pricing', '/pricing/']]} />
   <section>
     <div class="wrap">
       <div class="pk">
@@ -13,13 +13,13 @@ import { BIZ, PACKAGES } from '../config';
           <div class={`card${p.featured ? ' feat-pk' : ''}`}>
             <h3>{p.name}</h3>
             <p>{p.blurb}</p>
-            <div class="price">{p.price ? <>{p.price} <small>/ month</small></> : 'Custom quote'}</div>
+            <div class="price">{p.price ? <>{p.setup && <><small>Starting at</small> {p.setup} <small>setup</small><br /></>}{p.price} <small>/ month</small></> : 'Custom quote'}</div>
             <ul class="ck-list">{p.items.map((i) => <li>{i}</li>)}</ul>
             <a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent(p.name)}`}>Get a free quote</a>
           </div>
         ))}
       </div>
-      <p class="muted" style="margin-top:1.5rem">Custom packages available. Tell us what you need and we will build a plan around it.</p>
+      <p class="muted" style="margin-top:1.5rem">Your domain name is about $11 to $15 a year and is bought in your own name. We do not promise rankings or call volume. Custom packages available. Tell us what you need and we will build a plan around it.</p>
     </div>
   </section>
   <Cta />
