@@ -1,13 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nextwave-web-design",
+  "name": "nextwave-lead-finder",
   "main": "worker.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2025-11-01",
   "assets": {
-    "directory": "./dist",
+    "directory": "./public",
+    "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "send_email": [
-    { "name": "LEADS", "destination_address": "juicebreath@proton.me" }
+  "kv_namespaces": [
+    { "binding": "STATE" }
   ]
 }
