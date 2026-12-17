@@ -1,0 +1,33 @@
+import { BIZ, SERVICES, CITIES, FAQS, PACKAGES, TRADES } from '../config';
+
+export const GET = () => {
+  const lines = [
+    `# ${BIZ.NAME}`,
+    '',
+    `> ${BIZ.NAME} is a locally owned Sacramento, CA web design and local SEO company. We build websites, set up Google Business Profiles and add chat helpers and Google review replies for contractors and other local service businesses in Sacramento and nearby cities.`,
+    '',
+    '## Contact',
+    `- Phone and text: ${BIZ.PHONE}`,
+    `- Website: ${BIZ.URL}`,
+    '',
+    '## Services',
+    ...SERVICES.map((s) => `- ${s.n}: ${s.s}`),
+    '',
+    '## Packages',
+    ...PACKAGES.map((p) => `- ${p.name}: ${p.setup ? `starting at ${p.setup} setup, then ` : ''}${p.price}/month. ${p.blurb}`),
+    '',
+    '## Who we build for',
+    ...TRADES.map((t) => `- [${t.n}](${BIZ.URL}/web-design/${t.id}/)`),
+    '',
+    '## Service areas',
+    ...CITIES.map((c) => `- ${c}, CA`),
+    '',
+    '## Common questions',
+    ...FAQS.slice(0, 8).map(([q, a]) => `- ${q} ${a}`),
+    '',
+    `- [Pricing](${BIZ.URL}/pricing/)`,
+    `- [Get a free estimate](${BIZ.URL}/get-free-estimate/)`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
