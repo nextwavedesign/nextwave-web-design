@@ -1,12 +1,15 @@
 {
-  "name": "nextwave-lead-finder",
-  "private": true,
+  "name": "site-template",
+  "type": "module",
   "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "deploy": "wrangler deploy"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "wrangler": "^4.50.0"
-  },
-  "type": "module"
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  }
 }
