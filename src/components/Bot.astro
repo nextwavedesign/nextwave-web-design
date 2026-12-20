@@ -1,0 +1,103 @@
+---
+// Animated corner mascot. Original NextWave character: eyes follow the cursor,
+// it blinks, reacts to buttons, and waves with a quote bubble when clicked.
+---
+<div id="nwbot" aria-hidden="false">
+  <a id="nwb-bubble" href="/get-free-estimate/" tabindex="-1">Hi! Want a free website quote? <b>Tap here</b></a>
+  <button id="nwb-btn" type="button" aria-label="NextWave helper robot. Click to say hi.">
+    <svg viewBox="0 0 240 250" width="200" height="208" role="img" aria-hidden="true">
+      <defs>
+        <radialGradient id="nwW" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e4e9ef"/><stop offset="1" stop-color="#b9c3cf"/></radialGradient>
+        <linearGradient id="nwV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3dff"/><stop offset="1" stop-color="#0b1f9a"/></linearGradient>
+        <linearGradient id="nwT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc7c7"/><stop offset="1" stop-color="#14909c"/></linearGradient>
+        <filter id="nwglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="nwb-all">
+        <ellipse cx="120" cy="244" rx="52" ry="6" fill="#000" opacity=".18"/>
+        <!-- top bump + ears -->
+        <rect x="92" y="14" width="52" height="22" rx="10" fill="url(#nwW)"/>
+        <rect x="34" y="40" width="20" height="46" rx="8" fill="url(#nwT)" transform="rotate(-10 44 63)"/>
+        <rect x="186" y="40" width="20" height="46" rx="8" fill="url(#nwT)" transform="rotate(10 196 63)"/>
+        <!-- body -->
+        <path d="M78 150 q42 -14 84 0 q8 40 -6 70 q-36 18 -72 0 q-14 -30 -6 -70z" fill="url(#nwW)"/>
+        <path d="M96 176 h48 q0 34 -24 40 q-24 -6 -24 -40z" fill="url(#nwT)"/>
+        <path d="M92 214 q28 8 56 0" fill="none" stroke="#1b3dff" stroke-width="2.5" opacity=".6"/>
+        <!-- left arm -->
+        <path d="M82 170 q-26 14 -22 38" fill="none" stroke="#dfe5ec" stroke-width="16" stroke-linecap="round"/>
+        <!-- waving right arm -->
+        <g id="nwb-arm" style="transform-origin:158px 172px">
+          <path d="M158 172 q36 -4 40 -46" fill="none" stroke="#dfe5ec" stroke-width="16" stroke-linecap="round"/>
+          <ellipse cx="198" cy="116" rx="11" ry="15" fill="url(#nwW)" transform="rotate(12 198 116)"/>
+        </g>
+        <!-- head -->
+        <rect x="42" y="30" width="156" height="124" rx="58" fill="url(#nwW)"/>
+        <circle cx="48" cy="90" r="11" fill="#2a2f3a"/><circle cx="46" cy="87" r="3.5" fill="#6a7487"/>
+        <!-- visor -->
+        <rect x="58" y="50" width="124" height="84" rx="40" fill="url(#nwV)" stroke="#9fb3ff" stroke-width="3" opacity=".98"/>
+        <ellipse cx="96" cy="62" rx="26" ry="8" fill="#fff" opacity=".18"/>
+        <!-- eyes -->
+        <g id="nwb-eyes" filter="url(#nwglow)">
+          <g id="nwb-eL" style="transform-origin:94px 95px"><path class="arc" d="M80 100 q14 -22 28 0" fill="none" stroke="#eaf4ff" stroke-width="7" stroke-linecap="round"/><circle class="dot" cx="94" cy="95" r="11" fill="#eaf4ff"/></g>
+          <g id="nwb-eR" style="transform-origin:146px 95px"><path class="arc" d="M132 100 q14 -22 28 0" fill="none" stroke="#eaf4ff" stroke-width="7" stroke-linecap="round"/><circle class="dot" cx="146" cy="95" r="11" fill="#eaf4ff"/></g>
+        </g>
+      </g>
+    </svg>
+  </button>
+</div>
+<style is:global>
+#nwbot{position:fixed;right:-58px;top:34vh;z-index:6;transform:rotate(-7deg);transition:right .9s cubic-bezier(.2,1.3,.4,1),transform .3s}
+#nwbot.in{right:-34px}
+#nwbot:hover{right:-6px}
+#nwb-btn{display:block;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.32));-webkit-tap-highlight-color:transparent}
+#nwb-btn:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:24px}
+#nwb-all{animation:nwfloat 4.2s ease-in-out infinite;transform-origin:120px 240px}
+@keyframes nwfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#nwbot.wave #nwb-arm{animation:nwwave .5s ease-in-out 4}
+@keyframes nwwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+#nwbot.hop #nwb-all{animation:nwhop .6s ease-out 1}
+@keyframes nwhop{0%{transform:translateY(0)}35%{transform:translateY(-26px) scale(1.03)}70%{transform:translateY(0) scale(.98,1.03)}100%{transform:translateY(0)}}
+#nwb-eL,#nwb-eR{transition:transform .12s ease-out}
+#nwb-eL .dot,#nwb-eR .dot{display:none}#nwbot.wow .arc{display:none}#nwbot.wow .dot{display:block}
+#nwb-bubble{position:absolute;right:160px;top:-4px;width:190px;background:#fff;color:#0e2a47;font:600 .9rem/1.3 Inter,system-ui,sans-serif;padding:.7rem .9rem;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+#nwb-bubble b{color:#0d8aa6;text-decoration:underline}
+#nwbot.say #nwb-bubble{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:900px){#nwbot{display:none}}
+@media (prefers-reduced-motion:reduce){#nwb-all,#nwbot.wave #nwb-arm,#nwbot.hop #nwb-all{animation:none}#nwbot{transition:none}}
+</style>
+<script>
+const bot = document.getElementById('nwbot');
+if (bot) {
+  const L = document.getElementById('nwb-eL'), R = document.getElementById('nwb-eR');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => bot.classList.add('in'), 700);
+  let sayTimer;
+  const say = (ms = 6000) => { bot.classList.add('say'); clearTimeout(sayTimer); sayTimer = setTimeout(() => bot.classList.remove('say'), ms); };
+  const wave = () => { bot.classList.remove('wave', 'hop'); void bot.offsetWidth; bot.classList.add('wave', 'hop'); setTimeout(() => bot.classList.remove('wave', 'hop'), 2200); };
+  // eyes follow the cursor
+  let look = (x, y) => {
+    const r = document.getElementById('nwb-btn').getBoundingClientRect();
+    const cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.46;
+    const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+    const mx = (dx / d) * 9 * k, my = (dy / d) * 7 * k;
+    const t = 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px)';
+    L.dataset.t = t; R.dataset.t = t; draw();
+  };
+  let blink = 1, wow = 1;
+  const draw = () => { const t = L.dataset.t || ''; const s = 'scale(' + (wow).toFixed(2) + ',' + (wow * blink).toFixed(2) + ')'; L.style.transform = t + ' ' + s; R.style.transform = t + ' ' + s; };
+  if (!reduce) addEventListener('mousemove', (e) => look(e.clientX, e.clientY), { passive: true });
+  // blink
+  const doBlink = () => { blink = 0.08; draw(); setTimeout(() => { blink = 1; draw(); }, 130); setTimeout(doBlink, 2800 + Math.random() * 3200); };
+  if (!reduce) setTimeout(doBlink, 2200);
+  // surprise at buttons
+  document.addEventListener('mouseover', (e) => { if (e.target.closest && e.target.closest('a.btn,button.btn,.btn')) { wow = 1.22; bot.classList.add('wow'); draw(); } }, { passive: true });
+  document.addEventListener('mouseout', (e) => { if (e.target.closest && e.target.closest('a.btn,button.btn,.btn')) { wow = 1; bot.classList.remove('wow'); draw(); } }, { passive: true });
+  // click: wave and show quote bubble
+  document.getElementById('nwb-btn').addEventListener('click', () => { wave(); say(7000); });
+  if (!reduce) setInterval(() => { if (!bot.classList.contains('say')) { bot.classList.remove('wave'); void bot.offsetWidth; bot.classList.add('wave'); setTimeout(() => bot.classList.remove('wave'), 2200); } }, 14000);
+  // greet once per visit
+  try {
+    if (!sessionStorage.getItem('nwbot')) { sessionStorage.setItem('nwbot', '1'); setTimeout(() => { wave(); say(6500); }, 3500); }
+  } catch (e) {}
+  draw();
+}
+</script>
