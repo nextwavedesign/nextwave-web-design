@@ -8,8 +8,8 @@
 export const BIZ = {
   NAME: 'NextWave Web Design',
   SHORT: 'NextWave',
-  PHONE: '(916) 813-7550', // from the NextWave flyer
-  TEL: '+19168137550',
+  PHONE: '(916) 822-6075', // NextWave Google Voice number
+  TEL: '+19168226075',
   SMS_BODY: 'Hi NextWave, I would like a free estimate for a website.', // used in tel: and sms: links
   EMAIL: 'juicebreath@proton.me',
   CITY: 'Sacramento',
@@ -18,7 +18,7 @@ export const BIZ = {
   SCHEMA_TYPE: 'ProfessionalService', // LocalBusiness, HouseCleaning, Plumber, HomeAndConstructionBusiness...
   SERVICE: 'Web Design and Local SEO', // used in page titles
   HOME_TITLE: 'Sacramento Web Design and SEO for Contractors | NextWave', // home page title (about 60 characters)
-  HOME_DESC: 'Sacramento web design, local SEO and AI automation for roofers, plumbers, HVAC and electricians. Get more calls from Google. Call (916) 813-7550.',
+  HOME_DESC: 'Sacramento web design, local SEO and AI automation for roofers, plumbers, HVAC and electricians. Get more calls from Google. Call (916) 822-6075.',
   TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Serving Sacramento and nearby cities.',
   EYEBROW: 'Sacramento web design and local SEO',
   HEADLINE: 'Grow your business with websites and AI automation.',
