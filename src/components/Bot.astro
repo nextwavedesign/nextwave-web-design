@@ -45,10 +45,10 @@ const kb = [
       </defs>
       <g id="nwb-all">
         <!-- floating icon bubbles -->
-        <g class="nwb-ic i1"><circle cx="46" cy="40" r="27" fill="url(#nwBb)"/><path d="M62 60l14 10-4 -16z" fill="#4fc8e6"/><rect x="29" y="35" width="9" height="9" fill="#7ffcf5"/><rect x="42" y="35" width="9" height="9" fill="#7ffcf5"/><rect x="55" y="35" width="9" height="9" fill="#7ffcf5"/></g>
-        <g class="nwb-ic i2"><circle cx="214" cy="42" r="21" fill="url(#nwBb)"/><path d="M196 58l-9 10 17 -4z" fill="#4fc8e6"/><rect x="211" y="29" width="6" height="17" rx="2" fill="#7ffcf5"/><circle cx="214" cy="52" r="3.4" fill="#7ffcf5"/></g>
-        <g class="nwb-ic i3"><circle cx="42" cy="190" r="26" fill="url(#nwBb)"/><path d="M62 172l12 -8 -4 14z" fill="#4fc8e6"/><circle cx="42" cy="190" r="12" fill="none" stroke="#7ffcf5" stroke-width="6" stroke-dasharray="5 3.6"/><circle cx="42" cy="190" r="8" fill="none" stroke="#7ffcf5" stroke-width="3"/></g>
-        <g class="nwb-ic i4"><circle cx="216" cy="190" r="26" fill="url(#nwBb)"/><path d="M196 172l-12 -8 4 14z" fill="#4fc8e6"/><path d="M226 178a10 10 0 0 0 -13 12l-14 14 4 4 14 -14a10 10 0 0 0 12 -13l-6 6 -5 -1 -1 -5z" fill="#7ffcf5"/></g>
+        <g class="nwb-ic i1" data-chat="1"><title>Chat with us</title><circle cx="46" cy="40" r="27" fill="url(#nwBb)"/><path d="M62 60l14 10-4 -16z" fill="#4fc8e6"/><rect x="29" y="35" width="9" height="9" fill="#7ffcf5"/><rect x="42" y="35" width="9" height="9" fill="#7ffcf5"/><rect x="55" y="35" width="9" height="9" fill="#7ffcf5"/></g>
+        <g class="nwb-ic i2" data-href="/get-free-estimate/"><title>Get a free estimate</title><circle cx="214" cy="42" r="21" fill="url(#nwBb)"/><path d="M196 58l-9 10 17 -4z" fill="#4fc8e6"/><rect x="211" y="29" width="6" height="17" rx="2" fill="#7ffcf5"/><circle cx="214" cy="52" r="3.4" fill="#7ffcf5"/></g>
+        <g class="nwb-ic i3" data-href="/services/ai-business-automation/"><title>AI chatbot and review replies</title><circle cx="42" cy="190" r="26" fill="url(#nwBb)"/><path d="M62 172l12 -8 -4 14z" fill="#4fc8e6"/><circle cx="42" cy="190" r="12" fill="none" stroke="#7ffcf5" stroke-width="6" stroke-dasharray="5 3.6"/><circle cx="42" cy="190" r="8" fill="none" stroke="#7ffcf5" stroke-width="3"/></g>
+        <g class="nwb-ic i4" data-href="/services/website-design/"><title>Website design and local SEO</title><circle cx="216" cy="190" r="26" fill="url(#nwBb)"/><path d="M196 172l-12 -8 4 14z" fill="#4fc8e6"/><path d="M226 178a10 10 0 0 0 -13 12l-14 14 4 4 14 -14a10 10 0 0 0 12 -13l-6 6 -5 -1 -1 -5z" fill="#7ffcf5"/></g>
         <!-- character -->
         <g id="nwb-char">
           <!-- flame -->
@@ -85,7 +85,7 @@ const kb = [
 #nwb-btn:focus-visible{outline:3px solid #6fd11b;outline-offset:4px;border-radius:24px}
 #nwb-btn:hover svg{transform:scale(1.04)}#nwb-btn svg{transition:transform .2s;display:block}
 #nwb-char{animation:nwfloat 3.6s ease-in-out infinite;transform-origin:130px 200px}
-.nwb-ic{animation:nwbob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.nwb-ic.i2{animation-delay:-.8s}.nwb-ic.i3{animation-delay:-1.6s}.nwb-ic.i4{animation-delay:-2.4s}
+.nwb-ic{animation:nwbob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.nwb-ic[data-href],.nwb-ic[data-chat]{cursor:pointer}.nwb-ic:hover circle:first-child{filter:brightness(1.25)}.nwb-ic.i2{animation-delay:-.8s}.nwb-ic.i3{animation-delay:-1.6s}.nwb-ic.i4{animation-delay:-2.4s}
 @keyframes nwbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.05)}}
 #nwb-fl{animation:nwflame .35s ease-in-out infinite alternate;transform-origin:130px 196px}
 @keyframes nwflame{from{transform:scaleY(.8)}to{transform:scaleY(1.2)}}
@@ -227,6 +227,8 @@ if (bot) {
   const close = () => { panel.hidden = true; bot.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); };
   btn.addEventListener('click', () => (panel.hidden ? open() : close()));
   $('nwb-x').addEventListener('click', close);
+  // the four floating icon bubbles: each one goes to a different part of the site
+  document.querySelectorAll('.nwb-ic[data-href]').forEach((g) => g.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); location.href = g.getAttribute('data-href'); }));
   $('nwb-bubble').addEventListener('click', (e) => { e.preventDefault(); open(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
   draw();
