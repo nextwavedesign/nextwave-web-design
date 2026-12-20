@@ -112,8 +112,10 @@ export const GALLERY: PhotoKey[] = ['d', 'e', 'f'];
 /* Pricing page. Leave price '' to show "Custom quote". Example: '$99' shows "$99 / month". */
 export interface Pkg { name: string; blurb: string; setup?: string; price: string; featured?: boolean; items: string[] }
 export const PACKAGES: Pkg[] = [
-  { name: 'Website Launch', blurb: 'Everything you need to get online and start getting calls.', setup: '$699', price: '$39', items: ['Custom professional website', 'Mobile-friendly design', 'Call, text and quote-request buttons', 'Google Business Profile setup', 'Local SEO basics for your city', 'Hosting and updates included'] },
-  { name: 'Business Growth', blurb: 'Your website plus an AI chatbot and automatic replies to your Google reviews.', setup: '$1,199', price: '$99', featured: true, items: ['Everything in Website Launch', 'AI chatbot answering questions 24/7', 'Automatic replies to your Google reviews', 'Automated booking and follow-up', 'Ongoing local SEO and monthly reports'] },
+  { name: 'Starter', blurb: 'A clean small website, 1 to 4 pages, to get you online and getting calls.', setup: '$500', price: '$89', items: ['Custom professional website, 1 to 4 pages', 'Mobile-friendly design', 'Call, text and quote-request buttons', 'Hosting and domain setup included', 'Email support', 'Up to 2 small edits per month'] },
+  { name: 'Trade Package', blurb: 'A 5 to 7 page site built for your trade, with forms, photos and reviews.', setup: '$799', price: '$99', featured: true, items: ['5 to 7 pages built for your trade', 'Quote and booking forms', 'Photo gallery and review widgets', 'Google Business Profile setup', 'Local SEO basics for your city', 'Hosting and up to 3 small edits per month'] },
+  { name: 'Standard Build', blurb: 'A full custom site, 8 to 12 pages, with SEO and analytics.', setup: '$1,500', price: '$100', items: ['8 to 12 custom pages', 'Blog setup', 'SEO setup with service and city pages', 'Analytics and tracking', 'Contact and booking forms', 'Hosting and support included'] },
+  { name: 'Premium', blurb: 'Large builds with 15 or more pages and custom features.', setup: '$3,000', price: '$100', items: ['15 or more pages', 'Online store or membership features', 'Custom functionality', 'Site migrations and multi-location sites', 'Work beyond the agreed scope billed at $85 per hour', 'Priority support'] },
 ];
 
 /* One landing page per trade at /web-design/<id>/ . Each needs its own real services so the pages are not duplicates. */
