@@ -1,15 +1,16 @@
 ---
 import '../styles/global.css';
 import Bot from '../components/Bot.astro';
-import { BIZ, CITYST, SERVICES, CITIES, FAQS, slug } from '../config';
+import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, slug } from '../config';
 
 interface Props {
   title: string; // page-specific title (the business name is added automatically)
   description: string;
   home?: boolean;
   faqSchema?: boolean;
+  extraSchema?: object;
 }
-const { title, description: rawDesc, home = false, faqSchema = false } = Astro.props;
+const { title, description: rawDesc, home = false, faqSchema = false, extraSchema } = Astro.props;
 const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
 const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : `${title} | ${BIZ.SHORT}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -25,6 +26,9 @@ const business = {
   url: BIZ.URL,
   description: `${BIZ.NAME} provides ${BIZ.SERVICE} in ${CITYST} and nearby cities.`,
   areaServed: CITIES,
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
+  logo: `${BIZ.URL}/images/logo.png`,
+  image: `${BIZ.URL}/images/logo.png`,
   ...(BIZ.SCHEMA_HOURS ? { openingHours: BIZ.SCHEMA_HOURS } : {}),
 };
 const faq = {
@@ -51,6 +55,7 @@ const faq = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
   </head>
   <body>

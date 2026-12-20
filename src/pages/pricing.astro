@@ -3,8 +3,32 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, PACKAGES } from '../config';
+const num = (v: string) => v.replace(/[^0-9.]/g, '');
+const pricingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${BIZ.NAME} website packages`,
+  itemListElement: PACKAGES.filter((p) => p.price).map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: `${p.name} website package`,
+      description: `${p.blurb} ${p.setup ? `Starting at ${p.setup} setup, then ${p.price} per month.` : ''} Includes: ${p.items.join('; ')}.`,
+      provider: { '@type': 'ProfessionalService', name: BIZ.NAME, url: BIZ.URL },
+      areaServed: 'Sacramento, CA',
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'USD',
+        price: num(p.price),
+        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'USD', price: num(p.price), unitCode: 'MON', unitText: 'month' },
+        url: `${BIZ.URL}/pricing/`,
+      },
+    },
+  })),
+};
 ---
-<Base title="Web Design and SEO Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento contractors from ${BIZ.NAME}, starting at $500. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
+<Base extraSchema={pricingSchema} title="Web Design and SEO Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento contractors from ${BIZ.NAME}, starting at $500. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
   <PageHead eyebrow="Packages" title="Four simple packages" text="Pick the size that fits, or ask for a custom plan. We quote every project in writing before work starts." crumbs={[['Pricing', '/pricing/']]} />
   <section>
     <div class="wrap">

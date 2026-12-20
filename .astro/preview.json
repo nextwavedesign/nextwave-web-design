@@ -1,0 +1,14 @@
+{
+	"pid": 771,
+	"port": 4398,
+	"url": "http://localhost:4398",
+	"urls": {
+		"local": [
+			"http://localhost:4398/"
+		],
+		"network": [],
+		"networkInterfaceNames": []
+	},
+	"background": true,
+	"startedAt": "2026-12-17T02:32:46.085Z"
+}

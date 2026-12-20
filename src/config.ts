@@ -34,6 +34,9 @@ export const BIZ = {
   GOOGLE_REVIEW_URL: '', // paste the Google review link here when you have it
 } as const;
 
+/* Your public profiles (Google Business Profile, YouTube, etc). Paste full https:// links here; they are added to the site's hidden business info. */
+export const SAME_AS: string[] = [];
+
 export const CITYST = `${BIZ.CITY}, ${BIZ.ST}`;
 
 /* Photos live in /public/images. Replace the files (keep the names) or change the paths. */
