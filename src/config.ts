@@ -26,7 +26,7 @@ export const BIZ = {
   STD_H: 'Your business deserves to be seen',
   STD_P: 'Every site starts from a proven structure: clear services, a page for each city you serve, a tap-to-call button and a simple way to request a quote. We fill it with your details, your photos and your words.',
   ABOUT:
-    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build contractor websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for roofers, plumbers, electricians, HVAC companies, painters, landscapers and other local businesses in Sacramento, Roseville, Elk Grove, Folsom and nearby cities. You work directly with the people building it.',
+    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build contractor websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for roofers, plumbers, electricians, HVAC companies, painters, landscapers and other local businesses in Sacramento, Roseville, Elk Grove, Folsom, Rancho Cordova, Citrus Heights, Rocklin, Davis and nearby cities. You work directly with the people building it.',
   SERVICES_SUB: 'Website design with local SEO, plus AI chatbots and automation, for Sacramento contractors and local businesses.',
   HOURS: [['Every day', 'Open 24/7']],
   HOURS_SHORT: 'Open 24/7', // shown in the top bar
@@ -67,7 +67,34 @@ export const SERVICES: Service[] = [
 ];
 
 /* Cities: each one gets its own page at /service-areas/<city>/ */
-export const CITIES = ['Sacramento', 'North Highlands', 'Roseville', 'Rocklin', 'Citrus Heights', 'Antelope', 'Elk Grove', 'Folsom'];
+export const CITIES = ['Sacramento', 'West Sacramento', 'North Highlands', 'Rio Linda', 'Antelope', 'Citrus Heights', 'Carmichael', 'Fair Oaks', 'Orangevale', 'Rancho Cordova', 'Elk Grove', 'Galt', 'Folsom', 'El Dorado Hills', 'Roseville', 'Rocklin', 'Lincoln', 'Granite Bay', 'Loomis', 'Auburn', 'Placerville', 'Davis', 'Woodland'];
+
+/* County and close neighbors for each city page (keeps every city page different and helps local search) */
+export const CITY_INFO: Record<string, { county: string; near: string[] }> = {
+  'Sacramento': { county: 'Sacramento County', near: ['West Sacramento', 'North Highlands', 'Elk Grove'] },
+  'West Sacramento': { county: 'Yolo County', near: ['Sacramento', 'Davis', 'Woodland'] },
+  'North Highlands': { county: 'Sacramento County', near: ['Antelope', 'Rio Linda', 'Citrus Heights'] },
+  'Rio Linda': { county: 'Sacramento County', near: ['North Highlands', 'Antelope', 'Sacramento'] },
+  'Antelope': { county: 'Sacramento County', near: ['North Highlands', 'Citrus Heights', 'Roseville'] },
+  'Citrus Heights': { county: 'Sacramento County', near: ['Fair Oaks', 'Orangevale', 'Antelope'] },
+  'Carmichael': { county: 'Sacramento County', near: ['Fair Oaks', 'Citrus Heights', 'Sacramento'] },
+  'Fair Oaks': { county: 'Sacramento County', near: ['Carmichael', 'Orangevale', 'Citrus Heights'] },
+  'Orangevale': { county: 'Sacramento County', near: ['Fair Oaks', 'Folsom', 'Citrus Heights'] },
+  'Rancho Cordova': { county: 'Sacramento County', near: ['Folsom', 'Sacramento', 'Elk Grove'] },
+  'Elk Grove': { county: 'Sacramento County', near: ['Sacramento', 'Galt', 'Rancho Cordova'] },
+  'Galt': { county: 'Sacramento County', near: ['Elk Grove', 'Sacramento', 'Rancho Cordova'] },
+  'Folsom': { county: 'Sacramento County', near: ['El Dorado Hills', 'Orangevale', 'Rancho Cordova'] },
+  'El Dorado Hills': { county: 'El Dorado County', near: ['Folsom', 'Rancho Cordova', 'Placerville'] },
+  'Roseville': { county: 'Placer County', near: ['Rocklin', 'Lincoln', 'Granite Bay'] },
+  'Rocklin': { county: 'Placer County', near: ['Roseville', 'Loomis', 'Lincoln'] },
+  'Lincoln': { county: 'Placer County', near: ['Rocklin', 'Roseville', 'Auburn'] },
+  'Granite Bay': { county: 'Placer County', near: ['Roseville', 'Loomis', 'Folsom'] },
+  'Loomis': { county: 'Placer County', near: ['Rocklin', 'Granite Bay', 'Auburn'] },
+  'Auburn': { county: 'Placer County', near: ['Loomis', 'Lincoln', 'Rocklin'] },
+  'Placerville': { county: 'El Dorado County', near: ['El Dorado Hills', 'Folsom', 'Auburn'] },
+  'Davis': { county: 'Yolo County', near: ['West Sacramento', 'Woodland', 'Sacramento'] },
+  'Woodland': { county: 'Yolo County', near: ['Davis', 'West Sacramento', 'Sacramento'] },
+};
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* Hero tabs on the home page: [label, sentence] */

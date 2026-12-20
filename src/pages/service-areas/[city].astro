@@ -3,18 +3,21 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import Cta from '../../components/Cta.astro';
-import { BIZ, CITIES, slug } from '../../config';
+import { BIZ, CITIES, CITY_INFO, slug } from '../../config';
 
 export function getStaticPaths() {
   return CITIES.map((c) => ({ params: { city: slug(c) }, props: { c } }));
 }
 const { c } = Astro.props;
+const info = CITY_INFO[c];
 ---
-<Base title={`${BIZ.SERVICE} in ${c}`} description={`${BIZ.NAME} provides ${BIZ.SERVICE} for contractors and local businesses in ${c}, ${BIZ.ST}. Call ${BIZ.PHONE} for a free quote.`}>
-  <PageHead eyebrow="Service area" title={`Web design in ${c}`} text={`Websites, local SEO and AI tools for ${c} contractors and service businesses.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
+<Base title={`${c} Web Design and Local SEO`} description={`${c} web design and local SEO for contractors and local businesses in ${info.county}. ${BIZ.NAME}: websites, Google Business Profile and AI tools. Call ${BIZ.PHONE}.`}>
+  <PageHead eyebrow="Service area" title={`Web design in ${c}, CA`} text={`Websites, local SEO and AI tools for ${c} contractors and service businesses.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
   <section>
     <div class="wrap">
       <p class="muted" style="max-width:42rem">NextWave builds websites for contractors and local service businesses in {c}: roofers, plumbers, HVAC companies, electricians and more. Each site gets a page for every service you offer, local SEO and a quick way for {c} customers to call or request a quote.</p>
+      <p class="muted" style="max-width:42rem">If you work in {c} and {info.county}, your website should say so. We build a page for each service and each city you cover, set up your Google Business Profile, and add click-to-call and text buttons, so people searching for {c} web design, {c} contractors or the services you offer can find you and reach you fast. We also work with businesses in nearby {info.near.map((n, i) => (i === info.near.length - 1 ? 'and ' + n : n + ', ')).join('')}.</p>
+      <p class="muted">Nearby: {info.near.map((n, i) => <><a href={`/service-areas/${slug(n)}/`}>{n}</a>{i < info.near.length - 1 ? ', ' : ''}</>)}</p>
       <a class="btn" href={`/get-free-estimate/?city=${encodeURIComponent(c)}`}>Get a free estimate in {c}</a>
     </div>
   </section>
