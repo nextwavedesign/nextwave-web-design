@@ -5,10 +5,21 @@ import Photo from '../components/Photo.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Faqs from '../components/Faqs.astro';
 import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, TABS, FEATURES, TRADES } from '../config';
+import { BIZ, CITYST, TABS, FEATURES, TRADES, REVIEWS } from '../config';
+const videoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'What NextWave Web Design does',
+  description: 'A 30 second look at how NextWave builds websites, local SEO and AI automation for Sacramento contractors and local businesses.',
+  thumbnailUrl: `${BIZ.URL}/video/nextwave-explainer-poster.jpg`,
+  contentUrl: `${BIZ.URL}/video/nextwave-explainer.mp4`,
+  uploadDate: '2026-12-20',
+  duration: 'PT33S',
+};
+const short = (t: string) => { const f = t.split('\n\n')[0]; return f.length > 230 ? f.slice(0, 227).replace(/\s+\S*$/, '') + '...' : f; };
 const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
 ---
-<Base title="Home" description={desc} home faqSchema>
+<Base title="Home" description={desc} home faqSchema extraSchema={videoSchema}>
   <div class="hero">
     <div class="slides">
       <Photo k="a" class="slide" eager />
@@ -96,6 +107,37 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
     </div>
   </section>
 
+  <section class="vidband">
+    <div class="wrap">
+      <p class="eyebrow">See it in 30 seconds</p>
+      <h2>What we do for local businesses</h2>
+      <div class="vidbox">
+        <video controls preload="none" playsinline poster="/video/nextwave-explainer-poster.jpg" aria-label="NextWave Web Design explainer video">
+          <source src="/video/nextwave-explainer.mp4" type="video/mp4" />
+          Your browser cannot play this video. Call or text {BIZ.PHONE} and we will walk you through it.
+        </video>
+      </div>
+      <p class="vidnote">Websites, local SEO and AI automation for Sacramento contractors and local trades. <a href="/get-free-estimate/">Get a free estimate</a></p>
+    </div>
+  </section>
+  {REVIEWS.length > 0 && (
+    <section class="rvband rvhome">
+      <div class="wrap">
+        <h2>What people say about us</h2>
+        <div class="rvhead"><div class="big">5.0</div><div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div></div>
+        <div class="rvgrid">
+          {REVIEWS.map(([name, text], i) => (
+            <figure class={`rvcard r${i % 3}`}>
+              <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote><p>“{short(text)}”</p></blockquote>
+              <figcaption><span class="av">{name[0].toUpperCase()}</span><span><b>{name}</b><small>Google review</small></span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="more"><a class="btn" href="/reviews/">Read all reviews</a></div>
+      </div>
+    </section>
+  )}
   <Cta />
   <PipelineBg />
 </Base>

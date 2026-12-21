@@ -3,21 +3,27 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, REVIEWS } from '../config';
+const link = BIZ.GOOGLE_REVIEW_URL || 'https://www.google.com/search?q=NextWave+Web+Design+Sacramento+reviews';
 ---
-<Base title="Sacramento Web Design Reviews" description={`Customer reviews for ${BIZ.NAME}, a Sacramento web design and local SEO company.`}>
-  <PageHead eyebrow="Reviews" title="What our clients say" text="Feedback from local customers." crumbs={[['Reviews', '/reviews/']]} />
-  <section>
+<Base title="Sacramento Web Design Reviews" description={`Google reviews for ${BIZ.NAME}, a Sacramento web design and local SEO company. See what local businesses say, then get your free estimate.`}>
+  <PageHead eyebrow="Reviews" title="What people say about us" text="Real Google reviews, written by the people who left them." crumbs={[['Reviews', '/reviews/']]} />
+  <section class="rvband">
     <div class="wrap">
-      {REVIEWS.length > 0 ? (
-        <div class="cards">
-          {REVIEWS.map(([name, text]) => (
-            <div class="card rv"><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span><p>“{text}”</p><cite>{name}</cite></div>
-          ))}
-        </div>
-      ) : (
-        <p class="muted">Customer reviews are coming soon. Add real reviews to the REVIEWS list in <code>src/config.ts</code>.</p>
-      )}
-      {BIZ.GOOGLE_REVIEW_URL && <p><a class="btn alt" href={BIZ.GOOGLE_REVIEW_URL}>Leave a review on Google</a></p>}
+      <div class="rvhead">
+        <div class="big">5.0</div>
+        <div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div>
+        <a class="btn" href={link} target="_blank" rel="noopener">{BIZ.GOOGLE_REVIEW_URL ? 'Leave a review on Google' : 'See us on Google'}</a>
+      </div>
+      <div class="rvgrid">
+        {REVIEWS.map(([name, text], i) => (
+          <figure class={`rvcard r${i % 3}`}>
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>{text.split('\n\n').map((t, k, a) => <p>{k === 0 ? '“' : ''}{t}{k === a.length - 1 ? '”' : ''}</p>)}</blockquote>
+            <figcaption><span class="av">{name[0].toUpperCase()}</span><span><b>{name}</b><small>Google review</small></span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="rvnote">Worked with us? We would love to hear how it went. Reviews are posted on Google exactly as written.</p>
     </div>
   </section>
   <Cta />

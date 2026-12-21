@@ -134,7 +134,10 @@ export const FAQS: [string, string][] = [
 
 /* Reviews: [name, text]. Leave empty until you have real ones.
    Only add reviews from this business's own customers. */
-export const REVIEWS: [string, string][] = [];
+export const REVIEWS: [string, string][] = [
+  ['Gianna M', "As a local Sacramento business, we highly recommend NextWave Web Design to anyone looking for professional website design and AI-powered business solutions! They understand what it takes to build a modern, professional website that makes a great first impression and helps businesses attract more customers.\n\nTheir knowledge of website development, mobile-friendly design, SEO, and AI automation really stands out. They go beyond just building a website and understand how technology can help businesses save time, generate leads, and grow.\n\nIf you're a small business in Sacramento or the surrounding areas looking for affordable website design, local SEO, AI chatbots, business automation, or a complete website redesign, NextWave Web Design is worth checking out.\n\nProfessional, knowledgeable, and committed to helping local businesses succeed. Highly recommended!"],
+  ['xxjennevaxx', "As a local Sacramento business, we highly recommend this company to anyone looking for professional web design and digital marketing services! They understand the importance of building a strong online presence and creating a website that not only looks great but is designed to attract customers and generate leads.\n\nTheir knowledge of local SEO, Google Business Profile optimization, and digital marketing strategies really sets them apart. They understand how to help Sacramento businesses improve their online visibility, rank higher in local search results, and stand out from the competition.\n\nIf you're a small business in Sacramento or the surrounding areas looking for affordable, professional web design, website development, local SEO, or digital marketing services, this is the company to work with. Professional, knowledgeable, and genuinely invested in helping local businesses grow and succeed. Highly recommend!"],
+];
 
 /* Gallery: which photos to show */
 export const GALLERY: PhotoKey[] = ['d', 'e', 'f'];
