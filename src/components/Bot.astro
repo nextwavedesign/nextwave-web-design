@@ -184,7 +184,7 @@ if (bot) {
     const note = lead.biz ? 'Chat lead. Business: ' + lead.biz : 'Chat lead';
     reply('Sending your details...');
     try {
-      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: lead.name, phone: lead.phone, city: lead.city || '', svc: 'Website chat', msg: note, website: '' }) });
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: lead.name, phone: lead.phone, city: lead.city || '', svc: 'Website chat', msg: note, nw_trap: '' }) });
       if (!r.ok) throw 0;
       reply('Thanks ' + lead.name.split(' ')[0] + '! We will call or text you at ' + lead.phone + ' soon.', () => { bot.classList.add('hop'); setTimeout(() => bot.classList.remove('hop'), 700); menu(); });
     } catch (e) {

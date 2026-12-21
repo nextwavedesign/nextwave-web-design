@@ -17,7 +17,7 @@ export default {
     try { d = await request.json(); } catch { return new Response('Bad request', { status: 400 }); }
 
     // hidden "website" box: real visitors leave it empty, bots fill it in
-    if (d.website) return Response.json({ ok: true });
+    if (d.nw_trap) return Response.json({ ok: true });
 
     const name = clean(d.name, 80);
     const phone = clean(d.phone, 40);

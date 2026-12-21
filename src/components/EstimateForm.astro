@@ -8,7 +8,7 @@ import { BIZ, CITIES, SERVICES, PACKAGES } from '../config';
     <label>City<select name="city">{CITIES.map((c) => <option>{c}</option>)}</select></label>
     <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}{PACKAGES.map((k) => <option>{k.name}</option>)}</select></label>
     <label>Details<textarea name="msg" rows="3" placeholder="Tell us about your project and preferred day"></textarea></label>
-    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input class="hp" name="nw_trap" id="nw_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" />
     <button class="btn" type="submit">Send my request</button>
   </form>
   <div class="done" role="status">
