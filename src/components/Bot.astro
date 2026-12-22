@@ -32,7 +32,7 @@ const kb = [
       <button type="submit" aria-label="Send">&#10148;</button>
     </form>
   </div>
-  <a id="nwb-bubble" href="#" tabindex="-1">Hi! Need a website? <b>Ask me anything</b></a>
+  <a id="nwb-bubble" href="#" tabindex="-1">Hello! &#128075; Need a website? <b>Ask me anything</b></a>
   <button id="nwb-btn" type="button" aria-label="Open the NextWave chat assistant" aria-expanded="false">
     <span id="nwb-dot" aria-hidden="true"></span>
     <svg viewBox="-20 -24 300 290" width="196" height="190" role="img" aria-hidden="true">
@@ -114,8 +114,6 @@ const kb = [
 @keyframes nwpulse{0%,100%{opacity:1}50%{opacity:.5}}
 #nwb-eL,#nwb-eR{transition:transform .12s ease-out}
 #nwb-head{transition:transform .2s ease-out}
-#nwbot.wave #nwb-armR{animation:nwwave .45s ease-in-out 5}
-@keyframes nwwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
 #nwbot.hop #nwb-char{animation:nwhop .6s ease-out 1}
 @keyframes nwhop{0%{transform:translateY(0)}35%{transform:translateY(-22px)}70%{transform:translateY(0) scale(1.02,.98)}100%{transform:translateY(0)}}
 #nwbot.talk #nwb-mouth{animation:nwtalk .3s ease-in-out infinite}
@@ -153,6 +151,11 @@ const kb = [
 /* still until the mouse is on him (or he has keyboard focus) */
 #nwb-btn:not(:hover):not(:focus-visible) svg *{animation:none!important}
 .nwb-wr{transform:rotate(-70deg)}.nwb-dots{transform:rotate(-10deg)}.nwb-ex{transform:rotate(-15deg)}#nwb-fl{transform:scaleY(.75)}
+/* high wave and hello, even when the mouse is not on him */
+#nwbot.wave #nwb-btn svg #nwb-armR{animation:nwwave 2.4s ease-in-out 1!important}
+@keyframes nwwave{0%,100%{transform:translate(0,0) rotate(0) scale(1)}14%,86%{transform:translate(52px,-50px) rotate(-145deg) scale(1.55)}26%,50%,74%{transform:translate(58px,-44px) rotate(-115deg) scale(1.55)}38%,62%{transform:translate(46px,-56px) rotate(-172deg) scale(1.55)}}
+#nwbot.talk #nwb-btn svg #nwb-mouth{animation:nwtalk .3s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){#nwbot.wave #nwb-btn svg #nwb-armR,#nwbot.talk #nwb-btn svg #nwb-mouth{animation:none!important}}
 </style>
 <script>
 const bot = document.getElementById('nwbot');
@@ -174,11 +177,16 @@ if (bot) {
     headT = 'rotate(' + ((dx / d) * 5 * k).toFixed(1) + 'deg) translate(' + ((dx / d) * 3 * k).toFixed(1) + 'px,' + ((dy / d) * 2 * k).toFixed(1) + 'px)';
     draw();
   };
-  if (!reduce) btn.addEventListener('mousemove', (e) => look(e.clientX, e.clientY), { passive: true });
-  btn.addEventListener('mouseleave', () => { tx = ''; headT = ''; squint = 1; draw(); });
+  if (!reduce) addEventListener('mousemove', (e) => look(e.clientX, e.clientY), { passive: true });
+  /* eyes open wide when you are about to click something */
+  const CLICKY = 'a,button,.btn,summary,input,select,textarea,label,[data-href],[data-chat]';
+  const wide = (on) => (e) => { if (!reduce && e.target.closest && e.target.closest(CLICKY)) { squint = on ? 1.3 : 1; draw(); } };
+  document.addEventListener('mouseover', wide(true), { passive: true });
+  document.addEventListener('mouseout', wide(false), { passive: true });
     const wave = () => { bot.classList.remove('wave', 'hop'); void bot.offsetWidth; bot.classList.add('wave', 'hop'); setTimeout(() => bot.classList.remove('wave', 'hop'), 2400); };
   let sayT; const say = (ms) => { bot.classList.add('say'); clearTimeout(sayT); sayT = setTimeout(() => bot.classList.remove('say'), ms || 6000); };
-  try { if (!sessionStorage.getItem('nwbot')) { sessionStorage.setItem('nwbot', '1'); setTimeout(() => { if (opened) return; wave(); say(7000); bot.classList.add('unread'); }, 3500); } } catch (e) {}
+  /* wave hello every time a page loads */
+  setTimeout(() => { if (opened) return; wave(); say(6000); bot.classList.add('talk'); setTimeout(() => bot.classList.remove('talk'), 1500); }, 1200);
 
   /* ---------- chat ---------- */
   var opened = false;
