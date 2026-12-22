@@ -19,7 +19,7 @@ const WORK = [
   <section><div class="wrap"><div class="pf">
     {WORK.map((w) => (
       <a class="card" href={w.url} target="_blank" rel="noopener">
-        <img src={`/images/portfolio/${w.img}.jpg`} alt={`Home page of ${w.n}`} width="960" height="600" loading="lazy" />
+        <img src={`/images/portfolio/${w.img}.jpg`} alt={`${w.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
         <span class="pf-t"><small>{w.tag}</small><strong>{w.n}</strong><span>{w.d}</span><b>View site →</b></span>
       </a>
     ))}

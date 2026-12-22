@@ -150,6 +150,9 @@ const kb = [
 #nwbot #nwb-dot{display:none!important}
 #nwb-btn svg{overflow:visible}
 @media (max-width:640px){#nwbot{bottom:70px}#nwbot #nwb-bubble{right:118px;bottom:14px}}
+/* still until the mouse is on him (or he has keyboard focus) */
+#nwb-btn:not(:hover):not(:focus-visible) svg *{animation:none!important}
+.nwb-wr{transform:rotate(-70deg)}.nwb-dots{transform:rotate(-10deg)}.nwb-ex{transform:rotate(-15deg)}#nwb-fl{transform:scaleY(.75)}
 </style>
 <script>
 const bot = document.getElementById('nwbot');
@@ -171,10 +174,9 @@ if (bot) {
     headT = 'rotate(' + ((dx / d) * 5 * k).toFixed(1) + 'deg) translate(' + ((dx / d) * 3 * k).toFixed(1) + 'px,' + ((dy / d) * 2 * k).toFixed(1) + 'px)';
     draw();
   };
-  if (!reduce) addEventListener('mousemove', (e) => look(e.clientX, e.clientY), { passive: true });
+  if (!reduce) btn.addEventListener('mousemove', (e) => look(e.clientX, e.clientY), { passive: true });
+  btn.addEventListener('mouseleave', () => { tx = ''; headT = ''; squint = 1; draw(); });
     const wave = () => { bot.classList.remove('wave', 'hop'); void bot.offsetWidth; bot.classList.add('wave', 'hop'); setTimeout(() => bot.classList.remove('wave', 'hop'), 2400); };
-  document.addEventListener('mouseover', (e) => { if (e.target.closest && e.target.closest('a.btn,button.btn,.btn')) { squint = 1.15; draw(); } }, { passive: true });
-  document.addEventListener('mouseout', (e) => { if (e.target.closest && e.target.closest('a.btn,button.btn,.btn')) { squint = 1; draw(); } }, { passive: true });
   let sayT; const say = (ms) => { bot.classList.add('say'); clearTimeout(sayT); sayT = setTimeout(() => bot.classList.remove('say'), ms || 6000); };
   try { if (!sessionStorage.getItem('nwbot')) { sessionStorage.setItem('nwbot', '1'); setTimeout(() => { if (opened) return; wave(); say(7000); bot.classList.add('unread'); }, 3500); } } catch (e) {}
 
