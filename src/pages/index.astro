@@ -129,7 +129,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         <h2>What people say about us</h2>
         <div class="rvhead"><div class="big">5.0</div><div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div></div>
         <div class="rvgrid">
-          {REVIEWS.map(([name, text], i) => (
+          {REVIEWS.slice(0, 3).map(([name, text], i) => (
             <figure class={`rvcard r${i % 3}`}>
               <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
               <blockquote><p>“{short(text)}”</p></blockquote>

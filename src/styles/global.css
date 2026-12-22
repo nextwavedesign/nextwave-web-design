@@ -221,3 +221,4 @@ header{transition:box-shadow .2s}header.sc{box-shadow:0 6px 20px rgba(0,0,0,.14)
 @media (min-width:861px){nav a.l{white-space:nowrap}.hbtn{white-space:nowrap}}
 @media (min-width:861px) and (max-width:1180px){nav ul{gap:.75rem}nav a.l{font-size:.86rem}.logo img{height:28px}.hbtn{font-size:.72rem;padding-left:.7rem;padding-right:.7rem}.bar{gap:.5rem}}
 @media (max-width:860px){.hero .stack{display:block!important;max-width:300px;width:100%;margin:.5rem auto 2.5rem}}
+.rvgrid.all{display:block;columns:2;column-gap:1.4rem}.rvgrid.all .rvcard{break-inside:avoid;margin:0 0 1.4rem}@media (max-width:860px){.rvgrid.all{columns:1}}

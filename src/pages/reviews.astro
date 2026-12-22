@@ -14,7 +14,7 @@ const link = BIZ.GOOGLE_REVIEW_URL || 'https://www.google.com/search?q=NextWave+
         <div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div>
         <a class="btn" href={link} target="_blank" rel="noopener">{BIZ.GOOGLE_REVIEW_URL ? 'Leave a review on Google' : 'See us on Google'}</a>
       </div>
-      <div class="rvgrid">
+      <div class="rvgrid all">
         {REVIEWS.map(([name, text], i) => (
           <figure class={`rvcard r${i % 3}`}>
             <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
