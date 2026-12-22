@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ, REGIONS, TRADES, GROUPS } from '../../config';
+const url = `${BIZ.URL}/service-areas/nationwide/`;
+const qa: [string, string][] = [
+  ['Can you build my website if I am not in California?', 'Yes. We work with businesses in all 50 states. Everything happens by phone, text and email, and you review the site in your browser before it goes live.'],
+  ['Do we need to meet in person?', 'No. Most projects need one phone call to start. After that you send photos and details by text or email, and we send you a link to look at.'],
+  ['Can you do local SEO for a city you are not in?', 'Yes. Local SEO is about your location, not ours. We build pages for your services and the cities you cover, and help set up your Google Business Profile with your details.'],
+  ['Does it cost more outside Sacramento?', 'No. The packages on our pricing page are the same in every state.'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: 'Nationwide web design for small businesses', serviceType: 'Website design and local SEO', url, areaServed: { '@type': 'Country', name: 'United States' }, provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title="Nationwide Web Design for Small Business" description={`Small business web design and local SEO in all 50 states. Work with us by phone, text and email, at the same price everywhere. Call ${BIZ.PHONE}.`} extraSchema={schema}>
+  <PageHead eyebrow="All 50 states" title="Web design for small businesses nationwide" text="We are based in Sacramento and build websites for businesses across the United States." crumbs={[['Service Areas', '/service-areas/'], ['Nationwide', '/service-areas/nationwide/']]} />
+  <section>
+    <div class="wrap">
+      <p class="muted" style="max-width:44rem">A website does not need a local builder. It needs someone who answers the phone, understands your business and sets the site up for the city you work in. We build and host websites for contractors, health care offices, restaurants, hotels, online stores and other small businesses anywhere in the country, and you deal with the people doing the work.</p>
+      <p><a class="btn" href="/get-free-estimate/">Get a free quote</a></p>
+      <h2 style="margin-top:2.5rem">How it works from anywhere</h2>
+      <div class="feat">
+        <div><h3>1. We talk</h3><p>A call or a few texts about your business, your services and the cities you cover.</p></div>
+        <div><h3>2. You send the basics</h3><p>Logo, photos and details by text or email. If you do not have photos yet, we start without them.</p></div>
+        <div><h3>3. You review and we launch</h3><p>You open the site on your own phone, ask for changes and approve it. Then we connect your domain.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Where we work</h2>
+      <p class="muted">Every state, in every region. We are open 24/7, so your time zone is not a problem.</p>
+      <div class="cards rg">
+        {REGIONS.map((r) => (
+          <div class="card"><div class="b">
+            <h3>{r.n}</h3>
+            <p>{r.states}.</p>
+            <p>That includes businesses in and around {r.metros}.</p>
+          </div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Pick your industry</h2>
+      {GROUPS.map(([g, label]) => (
+        <h3 class="gh">{label}</h3>
+        <ul class="chips">{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
+      ))}
+      <h2 style="margin-top:2.5rem">Common questions</h2>
+      <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <p class="muted" style="margin-top:1rem">See <a href="/pricing/">pricing</a>, look through <a href="/portfolio/">our portfolio</a>, or find <a href="/service-areas/">Sacramento-area cities</a>.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>.rg { grid-template-columns: repeat(2, 1fr); } @media (max-width: 760px) { .rg { grid-template-columns: 1fr; } }</style>

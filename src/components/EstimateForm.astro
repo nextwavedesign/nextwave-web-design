@@ -5,7 +5,8 @@ import { BIZ, CITIES, SERVICES, PACKAGES } from '../config';
   <form class="qf" data-tel={BIZ.TEL}>
     <label>Your name<input name="name" required autocomplete="name" /></label>
     <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
-    <label>City<select name="city">{CITIES.map((c) => <option>{c}</option>)}</select></label>
+    <label>City and state<input name="city" list="city-list" required maxlength="60" placeholder="Start typing your city" autocomplete="address-level2" /></label>
+    <datalist id="city-list">{CITIES.map((c) => <option value={`${c}, ${BIZ.ST}`} />)}</datalist>
     <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}{PACKAGES.map((k) => <option>{k.name}</option>)}</select></label>
     <label>Details<textarea name="msg" rows="3" placeholder="Tell us about your project and preferred day"></textarea></label>
     <input class="hp" name="nw_trap" id="nw_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" />

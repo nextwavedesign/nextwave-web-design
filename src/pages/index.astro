@@ -42,10 +42,10 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local businesses.</span></div>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Industries we build for">
-      {TABS.map(([label, text, href], i) => <button role="tab" aria-selected={String(i === 0)} data-t={text} data-h={href}>{label}</button>)}
-      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See more</a></p>
-    </div>
+    <nav class="tabs" aria-label="Industries we build for">
+      {TABS.map(([label, text, href], i) => <a href={href} class={i === 0 ? 'on' : undefined} data-t={text} title={text}>{label}</a>)}
+      <p id="tabtxt" aria-hidden="true">{TABS[0][1]}</p>
+    </nav>
   </div>
 
   <div class="wrap">
@@ -90,12 +90,12 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
   <section>
     <div class="wrap">
       <p class="eyebrow">Who we serve</p>
-      <h2>Web design for Sacramento businesses, by industry</h2>
+      <h2>Web design by industry, in Sacramento and nationwide</h2>
       {GROUPS.map(([g, label]) => (
         <h3 class="gh">{label}</h3>
         <ul class="chips">{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
       ))}
-      <p class="muted" style="margin-top:1rem">We also build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
+      <p class="muted" style="margin-top:1rem">We build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>, and <a href="/service-areas/nationwide/">nationwide in all 50 states</a>.</p>
     </div>
   </section>
 

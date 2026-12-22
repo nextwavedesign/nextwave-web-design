@@ -18,15 +18,15 @@ export const BIZ = {
   SCHEMA_TYPE: 'ProfessionalService', // LocalBusiness, HouseCleaning, Plumber, HomeAndConstructionBusiness...
   SERVICE: 'Web Design and Local SEO', // used in page titles
   HOME_TITLE: 'Sacramento Web Design and SEO for Small Business | NextWave', // home page title (about 60 characters)
-  HOME_DESC: 'Sacramento web design and local SEO for contractors, dentists, health care, restaurants, bars, hotels, online stores and more. Call (916) 822-6075.',
-  TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Serving Sacramento and nearby cities.',
-  EYEBROW: 'Sacramento web design and local SEO',
+  HOME_DESC: 'Web design and local SEO for contractors, dentists, restaurants, hotels and more, in Sacramento and nationwide. Call (916) 822-6075.',
+  TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Based in Sacramento, building websites nationwide.',
+  EYEBROW: 'Sacramento web design, serving businesses nationwide',
   HEADLINE: 'Grow your business with websites and AI automation.',
   SUB: 'NextWave is a Sacramento web design company. We build websites, local SEO and AI automation for contractors, health care and dental offices, restaurants, bars, hotels, online stores and every other kind of local business, so more customers find you and call.',
   STD_H: 'Your business deserves to be seen',
   STD_P: 'Every site starts from a proven structure: clear services, a page for each city you serve, a tap-to-call button and a simple way to request a quote. We fill it with your details, your photos and your words.',
   ABOUT:
-    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for contractors, dentists, chiropractors, restaurants, coffee shops, hotels and other local businesses in Sacramento, Roseville, Elk Grove, Folsom, Rancho Cordova, Citrus Heights, Rocklin, Davis and nearby cities. You work directly with the people building it.',
+    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for contractors, dentists, chiropractors, restaurants, coffee shops, hotels and other local businesses in Sacramento, Roseville, Elk Grove, Folsom, Rancho Cordova, Citrus Heights, Rocklin, Davis and nearby cities, and we work with businesses in all 50 states by phone, text and email. You work directly with the people building it.',
   SERVICES_SUB: 'Website design with local SEO, plus AI chatbots and automation, for Sacramento contractors, offices, restaurants, shops and other local businesses.',
   HOURS: [['Every day', 'Open 24/7']],
   HOURS_SHORT: 'Open 24/7', // shown in the top bar
@@ -71,6 +71,14 @@ export const SERVICES: Service[] = [
 
 /* Cities: each one gets its own page at /service-areas/<city>/ */
 export const CITIES = ['Sacramento', 'West Sacramento', 'North Highlands', 'Rio Linda', 'Antelope', 'Citrus Heights', 'Carmichael', 'Fair Oaks', 'Orangevale', 'Rancho Cordova', 'Elk Grove', 'Galt', 'Folsom', 'El Dorado Hills', 'Roseville', 'Rocklin', 'Lincoln', 'Granite Bay', 'Loomis', 'Auburn', 'Placerville', 'Davis', 'Woodland'];
+
+/* Regions on the nationwide page. Keep the city lists short: Google treats long lists of cities as keyword stuffing. */
+export const REGIONS: { n: string; states: string; metros: string }[] = [
+  { n: 'West', states: 'Alaska, Arizona, California, Colorado, Hawaii, Idaho, Montana, Nevada, New Mexico, Oregon, Utah, Washington and Wyoming', metros: 'Los Angeles, San Diego, San Francisco, Seattle, Portland, Las Vegas, Phoenix, Denver and Salt Lake City' },
+  { n: 'South', states: 'Alabama, Arkansas, Delaware, Florida, Georgia, Kentucky, Louisiana, Maryland, Mississippi, North Carolina, Oklahoma, South Carolina, Tennessee, Texas, Virginia, West Virginia and Washington, DC', metros: 'Houston, Dallas, Austin, San Antonio, Atlanta, Miami, Tampa, Orlando, Nashville and Charlotte' },
+  { n: 'Midwest', states: 'Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota and Wisconsin', metros: 'Chicago, Detroit, Columbus, Cleveland, Indianapolis, Minneapolis, Milwaukee, Kansas City and St. Louis' },
+  { n: 'Northeast', states: 'Connecticut, Maine, Massachusetts, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island and Vermont', metros: 'New York City, Philadelphia, Boston, Pittsburgh, Buffalo, Newark, Hartford and Providence' },
+];
 
 /* County and close neighbors for each city page (keeps every city page different and helps local search) */
 export const CITY_INFO: Record<string, { county: string; near: string[] }> = {
@@ -141,7 +149,7 @@ export const FAQS: [string, string][] = [
   ['Can you guarantee a first-page Google ranking?', 'No one can honestly guarantee rankings. We build the pages, titles and structure that give you a good chance to be found for local searches.'],
   ['What do you need from me to start?', 'Your business name, phone number, the services and cities you cover, and any photos or reviews you want to show. We can use placeholders until you have them.'],
   ['Who owns my domain?', 'You do. We recommend registering the domain in your own name and pointing it to the site we host.'],
-  ['What areas do you serve?', `We build websites for businesses in ${CITIES.join(', ')} and nearby Sacramento-area cities.`],
+  ['What areas do you serve?', `We build websites for businesses in all 50 states, working by phone, text and email. Locally, we serve ${CITIES.join(', ')} and nearby Sacramento-area cities.`],
 ];
 
 /* Reviews: [name, text]. Leave empty until you have real ones.

@@ -4,8 +4,8 @@ import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
 import { BIZ, TRADES, GROUPS, lc } from '../../config';
 ---
-<Base title="Web Design by Industry in Sacramento" description={`Sacramento web design for contractors, dentists, health care, senior living, restaurants, bars, hotels, online stores and more. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Who we serve" title="Web design for your industry" text="Websites and local SEO for Sacramento-area contractors, health care, senior living, restaurants, hotels, shops and online stores. Pick yours to see what we would build." crumbs={[['Who we serve', '/web-design/']]} />
+<Base title="Web Design by Industry, Sacramento and Nationwide" description={`Web design in Sacramento and nationwide for contractors, dentists, health care, senior living, restaurants, bars, hotels, stores and more. Call ${BIZ.PHONE}.`}>
+  <PageHead eyebrow="Who we serve" title="Web design for your industry" text="Websites and local SEO for contractors, health care, senior living, restaurants, hotels, shops and online stores, in Sacramento and nationwide. Pick yours to see what we would build." crumbs={[['Who we serve', '/web-design/']]} />
   {GROUPS.map(([g, label, text], i) => (
     <section class={i % 2 ? 'band' : ''} id={g}>
       <div class="wrap">

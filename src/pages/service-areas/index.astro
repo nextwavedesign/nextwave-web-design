@@ -5,8 +5,9 @@ import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
 import { BIZ, CITIES, CITYST } from '../../config';
 ---
-<Base title="Service Areas" description={`Sacramento web design and local SEO for businesses in ${CITIES.slice(0, 12).join(', ')} and nearby cities. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Service areas" title={`Serving ${CITYST} and nearby cities`} text="Sacramento web design, local SEO and AI tools for Sacramento, Placer, El Dorado and Yolo County businesses. Pick your city." crumbs={[['Service Areas', '/service-areas/']]} />
+<Base title="Web Design Service Areas in Sacramento and Nationwide" description={`Sacramento web design and local SEO for businesses in ${CITIES.filter((c) => ['Sacramento', 'Elk Grove', 'Folsom', 'Roseville'].includes(c)).join(', ')} and nearby cities, plus all 50 states. Call ${BIZ.PHONE}.`}>
+  <PageHead eyebrow="Service areas" title={`Serving ${CITYST} and nearby cities`} text="Sacramento web design, local SEO and AI tools for Sacramento, Placer, El Dorado and Yolo County businesses. Pick your city, or see how we work nationwide." crumbs={[['Service Areas', '/service-areas/']]} />
   <section><div class="wrap"><CityChips /></div></section>
+  <section class="band"><div class="wrap"><h2>Not near Sacramento?</h2><p class="muted" style="max-width:42rem">We build websites for businesses in all 50 states and handle everything by phone, text and email.</p><a class="btn" href="/service-areas/nationwide/">See nationwide web design</a></div></section>
   <Cta />
 </Base>

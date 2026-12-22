@@ -4,7 +4,7 @@ export const GET = () => {
   const lines = [
     `# ${BIZ.NAME}`,
     '',
-    `> ${BIZ.NAME} is a locally owned Sacramento, CA web design and local SEO company. We build websites, set up Google Business Profiles and add chat helpers and Google review replies for contractors, health care, dental and chiropractic offices, senior living, restaurants, bars, online stores, coffee shops, ice cream shops, hotels and other local businesses in Sacramento and nearby cities.`,
+    `> ${BIZ.NAME} is a locally owned Sacramento, CA web design and local SEO company. We build websites, set up Google Business Profiles and add chat helpers and Google review replies for contractors, health care, dental and chiropractic offices, senior living, restaurants, bars, online stores, coffee shops, ice cream shops, hotels and other local businesses in Sacramento and nearby cities, and works with businesses in all 50 states by phone, text and email.`,
     '',
     '## Contact',
     `- Phone and text: ${BIZ.PHONE}`,
@@ -20,6 +20,7 @@ export const GET = () => {
     ...TRADES.map((t) => `- [${t.n}](${BIZ.URL}/web-design/${t.id}/)`),
     '',
     '## Service areas',
+    `- [Nationwide, all 50 states](${BIZ.URL}/service-areas/nationwide/)`,
     ...CITIES.map((c) => `- ${c}, CA`),
     '',
     '## Common questions',

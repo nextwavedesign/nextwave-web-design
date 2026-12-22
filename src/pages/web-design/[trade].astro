@@ -13,23 +13,23 @@ const first = lc(t.services[0]);
 const low = lc(t.kw);
 const who = t.who || lc(t.n);
 const url = `${BIZ.URL}/web-design/${t.id}/`;
-const title = `${t.kw} Website Design in ${BIZ.CITY}`;
+const title = `${t.kw} Website Design in ${BIZ.CITY} and Nationwide`;
 const desc = t.who
-  ? `${t.kw} website design and local SEO in ${BIZ.CITY} for ${t.who}. Free quotes. Call ${BIZ.PHONE}.`
-  : `${t.kw} website design and local SEO in ${BIZ.CITY}. Pages for ${first} and more. Free quotes. Call ${BIZ.PHONE}.`;
+  ? `${t.kw} website design and local SEO for ${t.who} in ${BIZ.CITY} and nationwide. Free quotes. Call ${BIZ.PHONE}.`
+  : `${t.kw} website design and local SEO in ${BIZ.CITY} and nationwide. Pages for ${first} and more. Call ${BIZ.PHONE}.`;
 const find = t.find || t.services.slice(0, 3).map((s) => `${lc(s)} ${BIZ.CITY.toLowerCase()}`);
 const more = TRADES.filter((x) => (x.g || 'trades') === (t.g || 'trades') && x.id !== t.id);
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: title, serviceType: `${t.kw} website design`, description: t.intro || t.note, url, audience: { '@type': 'BusinessAudience', name: who }, areaServed: { '@type': 'City', name: `${BIZ.CITY}, ${BIZ.ST}` }, provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'Service', name: title, serviceType: `${t.kw} website design`, description: t.intro || t.note, url, audience: { '@type': 'BusinessAudience', name: who }, areaServed: [{ '@type': 'City', name: `${BIZ.CITY}, ${BIZ.ST}` }, { '@type': 'Country', name: 'United States' }], provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Who we serve', `${BIZ.URL}/web-design/`], [t.n, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     ...(t.qa ? [{ '@type': 'FAQPage', mainEntity: t.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],
 };
 ---
 <Base title={title} description={desc} extraSchema={schema}>
-  <PageHead eyebrow={`For ${who}`} title={`${t.kw} website design in ${BIZ.CITY}`} text={t.who ? t.note : `Websites and local SEO that help ${BIZ.CITY} customers find and call your ${low} business.`} crumbs={[['Who we serve', '/web-design/'], [t.n, `/web-design/${t.id}/`]]} />
+  <PageHead eyebrow={`For ${who}`} title={`${t.kw} website design in ${BIZ.CITY} and nationwide`} text={t.who ? t.note : `Websites and local SEO that help ${BIZ.CITY} customers find and call your ${low} business.`} crumbs={[['Who we serve', '/web-design/'], [t.n, `/web-design/${t.id}/`]]} />
   <section>
     <div class="wrap">
       <p class="muted" style="max-width:44rem">{t.intro || <>{t.note} NextWave builds {low} websites with a page for each service and each city you cover, a tap-to-call button and a quote form, so customers searching for {first} in {BIZ.CITY} can find you and reach you fast.</>}</p>
@@ -61,6 +61,7 @@ const schema = {
       </>}
       <h2 style="margin-top:2rem">Cities we build for</h2>
       <CityChips />
+      <p class="muted" style="margin-top:1rem">Somewhere else? We build {low} websites <a href="/service-areas/nationwide/">for businesses in all 50 states</a>.</p>
     </div>
   </section>
   <Cta />
