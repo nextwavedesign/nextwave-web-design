@@ -2,22 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
-import { BIZ, TRADES } from '../../config';
+import { BIZ, TRADES, GROUPS, lc } from '../../config';
 ---
-<Base title="Web Design for Contractors in Sacramento" description={`${BIZ.NAME} builds websites and local SEO for Sacramento roofers, plumbers, HVAC companies, electricians and other local trades. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Who we serve" title="Web design for local trades" text="Websites, local SEO and AI tools for Sacramento-area contractors and service businesses." crumbs={[['Who we serve', '/web-design/']]} />
-  <section>
-    <div class="wrap">
-      <div class="cards">
-        {TRADES.map((t) => (
-          <div class="card"><div class="b">
-            <h3>{t.kw} website design</h3>
-            <p>{t.note}</p>
-            <a class="btn" href={`/web-design/${t.id}/`}>See how we help {t.n.toLowerCase()}</a>
-          </div></div>
-        ))}
+<Base title="Web Design by Industry in Sacramento" description={`Sacramento web design for contractors, dentists, health care, senior living, restaurants, bars, hotels, online stores and more. Call ${BIZ.PHONE}.`}>
+  <PageHead eyebrow="Who we serve" title="Web design for your industry" text="Websites and local SEO for Sacramento-area contractors, health care, senior living, restaurants, hotels, shops and online stores. Pick yours to see what we would build." crumbs={[['Who we serve', '/web-design/']]} />
+  {GROUPS.map(([g, label, text], i) => (
+    <section class={i % 2 ? 'band' : ''} id={g}>
+      <div class="wrap">
+        <h2>{label}</h2>
+        <p class="muted">{text}</p>
+        <div class="cards">
+          {TRADES.filter((t) => (t.g || 'trades') === g).map((t) => (
+            <div class="card"><div class="b">
+              <h3>{t.kw} website design</h3>
+              <p>{t.note}</p>
+              <a class="btn" href={`/web-design/${t.id}/`}>See {lc(t.kw)} websites</a>
+            </div></div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
+  <section><div class="wrap"><h2>We build for every kind of business</h2><p class="muted" style="max-width:42rem">If yours is not listed above, we can still build it. Tell us what you do and we will show you what your site could look like. Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>.</p></div></section>
   <Cta />
 </Base>

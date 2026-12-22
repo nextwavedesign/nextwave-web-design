@@ -81,7 +81,7 @@ const faq = {
             </li>
             <li>
               <a class="l" href="/services/" aria-current={is('/services') ? 'page' : undefined}>Services</a>
-              <div class="dd">{SERVICES.map((s) => <a href={`/services/${s.id}/`}>{s.n}</a>)}<a href="/web-design/">Web design by trade</a></div>
+              <div class="dd">{SERVICES.map((s) => <a href={`/services/${s.id}/`}>{s.n}</a>)}<a href="/web-design/">Web design by industry</a></div>
             </li>
             <li><a class="l" href="/pricing/" aria-current={is('/pricing') ? 'page' : undefined}>Pricing</a></li>
             <li><a class="l" href="/portfolio/" aria-current={is('/portfolio') ? 'page' : undefined}>Portfolio</a></li>
@@ -142,7 +142,9 @@ const faq = {
           document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', 'false'));
           b.setAttribute('aria-selected', 'true');
           const t = document.getElementById('tabtxt');
-          if (t) t.textContent = b.dataset.t || '';
+          const s = t?.querySelector('span'), a = t?.querySelector('a');
+          if (s) s.textContent = b.dataset.t || '';
+          if (a) a.href = b.dataset.h || '/web-design/';
         });
       });
       // fade-in on scroll

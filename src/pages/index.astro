@@ -5,12 +5,12 @@ import Photo from '../components/Photo.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Faqs from '../components/Faqs.astro';
 import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, TABS, FEATURES, TRADES, REVIEWS } from '../config';
+import { BIZ, CITYST, TABS, FEATURES, TRADES, GROUPS, REVIEWS } from '../config';
 const videoSchema = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: 'What NextWave Web Design does',
-  description: 'A 30 second look at how NextWave builds websites, local SEO and AI automation for Sacramento contractors and local businesses.',
+  description: 'A 30 second look at how NextWave builds websites, local SEO and AI automation for Sacramento contractors, offices, restaurants and other local businesses.',
   thumbnailUrl: `${BIZ.URL}/video/nextwave-explainer-poster.jpg`,
   contentUrl: `${BIZ.URL}/video/nextwave-explainer.mp4`,
   uploadDate: '2026-12-20',
@@ -39,12 +39,12 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
       </div>
       <div class="stack">
         <Photo k="i" eager />
-        <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local trades.</span></div>
+        <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local businesses.</span></div>
       </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Service types">
-      {TABS.map(([label, text], i) => <button role="tab" aria-selected={String(i === 0)} data-t={text}>{label}</button>)}
-      <p id="tabtxt">{TABS[0][1]}</p>
+    <div class="tabs" role="tablist" aria-label="Industries we build for">
+      {TABS.map(([label, text, href], i) => <button role="tab" aria-selected={String(i === 0)} data-t={text} data-h={href}>{label}</button>)}
+      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See more</a></p>
     </div>
   </div>
 
@@ -53,7 +53,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
       <div><strong>Free quotes</strong><span>No-obligation estimates</span></div>
       <div><strong>Mobile-friendly</strong><span>Fast on every phone</span></div>
       <div><strong>Local Sacramento team</strong><span>Owner-led and reliable</span></div>
-      <div><strong>Built for trades</strong><span>Plumbers, HVAC, roofers and more</span></div>
+      <div><strong>Built for your industry</strong><span>Trades, health, food, hotels and more</span></div>
     </div>
   </div>
 
@@ -90,8 +90,11 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
   <section>
     <div class="wrap">
       <p class="eyebrow">Who we serve</p>
-      <h2>Web design for Sacramento contractors and local trades</h2>
-      <ul class="chips">{TRADES.map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
+      <h2>Web design for Sacramento businesses, by industry</h2>
+      {GROUPS.map(([g, label]) => (
+        <h3 class="gh">{label}</h3>
+        <ul class="chips">{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
+      ))}
       <p class="muted" style="margin-top:1rem">We also build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
     </div>
   </section>
@@ -117,7 +120,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
           Your browser cannot play this video. Call or text {BIZ.PHONE} and we will walk you through it.
         </video>
       </div>
-      <p class="vidnote">Websites, local SEO and AI automation for Sacramento contractors and local trades. <a href="/get-free-estimate/">Get a free estimate</a></p>
+      <p class="vidnote">Websites, local SEO and AI automation for Sacramento contractors, offices, restaurants and shops. <a href="/get-free-estimate/">Get a free estimate</a></p>
     </div>
   </section>
   {REVIEWS.length > 0 && (

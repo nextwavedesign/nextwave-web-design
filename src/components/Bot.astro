@@ -11,8 +11,8 @@ const kb = [
   { k: ['domain', 'own', 'hosting', 'host', 'ownership'], a: faq(7) },
   { k: ['need', 'start', 'begin', 'get started', 'require', 'bring', 'provide'], a: faq(6), lead: true },
   { k: ['area', 'areas', 'serve', 'city', 'cities', 'location', 'where', 'near', 'sacramento', 'roseville', 'folsom', 'elk grove'], a: faq(8) },
-  { k: ['who', 'kind', 'type', 'business', 'industry', 'roofer', 'roofing', 'plumber', 'plumbing', 'hvac', 'electrician', 'painter', 'landscap', 'contractor', 'trade'], a: faq(0) },
-  { k: ['service', 'services', 'offer', 'website', 'web design', 'build'], a: 'We build contractor websites with local SEO, set up your Google Business Profile, add AI chatbots like this one, and automate Google review replies: ' + SERVICES.map((s) => s.n).join(', ') + '.', lead: true },
+  { k: ['who', 'kind', 'type', 'business', 'industry', 'roofer', 'roofing', 'plumber', 'plumbing', 'hvac', 'electrician', 'painter', 'landscap', 'contractor', 'trade', 'doctor', 'clinic', 'medical', 'health', 'therap', 'senior', 'retirement', 'assisted living', 'home care', 'bar', 'brewery', 'ecommerce', 'online store', 'video', 'dentist', 'dental', 'chiropract', 'med spa', 'vet', 'restaurant', 'cafe', 'coffee', 'ice cream', 'bakery', 'food truck', 'hotel', 'motel', 'salon', 'barber', 'gym', 'mechanic', 'auto', 'mover', 'photograph', 'lawyer', 'law firm', 'realtor', 'real estate'], a: faq(0) },
+  { k: ['service', 'services', 'offer', 'website', 'web design', 'build'], a: 'We build websites with local SEO, set up your Google Business Profile, add AI chatbots like this one, and automate Google review replies: ' + SERVICES.map((s) => s.n).join(', ') + '.', lead: true },
   { k: ['hours', 'open', 'close', 'time', 'when', 'available'], a: `We are ${BIZ.HOURS_SHORT.toLowerCase()}. You can call or text ${BIZ.PHONE}, or leave your number here and we will reach out.` },
   { k: ['phone', 'call', 'number', 'contact', 'email', 'talk', 'person', 'human', 'text'], a: `You can call or text ${BIZ.PHONE}, or leave your name and number here and we will call you back.`, lead: true },
   { k: ['hi', 'hello', 'hey', 'yo', 'sup', 'howdy'], a: 'Hi there! I can answer questions about our websites, local SEO and AI tools, or set up a free quote.' },
@@ -229,7 +229,7 @@ if (bot) {
     if (lead.step === 'phone') {
       if (v.replace(/\D/g, '').length < 7) return reply('That does not look like a full phone number. Could you type it again?');
       lead.phone = v.slice(0, 40); lead.step = 'biz'; inp.placeholder = 'Type of business and city';
-      return reply('And what kind of business do you run, and what city? (for example: roofing company in Roseville)');
+      return reply('And what kind of business do you run, and what city? (for example: roofing company in Roseville, or coffee shop in Folsom)');
     }
     if (lead.step === 'biz') { lead.biz = v.slice(0, 200); return submitLead(); }
   }
@@ -253,7 +253,7 @@ if (bot) {
   });
   const open = () => {
     panel.hidden = false; bot.classList.add('open'); bot.classList.remove('say', 'unread'); btn.setAttribute('aria-expanded', 'true');
-    if (!opened) { opened = true; wave(); reply('Hi, I am the NextWave helper bot! I can answer questions about websites, local SEO and AI tools for contractors, or set up a free quote.', menu); }
+    if (!opened) { opened = true; wave(); reply('Hi, I am the NextWave helper bot! I can answer questions about websites, local SEO and AI tools for your business, or set up a free quote.', menu); }
     setTimeout(() => inp.focus(), 50);
   };
   const close = () => { panel.hidden = true; bot.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); };

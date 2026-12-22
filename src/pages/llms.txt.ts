@@ -4,7 +4,7 @@ export const GET = () => {
   const lines = [
     `# ${BIZ.NAME}`,
     '',
-    `> ${BIZ.NAME} is a locally owned Sacramento, CA web design and local SEO company. We build websites, set up Google Business Profiles and add chat helpers and Google review replies for contractors and other local service businesses in Sacramento and nearby cities.`,
+    `> ${BIZ.NAME} is a locally owned Sacramento, CA web design and local SEO company. We build websites, set up Google Business Profiles and add chat helpers and Google review replies for contractors, health care, dental and chiropractic offices, senior living, restaurants, bars, online stores, coffee shops, ice cream shops, hotels and other local businesses in Sacramento and nearby cities.`,
     '',
     '## Contact',
     `- Phone and text: ${BIZ.PHONE}`,
