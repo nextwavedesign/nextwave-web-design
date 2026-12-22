@@ -212,3 +212,7 @@ header{transition:box-shadow .2s}header.sc{box-shadow:0 6px 20px rgba(0,0,0,.14)
 .vidbox{max-width:880px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px rgba(138,226,52,.5),0 24px 70px rgba(19,165,199,.35);background:#000;line-height:0}
 .vidbox video{width:100%;height:auto;aspect-ratio:16/9;display:block}
 .vidnote{margin:1.2rem auto 0;max-width:40rem;opacity:.8;line-height:1.5}.vidnote a{color:var(--accent)}
+
+/* keep the menu on one line now that Portfolio is in it */
+@media (min-width:861px){nav a.l{white-space:nowrap}.hbtn{white-space:nowrap}}
+@media (min-width:861px) and (max-width:1180px){nav ul{gap:.75rem}nav a.l{font-size:.86rem}.logo img{height:28px}.hbtn{font-size:.72rem;padding-left:.7rem;padding-right:.7rem}.bar{gap:.5rem}}

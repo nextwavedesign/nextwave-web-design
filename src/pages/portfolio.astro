@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { BIZ } from '../config';
+
+const WORK = [
+  { n: 'Rogue Junk Removal', img: 'rogue', url: 'https://roguejunkremoval.com', tag: 'Our own business', d: 'A junk removal company site with clear services, pricing and tap-to-call buttons.' },
+  { n: 'Gianna Photography', img: 'gianna', url: 'https://giannas-photos.roguejunk916.workers.dev', tag: 'Client site', d: 'A clean photo portfolio with a gallery, bio and booking contact.' },
+  { n: 'Tavelin Dental Studio', img: 'dental', url: '/samples/dental/', tag: 'Sample design', d: 'A dental practice layout with scrolling effects. The practice is made up.' },
+  { n: 'Sunday Spoon Ice Cream', img: 'ice-cream', url: '/samples/ice-cream/', tag: 'Sample design', d: 'An animated shop site with a liquid mouse effect. The shop is made up.' },
+  { n: 'Inside Your Brain', img: 'brain', url: '/samples/brain/', tag: 'Interactive project', d: 'A 3D brain you can turn and explore, with a guided tour of brain facts.' },
+];
+---
+<Base title="Website Design Portfolio" description={`Websites and sample designs by ${BIZ.NAME} in Sacramento: local business sites, a photo portfolio and animated, interactive designs.`}>
+  <PageHead eyebrow="Portfolio" title="Sites we have built" text="Click any one to open it and try it." crumbs={[['Portfolio', '/portfolio/']]} />
+  <section><div class="wrap"><div class="pf">
+    {WORK.map((w) => (
+      <a class="card" href={w.url} target="_blank" rel="noopener">
+        <img src={`/images/portfolio/${w.img}.jpg`} alt={`Home page of ${w.n}`} width="960" height="600" loading="lazy" />
+        <span class="pf-t"><small>{w.tag}</small><strong>{w.n}</strong><span>{w.d}</span><b>View site →</b></span>
+      </a>
+    ))}
+  </div></div></section>
+  <Cta />
+</Base>
+
+<style>
+  .pf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+  .pf a { color: inherit; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+  .pf a:hover, .pf a:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0,0,0,.18); }
+  .pf img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .pf-t { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.3rem 1.3rem; }
+  .pf-t small { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .pf-t strong { font-size: 1.3rem; }
+  .pf-t b { color: var(--brand); }
+  @media (max-width: 760px) { .pf { grid-template-columns: 1fr; } }
+</style>

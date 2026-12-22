@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside your brain</title>
+<meta name="claude:search" content="An interactive 3D website about the human brain, built around twenty-two facts split into a dark side and a bright side. Scrolling flies a camera through space into a glowing particle brain with firing neurons, swooping to and diving inside the region behind each fact while cards emerge from the depth. An explore mode puts glowing markers on thirteen regions; clicking one zooms in and opens a panel on what that region does. Dark, cinematic WebGL fly-through microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050407;--ink:#eeeaf2;--dim:#a39dab;--red:#ff3d5a;--green:#36f0a6;--cold:#9cc3ff;--ac:var(--cold)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Inter Tight",sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 60%,transparent);color:var(--ink);background:color-mix(in srgb,var(--ac) 14%,transparent);text-decoration:none;cursor:pointer;font:600 16px "Inter Tight",sans-serif;transition:background .2s}
+.btn:hover{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:grab;touch-action:pan-y}
+#gl.drag{cursor:grabbing}
+.top{position:fixed;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(16px,4vw);background:linear-gradient(#050407e6,#05040700)}
+.logo{font:700 17px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 16px var(--ac);transition:background .6s,box-shadow .6s}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px;border-radius:999px;color:var(--dim);white-space:nowrap}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:#ffffff10}
+.top nav a[data-go="1"].on{color:var(--red)}
+.top nav a.brl.on{color:var(--green)}
+.exb{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:12px 16px;border-radius:999px;background:#ffffff14;margin-left:4px}
+.exb:hover{background:#ffffff24}
+.prog{position:fixed;z-index:5;top:0;left:0;height:2px;width:0;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+@media(max-width:760px){.top nav a{padding:10px;font-size:14px}.logo{font-size:15px}}
+@media(max-width:480px){.logo span{display:none}.top{padding-block:8px}}
+</style>
+<canvas id="gl" aria-label="Interactive 3D brain made of glowing particles"></canvas>
+<div class="prog" id="prog"></div>
+<header class="top">
+  <a class="logo" href="#top" data-go="0"><i></i><span>Inside your brain</span></a>
+  <nav><a href="#dark" data-go="1">Dark side</a><a href="#bright" class="brl" data-go="13">Bright side</a><button class="exb" data-ex>Explore</button></nav>
+</header>
+
+<style>
+.slide{position:fixed;inset:0;z-index:1;display:flex;pointer-events:none;visibility:hidden;opacity:0;will-change:transform,opacity}
+.slide.live .btn,.slide.live .card,.slide.live a{pointer-events:auto}
+.hero{flex-direction:column;justify-content:flex-end;padding:0 max(20px,6vw) max(12vh,110px)}
+.hero h1{font-size:clamp(36px,6.2vw,72px);max-width:13ch;text-shadow:0 2px 30px #000}
+.hero p{max-width:34em;color:var(--dim);font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;text-shadow:0 1px 12px #000}
+.hint{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--dim)}
+.hint span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:8px;vertical-align:middle}
+.cue{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--ac),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#load{font-size:14px;color:var(--dim);margin-top:8px}
+@media(max-width:760px){.cue{display:none}}
+</style>
+<main id="track">
+<section class="slide hero" id="top" data-j="0">
+  <h1>Twenty-two things your brain does without asking</h1>
+  <p>Eighty-six billion neurons, about three pounds, and roughly twenty watts of power. Press play for a guided tour through the dark side of what it gets up to, then the bright side.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" data-play><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play the story</button><a class="btn" href="#dark" data-go="1">Scroll at my own pace</a><button class="btn" data-ex>Explore the regions</button></div>
+  <div class="hint"><span>Press play, or scroll yourself</span><span>Drag to turn the brain</span><span>Click to fire a pulse</span></div>
+  <div id="load">Growing neurons…</div>
+</section>
+
+<style>
+.chap{align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.chap h2{font-size:clamp(44px,9vw,120px);color:var(--c);text-shadow:0 0 40px color-mix(in srgb,var(--c) 50%,transparent),0 2px 20px #000}
+.chap p{max-width:30em;margin:18px auto 0;font-size:clamp(17px,1.6vw,20px);text-shadow:0 1px 14px #000}
+.chap small{display:block;font-size:15px;color:var(--dim);margin-bottom:14px}
+.dk{--c:var(--red)}.br{--c:var(--green)}
+</style>
+<section class="slide chap dk" id="dark" data-j="1">
+  <div><small>Part one · facts 1 to 11</small><h2>The dark side</h2><p>Eleven ways the organ that makes you who you are can also deceive you, hide things from you, and frighten you.</p></div>
+</section>
+<div id="dl"></div>
+<section class="slide chap br" id="bright" data-j="13">
+  <div><small>Part two · facts 12 to 22</small><h2>The bright side</h2><p>Eleven reasons that same wrinkled network is the most remarkable thing you will ever own.</p></div>
+</section>
+<div id="bl"></div>
+
+<style>
+.fact{align-items:center;padding:90px max(20px,6vw)}
+.card{max-width:470px;padding:30px 30px 32px;border-radius:20px;background:#09080dcc;border:1px solid #ffffff14;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px #000a}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim)}
+.meta b{color:var(--c);font-weight:600;text-align:end}
+.card h3{font-size:clamp(25px,2.6vw,34px);margin:16px 0 14px}
+.card p{margin:0;color:#d6d1dc}
+.zoom{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:600;font-size:15px;color:var(--c)}
+.zoom:hover{text-decoration:underline}
+.bar{height:3px;border-radius:3px;background:#ffffff14;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);box-shadow:0 0 12px var(--c)}
+@media(max-width:760px){.fact{align-items:flex-end;padding:0 12px 92px}.card{padding:20px 20px 22px;max-width:none;width:100%}.card h3{margin:10px 0}}
+.end{align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.end h2{font-size:clamp(34px,5.5vw,64px);max-width:15ch;margin:0 auto;text-shadow:0 2px 24px #000}
+.end p{max-width:32em;margin:18px auto 28px;color:var(--dim);text-shadow:0 1px 14px #000}
+.end small{position:absolute;left:0;right:0;bottom:88px;padding:0 20px;font-size:13px;color:var(--dim)}
+</style>
+<section class="slide end" data-j="25">
+  <div><h2>All of this happened while you were reading</h2><p>Every word on this page was decoded, predicted, and filed away by the network you have just flown through.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button class="btn pri" data-play><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Replay the story</button><button class="btn" data-ex>Explore the regions</button></div></div>
+  <small>General information, not medical advice. If panic attacks, hallucinations, or memory changes are affecting you, a doctor can help. The brain model is a stylized illustration, not an exact anatomical map.</small>
+</section>
+</main>
+
+<style>
+.rail{position:fixed;right:max(10px,1.6vw);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:1px}
+.rail button{all:unset;cursor:pointer;width:34px;height:22px;display:grid;place-items:center end;position:relative}
+.rail button i{width:12px;height:2px;border-radius:2px;background:#ffffff38;transition:width .3s,background .3s}
+.rail button.dk i{background:#ff3d5a55}.rail button.br i{background:#36f0a655}
+.rail button.on i{width:28px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.rail button span{position:absolute;right:42px;white-space:nowrap;font-size:13px;background:#0b0a10;border:1px solid #ffffff18;padding:4px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail button:hover span,.rail button:focus-visible span{opacity:1}
+@media(max-width:760px){.rail{display:none}}
+</style>
+<nav class="rail" id="rail" aria-label="Jump to a fact"></nav>
+<style>
+.btn.pri{background:var(--ac);color:#08070b;border-color:var(--ac);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 45%,transparent)}
+.btn.pri:hover{background:color-mix(in srgb,var(--ac) 85%,#fff)}
+.player{position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#0b0a10e6;border:1px solid #ffffff1c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 60px #000a;overflow:hidden}
+.pb{all:unset;cursor:pointer;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;color:var(--ink);font-weight:600;font-size:15px;box-sizing:border-box}
+.pb:hover{background:#ffffff14}
+.pb svg{width:18px;height:18px;fill:currentColor;flex:none}
+.pb.main{padding:0 20px 0 16px;background:var(--ac);color:#08070b;min-width:150px}
+.pb.main:hover{background:color-mix(in srgb,var(--ac) 85%,#fff)}
+.pst{font-size:13px;color:var(--dim);padding:0 12px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player{transition:opacity .4s,transform .4s}.player.idle{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.pdw{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac)}
+body.explore .player{display:none}
+@media(max-width:420px){.pst{display:none}.pb.main{min-width:130px}}
+</style>
+<div class="player" id="player" role="group" aria-label="Story player">
+  <button class="pb" id="pprev" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <button class="pb main" id="pplay"><svg viewBox="0 0 24 24" id="picon"><path d="M7 4.5v15l13-7.5z"/></svg><span id="ptxt">Play the story</span></button>
+  <button class="pb" id="pnext" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  <span class="pst" id="pst"></span>
+  <i class="pdw" id="pdw"></i>
+</div>
+<style>
+.lead{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.lead line{stroke:var(--ac);stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round}
+.lead circle{fill:var(--ac)}
+.co{all:unset;position:fixed;left:0;top:0;z-index:2;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;opacity:0;visibility:hidden}
+.co i{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 40%,transparent);box-shadow:0 0 18px var(--ac);position:relative}
+.co i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--ac);animation:ping 2.2s infinite}
+.co span{display:flex;flex-direction:column;line-height:1.25;padding:7px 12px;border-radius:12px;background:#0b0a10e0;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.co b{font-size:14px;font-weight:600}
+.co small{font-size:13px;color:var(--dim)}
+.co:hover span{border-color:var(--ac)}
+.co.flip{flex-direction:row-reverse}.co.flip span{text-align:end}
+body.explore .lead,body.explore .co{display:none}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+</style>
+<svg class="lead" id="lead" aria-hidden="true"><line id="ln"/><circle id="lc" r="3"/></svg>
+<button class="co" id="co"><i></i><span><b id="cot"></b><small>Tap to explore this region</small></span></button>
+
+<style>
+body.explore{overflow:hidden}
+body.explore .slide,body.explore .rail,body.explore .prog{display:none}
+body.explore #gl{touch-action:none}
+#ex,#mk{display:none}
+body.explore #ex,body.explore #mk{display:block}
+#mk{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.mk{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px;transition:opacity .3s;--mc:var(--cold)}
+.mk i{width:14px;height:14px;flex:none;border-radius:50%;border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 35%,transparent);box-shadow:0 0 14px var(--mc);position:relative}
+.mk i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--mc);animation:ping 2.2s infinite}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.mk span{font-size:13px;font-weight:600;white-space:nowrap;padding:4px 10px;border-radius:999px;background:#0b0a10d9;border:1px solid #ffffff1c}
+.mk:hover span,.mk:focus-visible span{border-color:var(--mc)}
+.mk.on i{width:18px;height:18px;background:var(--mc)}
+#mk.focus .mk:not(.on){opacity:.18}
+#mk.focus .mk:not(.on) span{display:none}
+@media(max-width:760px){.mk span{display:none}.mk.on span{display:block}}
+.exh{position:fixed;z-index:3;top:70px;left:max(16px,4vw);max-width:330px;pointer-events:none}
+.exh h2{font-size:26px;text-shadow:0 2px 16px #000}
+.exh p{font-size:15px;color:var(--dim);margin:8px 0 14px;text-shadow:0 1px 10px #000}
+.exh .row{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.ib{all:unset;cursor:pointer;min-width:44px;height:44px;display:grid;place-items:center;border-radius:999px;background:#ffffff14;font-weight:600;font-size:16px;padding:0 4px;box-sizing:border-box}
+.ib.wide{padding:0 16px}
+.ib:hover{background:#ffffff26}
+.chips{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:14px max(16px,4vw) 18px;background:linear-gradient(#05040700,#050407e6 40%);scroll-snap-type:x proximity}
+.chips button{all:unset;cursor:pointer;flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1a;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.chips button i{width:8px;height:8px;border-radius:50%;background:var(--mc)}
+.chips button.on{background:color-mix(in srgb,var(--mc) 25%,transparent);border-color:var(--mc)}
+#pn{position:fixed;z-index:4;top:72px;right:16px;bottom:90px;width:min(410px,calc(100vw - 32px));overflow-y:auto;padding:24px 24px 26px;border-radius:20px;background:#09080de8;border:1px solid #ffffff18;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 90px #000c;transform:translateX(115%);transition:transform .5s cubic-bezier(.2,.8,.2,1);--mc:var(--cold)}
+#pn.open{transform:none}
+#pn .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#pn small{font-size:13px;color:var(--dim)}
+#pn h2{font-size:clamp(26px,3vw,32px);color:var(--mc);margin-top:6px;text-shadow:0 0 24px color-mix(in srgb,var(--mc) 45%,transparent)}
+#pn .where{font-size:15px;color:var(--dim);margin:12px 0 0}
+#pn .desc{margin:14px 0 0;color:#dcd7e1}
+#pn .stat{margin-top:18px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 35%,transparent);font-weight:600}
+#pn h4{margin:24px 0 10px;font-size:15px;font-weight:600;color:var(--dim)}
+#pn .fx{padding:14px 0;border-top:1px solid #ffffff12}
+#pn .fx b{display:block;font-size:16px;line-height:1.35;margin-bottom:6px}
+#pn .fx b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fc);margin-right:9px;vertical-align:2px;box-shadow:0 0 8px var(--fc)}
+#pn .fx p{margin:0;font-size:15px;color:#bdb7c5}
+#pn .nv{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+@media(max-width:760px){
+ .exh{top:62px}.exh h2{font-size:22px}.exh p{display:none}
+ #pn{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:52svh;padding:20px;transform:translateY(115%)}
+ body.focus .chips{display:none}
+}
+@media(min-width:761px){body.focus .chips{right:440px}}
+</style>
+<div id="mk"></div>
+<div id="ex">
+  <div class="exh">
+    <h2>Explore the brain</h2>
+    <p>Click a glowing point to fly into that region. Drag to turn the brain, scroll or use + and − to zoom.</p>
+    <div class="row"><button class="ib wide" id="exit">← Back to the journey</button><button class="ib" id="zin" aria-label="Zoom in">+</button><button class="ib" id="zout" aria-label="Zoom out">−</button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<aside id="pn" aria-live="polite"></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const F=[
+// dark side
+{t:"Your brain can create fake memories",b:"You can vividly remember something that never happened. Your brain can fill in missing details and convince you they're real.",r:"Hippocampus",h:[.42,-.22,.05],w:.42},
+{t:"Your brain can literally trick you into seeing things",b:"Hallucinations can make you see, hear, or feel things that aren't actually there.",r:"Visual cortex",h:[-.32,.08,-1.05],w:.5},
+{t:"Your brain sometimes hides traumatic memories",b:"Severe stress can affect how memories are encoded and retrieved, sometimes leaving gaps in recollection.",r:"Hippocampus and amygdala",h:[-.42,-.28,.3],w:.42},
+{t:"You can feel pain that isn't there",b:"People with amputated limbs can experience phantom limb pain, feeling intense pain in a body part that no longer exists.",r:"Somatosensory cortex",h:[.48,.66,-.12],w:.48},
+{t:"Your brain can become addicted to fear",b:"Adrenaline and other brain chemicals can make frightening experiences feel rewarding to some people.",r:"Reward circuit",h:[.22,-.08,.55],w:.45},
+{t:"Your brain edits reality",b:"You don't experience the world exactly as it is. Your brain filters information, fills gaps, and constructs your perception of reality.",r:"Thalamus",h:[.05,.05,0],w:.55},
+{t:"You can wake up unable to move",b:"Sleep paralysis happens when awareness returns before the temporary muscle paralysis of REM sleep ends. Some people experience terrifying hallucinations.",r:"Brainstem",h:[0,-.85,-.35],w:.45},
+{t:"Your brain can convince you that you're dying",b:"During a panic attack, your brain can trigger an intense fight-or-flight response, creating sensations that feel like a medical emergency.",r:"Amygdala",h:[-.55,-.2,.35],w:.46},
+{t:"Your brain can recognize danger before you consciously understand it",b:"Your nervous system can process certain threat signals rapidly, triggering a fear response before you've identified what's wrong.",r:"The amygdala's fast route",h:[.5,-.25,.32],w:.46},
+{t:"Your brain can turn against your own body",b:"In certain neurological conditions, people can experience severe changes in personality, perception, memory, or even recognition of loved ones.",r:"Frontal and temporal lobes",h:[-.5,.2,.85],w:.55},
+{t:"Your brain can mistake imagination for reality",b:"When you imagine something and when you actually see it, your brain uses overlapping circuits. Usually your brain tells them apart because imagined signals are weaker. When an imagined image gets vivid enough, the brain can treat it as real.",r:"Fusiform gyrus",h:[.55,-.32,-.35],w:.45},
+// bright side
+{t:"Your brain produces enough electrical activity to be measured on an EEG",b:"Its neurons communicate through electrical and chemical signals, creating constantly changing patterns of activity.",r:"Whole cortex",h:[0,0,0],w:2.4,s:1},
+{t:"Your brain has approximately 86 billion neurons",b:"Each neuron can connect with thousands of others, creating an extraordinarily complex network.",r:"Every lobe",h:[0,0,0],w:2.4,s:1},
+{t:"Your brain can physically change throughout your life",b:"This is called neuroplasticity. Learning, practice, and experience can change the connections between neurons.",r:"Motor cortex",h:[-.48,.68,.12],w:.5},
+{t:"Your brain works while you sleep",b:"It helps consolidate memories, regulate emotions, and maintain important biological functions.",r:"Hippocampus",h:[-.42,-.22,.05],w:.5},
+{t:"Your brain doesn't feel pain itself",b:"Brain tissue lacks pain receptors. That's why certain brain surgeries can be performed while a patient is awake.",r:"Cortex surface",h:[.35,.72,.45],w:.5},
+{t:"Your brain can rewire itself after injury",b:"Some people regain lost abilities by recruiting other brain networks, although recovery depends heavily on the injury.",r:"Neighboring networks",h:[-.62,.3,-.3],w:.6},
+{t:"Your brain can process images incredibly quickly",b:"The visual system can recognize complex scenes in fractions of a second.",r:"Visual cortex",h:[.32,.08,-1.05],w:.5},
+{t:"Your brain is constantly predicting the future",b:"It uses previous experiences to anticipate what will happen next, helping you react faster.",r:"Prefrontal cortex",h:[.1,.32,1.12],w:.55},
+{t:"Your brain can change how you experience time",b:"Fear, excitement, boredom, and attention can all affect how long a moment seems to last.",r:"Cerebellum and basal ganglia",h:[0,-.5,-.78],w:.5},
+{t:"Learning something new can strengthen your brain",b:"Practicing a skill repeatedly can strengthen neural connections and improve how efficiently brain networks perform that task.",r:"Connections everywhere",h:[0,0,0],w:2.4,s:1},
+{t:"Your brain may have started out as two separate brains",b:"Your forebrain and midbrain grow from one group of embryonic cells, while your brainstem grows from a completely separate group that never mixes with the first. A 2026 Stanford study of mouse embryos suggests the brain evolved from two nervous systems that began apart.",r:"Brainstem vs. forebrain",h:[0,-.72,-.3],w:.62}
+];
+
+const DK=11;
+const REG=[
+{n:"Prefrontal cortex",k:"#4f8dff",h:[.28,.38,.9],w:"The front of the frontal lobes, right behind your forehead.",d:"Your planning and decision center. It holds goals in mind, weighs options, holds back impulses, and builds the predictions you act on before things happen. Changes here can alter personality and judgment. It is one of the last regions to finish maturing.",x:"Keeps maturing into your mid-twenties",f:[18,9]},
+{n:"Motor cortex",k:"#ffb020",h:[-.42,.72,.18],w:"A strip running over the top of the brain, just in front of the central groove.",d:"Sends the commands that move your muscles. Every part of your body has its own patch, and skilled parts like hands, lips, and tongue get oversized ones. Practice reshapes this map, and after an injury, neighboring areas can take over lost jobs.",x:"Hands and face get the biggest share of the map",f:[13,20,16]},
+{n:"Somatosensory cortex",k:"#ff6a3d",h:[.42,.68,-.22],w:"The strip just behind the motor cortex.",d:"Receives touch, temperature, pain, and body position, laid out as a map of your body. After an amputation, that map can reorganize, which is one of the leading explanations for phantom limb pain. The brain tissue itself has no pain receptors at all.",x:"Holds a full map of your body",f:[3,15]},
+{n:"Parietal lobe",k:"#3fd0ff",h:[.48,.56,-.62],w:"The upper back of the brain, behind the somatosensory strip.",d:"Combines touch, vision, and body position into a sense of where things are, including where your own body is in space. It helps you reach for objects, judge distances, read maps, and work with numbers.",x:"Builds your sense of space",f:[]},
+{n:"Visual cortex",k:"#a66bff",h:[.3,.12,-1.08],w:"The occipital lobe, at the very back of your head.",d:"Turns signals from your eyes into edges, colors, motion, and whole objects. It can catch the gist of a scene in a split second. When it produces activity without matching input from the eyes, you can see things that are not there.",x:"At the back of the brain, as far from the eyes as it gets",f:[1,17]},
+{n:"Temporal lobe",k:"#22d3b4",h:[-.98,-.18,.25],w:"The sides of the brain, roughly level with your ears.",d:"Handles hearing, understanding speech, recognizing faces, and storing long-term memories. Disease or damage here can change how people recognize familiar faces, even those of people they love.",x:"Home of face recognition",f:[9]},
+{n:"Hippocampus",k:"#ff4fa3",h:[-.42,-.22,.02],w:"Deep inside each temporal lobe, curled like a seahorse.",d:"Binds the pieces of an experience into a memory you can recall later. Memories are rebuilt each time you recall them, which is how false details can slip in. During sleep, it replays the day so memories stick, and severe stress can disrupt how it stores events.",x:"Named after the Greek word for seahorse",f:[0,2,14]},
+{n:"Amygdala",k:"#ff2e4d",h:[.42,-.3,.38],w:"Two almond-shaped clusters just in front of the hippocampus.",d:"Your threat detector. It can pick up danger signals through a fast route before the slower cortex works out what is happening, and it helps trigger fight-or-flight: racing heart, fast breathing, the rush that makes a panic attack feel like an emergency.",x:"About the size of an almond",f:[7,8,2]},
+{n:"Thalamus",k:"#ffe74d",h:[.04,.06,0],w:"The center of the brain, sitting on top of the brainstem.",d:"A relay hub. Almost every sense passes through it on the way to the cortex, and it helps decide what gets through. That gatekeeping is part of how your brain filters and edits the reality you experience.",x:"Every sense except smell passes through",f:[5]},
+{n:"Reward circuit",k:"#b8ff3d",h:[.16,-.12,.55],w:"Deep beneath the front of the brain, centered on the nucleus accumbens.",d:"Signals that something is worth doing again, largely through dopamine. It responds to food, music, and success, and for some people to thrills: the adrenaline of a horror film or a steep drop can register as a reward.",x:"Runs largely on dopamine",f:[4]},
+{n:"Corpus callosum",k:"#eef0ff",h:[0,.34,0],w:"A thick bridge of fibers between the left and right hemispheres.",d:"Around 200 million nerve fibers that let both sides of your brain share information. Together with countless other connections, it helps turn about 86 billion separate neurons into one network whose electrical rhythms show up on an EEG.",x:"Roughly 200 million fibers",f:[12,11]},
+{n:"Cerebellum",k:"#39d353",h:[0,-.5,-.8],w:"The tightly folded structure at the back, below the main brain.",d:"Coordinates movement, balance, and precise timing, working with the basal ganglia deeper inside to judge how long things last. It is small but packed: it holds most of the brain's neurons.",x:"About four in five of your neurons live here",f:[19,20]},
+{n:"Fusiform gyrus",k:"#8affc1",h:[.55,-.32,-.35],w:"A long ridge on the underside of the temporal lobe, roughly behind your temples.",d:"A high-level visual area that helps you recognize objects and faces. It is active both when you see something and when you only imagine it, but imagined activity is usually weaker. A 2025 study found that the strength of its activity predicts whether people judge an image as real or imagined, with the anterior insula likely weighing that reality signal. If you imagine something vividly enough, it can be mistaken for the real thing.",x:"Helps produce the brain's reality signal",f:[10]},
+{n:"Brainstem",k:"#e0a46a",h:[0,-.85,-.35],w:"The stalk that connects the brain to the spinal cord.",d:"Keeps you alive on autopilot: breathing, heart rate, swallowing, and the switch between sleep and waking. In REM sleep, it blocks your muscles so you don't act out dreams. If you wake up before that block lifts, you get sleep paralysis. It also grows from its own separate group of embryonic cells, apart from the rest of the brain.",x:"Runs your breathing and heartbeat",f:[6,21]}
+];
+const COLS={red:'#ff3d5a',green:'#36f0a6',cold:'#9cc3ff'};
+REG.forEach(r=>{r.c=r.k});
+const regOf=F.map((_,i)=>REG.findIndex(r=>r.f.includes(i)));
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const N=F.length+4,jOf=i=>i<DK?2+i:3+i,JB=2+DK;
+
+// ---- story slides
+const card=(f,i)=>`<section class="slide fact ${i<DK?'dk':'br'}" id="fact-${i+1}" data-j="${jOf(i)}"><article class="card"><div class="meta"><span>Fact ${i+1} of ${F.length}</span><b${!f.s&&regOf[i]>=0?` style="color:${REG[regOf[i]].k}"`:''}>${esc(f.r)}</b></div><h3>${esc(f.t)}</h3><p>${esc(f.b)}</p>${regOf[i]>=0?`<button class="zoom" data-zr="${regOf[i]}">Zoom into the ${esc(REG[regOf[i]].n.toLowerCase())} →</button>`:''}<div class="bar"><i style="width:${i<DK?(i+1)/DK*100:(i-DK+1)/(F.length-DK)*100}%"></i></div></article></section>`;
+document.getElementById('dl').innerHTML=F.slice(0,DK).map((f,i)=>card(f,i)).join('');
+document.getElementById('bl').innerHTML=F.slice(DK).map((f,i)=>card(f,i+DK)).join('');
+const rail=document.getElementById('rail');
+rail.innerHTML=F.map((f,i)=>`<button class="${i<DK?'dk':'br'}" data-go="${jOf(i)}" aria-label="Fact ${i+1}: ${esc(f.t)}"><i></i><span>${i+1}. ${esc(f.t)}</span></button>`).join('');
+const railB=[...rail.children];
+const track=document.getElementById('track');
+track.style.height=`calc(${N}*100svh)`;
+const slides=[...document.querySelectorAll('.slide')].map(el=>({el,j:+el.dataset.j,v:0}));
+const maxS=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+const go=(j,smooth=true)=>scrollTo({top:j/(N-1)*maxS(),behavior:smooth&&!reduce?'smooth':'auto'});
+const navA=[...document.querySelectorAll('.top nav a')],prog=document.getElementById('prog');
+
+// ---- explore UI
+let mode='story',focus=-1;const hook={focus(){},exit(){},zoom(){},pulse(){}};
+const pn=document.getElementById('pn'),mk=document.getElementById('mk'),chips=document.getElementById('chips');
+mk.innerHTML=REG.map((r,i)=>`<button class="mk" data-r="${i}" style="--mc:${r.c}" aria-label="Zoom into the ${esc(r.n)}"><i></i><span>${esc(r.n)}</span></button>`).join('');
+chips.innerHTML=REG.map((r,i)=>`<button data-r="${i}" style="--mc:${r.c}"><i></i>${esc(r.n)}</button>`).join('');
+const mks=[...mk.children],chs=[...chips.children];
+function panel(i){
+  const r=REG[i];pn.style.setProperty('--mc',r.c);
+  pn.innerHTML=`<div class="ph"><div><small>Region ${i+1} of ${REG.length}</small><h2>${esc(r.n)}</h2></div><button class="ib" data-close aria-label="Close">✕</button></div>
+  <p class="where">${esc(r.w)}</p><p class="desc">${esc(r.d)}</p><div class="stat">${esc(r.x)}</div>
+  ${r.f.length?'<h4>Facts from this page that happen here</h4>':''}${r.f.map(j=>`<div class="fx" style="--fc:${j<DK?COLS.red:COLS.green}"><b>${j+1}. ${esc(F[j].t)}</b><p>${esc(F[j].b)}</p></div>`).join('')}
+  <div class="nv"><button class="ib wide" data-step="-1">← ${esc(REG[(i+REG.length-1)%REG.length].n)}</button><button class="ib wide" data-step="1">${esc(REG[(i+1)%REG.length].n)} →</button></div>`;
+  pn.scrollTop=0;
+}
+function focusR(i){
+  focus=i;document.body.classList.toggle('focus',i>=0);mk.classList.toggle('focus',i>=0);
+  mks.forEach((m,j)=>m.classList.toggle('on',j===i));chs.forEach((c,j)=>c.classList.toggle('on',j===i));
+  if(i>=0){panel(i);pn.classList.add('open');chs[i].scrollIntoView({block:'nearest',inline:'center'})}else pn.classList.remove('open');
+  hook.focus(i);
+}
+function setExplore(on,i=-1){
+  mode=on?'explore':'story';document.body.classList.toggle('explore',on);
+  if(on)focusR(i);else{focusR(-1);document.body.classList.remove('focus');hook.exit()}
+}
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-play],[data-ex],[data-zr],[data-go],.mk,.chips button,[data-close],[data-step]');if(!x)return;
+  if(x.dataset.play!==undefined){if(mode==='explore')setExplore(false);play(Math.round(S.p)>=N-1)}
+  else if(x.dataset.ex!==undefined){pause();setExplore(true)}
+  else if(x.dataset.zr){pause();setExplore(true,+x.dataset.zr)}
+  else if(x.dataset.go){e.preventDefault();if(mode==='explore')setExplore(false);PL.on?moveTo(+x.dataset.go):go(+x.dataset.go)}
+  else if(x.dataset.r)focusR(+x.dataset.r);
+  else if(x.dataset.close!==undefined)focusR(-1);
+  else if(x.dataset.step)focusR((focus+ +x.dataset.step+REG.length)%REG.length);
+});
+document.getElementById('exit').onclick=()=>setExplore(false);
+document.getElementById('zin').onclick=()=>hook.zoom(.8);
+document.getElementById('zout').onclick=()=>hook.zoom(1.25);
+addEventListener('keydown',e=>{
+  if(mode==='explore'){
+    if(e.key==='Escape')focus>=0?focusR(-1):setExplore(false);
+    else if(e.key==='ArrowRight')focusR((focus+1)%REG.length);
+    else if(e.key==='ArrowLeft')focusR((focus-1+REG.length)%REG.length);
+  }else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();PL.on?pause():play()}
+  else if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1)}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1)}
+});
+
+// ---- scroll-driven journey
+const S={p:0,cur:-1};
+function setIndex(idx){
+  const fi=idx>=2&&idx<JB?idx-2:idx>JB&&idx<N-1?idx-3:-1;
+  railB.forEach((b,i)=>b.classList.toggle('on',i===fi));
+  const dark=idx===1||(idx>=2&&idx<JB),bright=idx>=JB&&idx<N-1;
+  navA[0].classList.toggle("on",dark);navA[1].classList.toggle('on',bright);
+  document.documentElement.style.setProperty('--ac',dark?COLS.red:bright?COLS.green:COLS.cold);
+  hook.pulse();
+}
+function storyTick(dt){
+  if(mode==='explore')return;
+  playerTick(performance.now());
+  const raw=scrollY/maxS()*(N-1);
+  S.p+=(raw-S.p)*(1-Math.exp(-dt*(reduce?40:7)));
+  if(Math.abs(raw-S.p)<1e-4)S.p=raw;
+  for(const s of slides){
+    const d=S.p-s.j,a=1-sm(.22,.5,Math.abs(d));
+    if(a<=.003){if(s.v){s.el.style.visibility='hidden';s.el.classList.remove('live');s.v=0}continue}
+    if(!s.v){s.el.style.visibility='visible';s.v=1}
+    s.el.style.opacity=a.toFixed(3);
+    s.el.style.transform=reduce?'':`perspective(900px) translate3d(0,${(-d*60).toFixed(1)}px,${(d*240).toFixed(1)}px)`;
+    s.el.classList.toggle('live',a>.6);
+  }
+  const idx=Math.round(S.p);if(idx!==S.cur){S.cur=idx;setIndex(idx)}
+  prog.style.width=(S.p/(N-1)*100).toFixed(2)+'%';
+  const ci=Math.round(S.p),cf=ci>=2&&ci<JB?ci-2:ci>JB&&ci<N-1?ci-3:-1;const lab=cf>=0?`Fact ${cf+1} of ${F.length}`:ci===0?'Intro':ci===1?'The dark side':ci===JB?'The bright side':'The end';if(pst.textContent!==lab){pst.textContent=lab;ui()}
+}
+// ---- guided story player
+const PL={on:false,j:0,ph:'dwell',t0:0,dur:1,from:0,to:0,exp:-1,ended:false};
+const pplay=document.getElementById('pplay'),ptxt=document.getElementById('ptxt'),picon=document.getElementById('picon'),pst=document.getElementById('pst'),pdw=document.getElementById('pdw');
+const ICON={play:'<path d="M7 4.5v15l13-7.5z"/>',pause:'<path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/>'};
+const words=j=>{const s=slides.find(s=>s.j===j);return s?s.el.textContent.trim().split(/\s+/).length:8};
+const dwell=j=>(j===0?2:Math.min(10,Math.max(3.2,words(j)/4.3+.8)))*1000;
+const setScroll=p=>{PL.exp=Math.round(p/(N-1)*maxS());scrollTo(0,PL.exp)};
+function ui(){
+  picon.innerHTML=PL.on?ICON.pause:ICON.play;
+  ptxt.textContent=PL.on?'Pause':PL.ended?'Replay':Math.round(S.p)>0?'Resume':'Play the story';
+  pplay.setAttribute('aria-label',PL.on?'Pause the story':'Play the story');
+  if(!PL.on)pdw.style.width=0;
+  document.getElementById('player').classList.toggle('idle',!PL.on&&Math.round(S.p)===0);
+}
+function play(restart){
+  PL.on=true;PL.ended=false;
+  if(restart){PL.j=0;setScroll(0);S.p=0}else PL.j=Math.round(S.p);
+  if(PL.j>=N-1){PL.j=0;setScroll(0);S.p=0}
+  if(Math.abs(S.p-PL.j)>.02)moveTo(PL.j);else{PL.ph='dwell';PL.t0=performance.now();PL.dur=dwell(PL.j)}
+  hook.pulse();ui();
+}
+function pause(){if(!PL.on)return;PL.on=false;ui()}
+function moveTo(j){j=Math.max(0,Math.min(N-1,j));PL.ph='move';PL.from=scrollY/maxS()*(N-1);PL.to=j;PL.t0=performance.now();PL.dur=reduce?1:Math.max(700,Math.abs(j-PL.from)*1500)}
+function step(d){const j=Math.max(0,Math.min(N-1,Math.round(S.p)+d));if(PL.on)moveTo(j);else go(j)}
+function playerTick(now){
+  if(!PL.on)return;
+  if(PL.ph==='move'){
+    const q=Math.min(1,(now-PL.t0)/PL.dur),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+    setScroll(PL.from+(PL.to-PL.from)*e);pdw.style.width=0;
+    if(q>=1){PL.j=PL.to;PL.ph='dwell';PL.t0=now;PL.dur=dwell(PL.j)}
+  }else{
+    const q=(now-PL.t0)/PL.dur;pdw.style.width=Math.min(100,q*100).toFixed(1)+'%';
+    if(q>=1){if(PL.j>=N-1){PL.on=false;PL.ended=true;ui()}else moveTo(PL.j+1)}
+  }
+}
+pplay.onclick=()=>{if(PL.on)pause();else play(PL.ended)};
+document.getElementById('pnext').onclick=()=>step(1);
+document.getElementById('pprev').onclick=()=>step(-1);
+// hand control back to the reader the moment they scroll or swipe
+addEventListener('wheel',()=>{if(mode==='story')pause()},{passive:true});
+addEventListener('touchstart',e=>{if(!e.target.closest('.player,[data-play]'))pause()},{passive:true});
+addEventListener('scroll',()=>{if(PL.on&&PL.exp>=0&&Math.abs(scrollY-PL.exp)>4)pause()},{passive:true});
+const hashJ=()=>{const h=location.hash.slice(1);if(h==='dark')return 1;if(h==='bright')return JB;const m=/^fact-(\d+)$/.exec(h);return m&&+m[1]>=1&&+m[1]<=F.length?jOf(+m[1]-1):-1};
+addEventListener('hashchange',()=>{const j=hashJ();if(j>=0)go(j)});
+addEventListener('load',()=>{const j=hashJ();if(j>=0){go(j,false);S.p=j}});
+
+if(!window.THREE){
+  document.getElementById('load').textContent='The 3D brain could not load, but every fact is still here.';
+  let last=performance.now();const L=t=>{storyTick(Math.min((t-last)/1000,.05));last=t;requestAnimationFrame(L)};requestAnimationFrame(L);
+}else{
+const T=THREE,cv=document.getElementById('gl');
+const ren=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});
+const PR=Math.min(devicePixelRatio||1,2);ren.setPixelRatio(PR);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.04,80);
+const brain=new T.Group(),holder=new T.Group();holder.add(brain);scene.add(holder);
+const COL=COLS;
+
+// ---- generate the brain as particles
+const P=[],D=[],R=[],G=[],SH=[],surf=[];const RI=n=>REG.findIndex(r=>r.n===n);
+const rdir=()=>{let x,y,z,l;do{x=Math.random()*2-1;y=Math.random()*2-1;z=Math.random()*2-1;l=x*x+y*y+z*z}while(l>1||l<1e-4);l=Math.sqrt(l);return[x/l,y/l,z/l]};
+const add=(p,d,s,rg=-1)=>{if(s)surf.push(P.length/3);P.push(p[0],p[1],p[2]);D.push(d[0],d[1],d[2]);R.push(Math.random());G.push(rg);SH.push(s?1:0)};
+function hemi(s,n){
+  let k=0;
+  while(k<n){
+    const[x,y,z]=rdir();
+    const f=1+.055*Math.sin(x*13+y*9+s)*Math.sin(z*11-y*5)+.035*Math.sin(y*21+z*17+s*2)+.02*Math.sin(x*31-z*23);
+    const shell=Math.random()<.84,rr=shell?1:.25+Math.random()*.68;
+    let px=s*.37+x*.63*f*rr,py=y*.76*f*rr*(y<0?.7:1)+.08,pz=z*1.12*f*rr;
+    if(y<0&&Math.abs(z)<.45&&s*x>.2)py-=.06*(1-Math.abs(z)/.45);
+    if(s*px<.022){if(Math.random()>.22)continue;px=s*(.022+Math.random()*.014)}
+    add([px,py,pz],[x,y,z],shell);k++;
+  }
+}
+hemi(1,7200);hemi(-1,7200);
+const iCb=RI('Cerebellum'),iBs=RI('Brainstem');
+for(let i=0;i<2400;i++){const[x,y,z]=rdir();const f=1+.08*Math.sin(y*40);add([x*.5*f,-.5+y*.23*f,-.74+z*.3*f],[x,y,z],0,iCb)}
+for(let i=0;i<750;i++){const t=Math.random(),a=Math.random()*6.283,r=.14-.04*t;add([Math.cos(a)*r,-.38-t*.85,-.34+Math.sin(a)*r-t*.06],[Math.cos(a),-.2,Math.sin(a)],0,iBs)}
+// colour every particle by its nearest region (mirrored to both hemispheres)
+const C=[];
+{const hx=c=>{const n=c.slice(1);return[parseInt(n.slice(0,2),16)/255,parseInt(n.slice(2,4),16)/255,parseInt(n.slice(4,6),16)/255]};
+ const RC=REG.map(r=>hx(r.k)),deepR=REG.map(r=>Math.hypot(...r.h)<.6);
+ for(let i=0;i<G.length;i++){
+  if(G[i]<0){const x=P[i*3],y=P[i*3+1],z=P[i*3+2];let best=-1,bd=1e9;
+   REG.forEach((r,j)=>{if(j===iCb||j===iBs||(SH[i]&&deepR[j]))return;const cx=Math.abs(r.h[0])>.08?Math.sign(x||1)*Math.abs(r.h[0]):r.h[0];const dd=(x-cx)**2+(y-r.h[1])**2+(z-r.h[2])**2*(deepR[j]?1.4:1);if(dd<bd){bd=dd;best=j}});
+   G[i]=best}
+  C.push(...RC[G[i]]);
+ }}
+
+const U={uTime:{value:0},uCol:{value:new T.Color(COL.cold)},uHot:{value:new T.Vector3()},uHotR:{value:0},uWave:{value:-1},uScatter:{value:reduce?0:1},uSize:{value:15},uFA:{value:-1},uFB:{value:-1},uMix:{value:0},uDA:{value:0},uDB:{value:0},uPix:{value:PR}};
+const g=new T.BufferGeometry();
+g.setAttribute('position',new T.Float32BufferAttribute(P,3));
+g.setAttribute('aDir',new T.Float32BufferAttribute(D,3));
+g.setAttribute('aRnd',new T.Float32BufferAttribute(R,1));
+g.setAttribute('aCol',new T.Float32BufferAttribute(C,3));
+g.setAttribute('aReg',new T.Float32BufferAttribute(G,1));
+brain.add(new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+vertexShader:`attribute vec3 aDir,aCol;attribute float aRnd,aReg;uniform float uTime,uSize,uPix,uWave,uScatter,uHotR,uFA,uFB,uMix,uDA,uDB;uniform vec3 uHot;varying float vG,vR,vN,vB;varying vec3 vC;
+void main(){vec3 p=position;float d=distance(p,uHot);float h=uHotR>0.?1.-smoothstep(0.,uHotR,d):0.;
+float w=uWave<0.?0.:exp(-pow((length(p)-uWave)*7.,2.))*(1.-uWave/3.);
+p+=aDir*(sin(uTime*1.4+aRnd*6.283)*.007+w*.07+h*sin(uTime*3.+aRnd*20.)*.01);
+p+=normalize(aDir+vec3(aRnd-.5,.3,.5-aRnd))*uScatter*(2.+aRnd*5.);
+float fa=mix(1.,abs(aReg-uFA)<.5?1.:.22,uDA),fb=mix(1.,abs(aReg-uFB)<.5?1.:.22,uDB);vB=mix(fa,fb,uMix);vC=aCol;h*=step(.5,vB);
+vG=h+w*1.4;vR=aRnd;vec4 mv=modelViewMatrix*vec4(p,1.);float z=-mv.z;vN=smoothstep(.06,.45,z);
+gl_PointSize=min(uSize*uPix*(1.+h*.6+w*1.8)*(.55+aRnd*.9)*(.75+.25*vB)/z,30.*uPix);gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`uniform float uTime;varying float vG,vR,vN,vB;varying vec3 vC;
+void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;float a=smoothstep(.5,0.,r);
+float tw=.75+.25*sin(uTime*2.+vR*40.);vec3 c=vC*(.75+vG*.6)+vec3(vG*.3);
+gl_FragColor=vec4(c*1.15,a*(.6*tw+.18+vG*.4)*vN*(.3+.7*vB));}`})));
+
+// ---- firing connections
+const LP=[],LT=[],LH=[];
+for(let n=0;n<240;n++){
+  const i=surf[Math.random()*surf.length|0];
+  for(let t=0;t<40;t++){const j=surf[Math.random()*surf.length|0];
+    const dx=P[i*3]-P[j*3],dy=P[i*3+1]-P[j*3+1],dz=P[i*3+2]-P[j*3+2],d=Math.hypot(dx,dy,dz);
+    if(d>.1&&d<.34){const ph=Math.random();LP.push(P[i*3],P[i*3+1],P[i*3+2],P[j*3],P[j*3+1],P[j*3+2]);LT.push(0,1);LH.push(ph,ph);break}}
+}
+const lg=new T.BufferGeometry();
+lg.setAttribute('position',new T.Float32BufferAttribute(LP,3));
+lg.setAttribute('aT',new T.Float32BufferAttribute(LT,1));
+lg.setAttribute('aPh',new T.Float32BufferAttribute(LH,1));
+brain.add(new T.LineSegments(lg,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+vertexShader:`attribute float aT,aPh;uniform float uScatter,uHotR;uniform vec3 uHot;varying float vT,vP,vF;void main(){vT=aT;vP=aPh;vF=(uHotR>0.&&uHotR<1.)?mix(.12,1.,1.-smoothstep(0.,uHotR*1.6,distance(position,uHot))):1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position*(1.+uScatter*3.),1.);}`,
+fragmentShader:`uniform vec3 uCol;uniform float uTime,uScatter;varying float vT,vP,vF;void main(){float hd=fract(uTime*.45+vP*7.)*1.6-.3;float a=smoothstep(.28,0.,abs(vT-hd));gl_FragColor=vec4(uCol+.25,(a*.45+.015)*vF*(1.-min(uScatter*5.,1.)));}`})));
+
+// ---- space dust the camera flies through
+const dp=[];for(let i=0;i<2600;i++){const[x,y,z]=rdir(),r=1.6+Math.pow(Math.random(),1.5)*16;dp.push(x*r,y*r*.75,z*r)}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(dp,3));
+const dust=new T.Points(dg,new T.ShaderMaterial({uniforms:{uPix:U.uPix},transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`uniform float uPix;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float z=-mv.z;gl_PointSize=min(9.*uPix/z,5.*uPix);vA=smoothstep(.2,1.5,z)*.75;gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying float vA;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(.62,.64,.8,vA*smoothstep(.5,0.,r));}`}));scene.add(dust);
+
+// ---- camera keyframes for the journey
+const BR=new T.Euler(.18,0,0);
+let K=[],curve;
+function build(){
+  const asp=innerWidth/innerHeight,mob=innerWidth<760,far=asp<1?Math.min(2,.85/asp):1;
+  const wide=(p,c,w=0,ox=0,oy=0)=>({pos:new T.Vector3(...p).multiplyScalar(far),look:new T.Vector3(0,mob?-.1:0,0),cc:new T.Color(c),hv:new T.Vector3(),w,ox:mob?0:ox,oy:mob&&ox?.16:oy,fr:-1,dm:0});
+  K=[];
+  K[0]=wide([.5,.3,4.1],COL.cold,0,-.2);
+  K[1]=wide([-3.3,1.4,3.4],COL.red);
+  K[JB]=wide([3.4,1.2,3.3],COL.green,2.4);
+  K[N-1]=wide([0,.5,7.4],COL.cold,2.4,0,.34);
+  F.forEach((f,i)=>{
+    const j=jOf(i),c=i<DK?COL.red:COL.green;
+    if(f.s){const a=.9+i*1.3;K[j]=wide([Math.sin(a)*3.9,.9,Math.cos(a)*3.9],c,2.4,-.19);return}
+    const hw=new T.Vector3(...f.h).applyEuler(BR);
+    const dir=hw.length()<.2?new T.Vector3(.5,.25,1):hw.clone();dir.y*=.45;dir.z+=.35;if(Math.hypot(dir.x,dir.z)<.7){dir.x+=.8;dir.z+=.35}dir.normalize();
+    const lk=hw.clone().multiplyScalar(.25);
+    K[j]={pos:lk.clone().addScaledVector(dir,3.5*far*(mob?1.15:1)),look:lk,cc:new T.Color(c),hv:new T.Vector3(...f.h),w:f.w,ox:mob?0:-.19,oy:mob?.17:0,fr:regOf[i],dm:1};
+  });
+  curve=new T.CatmullRomCurve3(K.map(k=>k.pos),false,'centripetal',.5);
+}
+build();
+
+// ---- state & interaction
+let eDim=0,tgt={c:COL.cold,h:[0,0,0],w:0,d:4.5,f:0},rotY=0,spinY=0,userY=0,userX=0,tiltX=.18,tiltT=.18,camD=4.5,zoomU=1,mx=0,my=0,mixE=0;
+const hotT=new T.Vector3(),colT=new T.Color(COL.cold);let hotRT=0;
+const aim=h=>Math.atan2(-h[0],h[2]);
+const short=(a,b)=>{let d=(b-a)%6.283;if(d>3.1416)d-=6.283;if(d<-3.1416)d+=6.283;return a+d};
+let wave=-1;const fire=()=>{wave=0};
+hook.pulse=fire;
+const apply=st=>{tgt=st;if(st.f===2){spinY=short(rotY+userY,aim(st.h));userY=0}fire()};
+hook.focus=i=>{
+  zoomU=1;
+  if(i<0){apply({c:COL.cold,h:[0,0,0],w:0,d:4.5,f:0});tiltT=.18;return}
+  const r=REG[i],h=r.h,deep=Math.hypot(...h)<.6;
+  apply({c:r.c,h,w:deep?.36:.42,d:deep?2.5:2.2,f:2});
+  tiltT=Math.max(-.55,Math.min(.85,.12+h[1]*.75));userX=0;
+};
+hook.exit=()=>{zoomU=1;userX=0;tiltT=.18;spinY=short(rotY,0)};
+hook.zoom=m=>{zoomU=Math.max(.45,Math.min(1.7,zoomU*m))};
+cv.addEventListener('wheel',e=>{if(mode!=='explore')return;e.preventDefault();hook.zoom(Math.exp(e.deltaY*.0012))},{passive:false});
+const v3=new T.Vector3(),n3=new T.Vector3(),eR=new T.Vector3(),sPos=new T.Vector3(),sLook=new T.Vector3(),ePos=new T.Vector3(),look=new T.Vector3();
+
+const co=document.getElementById('co'),coT=document.getElementById('cot'),lead=document.getElementById('lead'),ln=document.getElementById('ln'),lc=document.getElementById('lc');let coI=-1;lead.style.opacity=0;
+let down=null,moved=0;
+const canDrag=t=>t==='mouse'||mode==='explore';
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:e.pointerType};moved=0;if(canDrag(e.pointerType)){cv.classList.add('drag');cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+  if(down&&canDrag(down.t)){const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);userY+=dx*.008;userX=Math.max(-.6,Math.min(.6,userX+dy*.004));down.x=e.clientX;down.y=e.clientY}
+});
+const up=()=>{if(down&&moved<6)fire();down=null;cv.classList.remove('drag')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{down=null;cv.classList.remove('drag')});
+
+function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();build()}
+addEventListener('resize',size);size();
+
+const clock=new T.Clock(),t0=performance.now();let t=0;
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05);t+=dt;U.uTime.value=reduce?0:t;
+  storyTick(dt);
+  const k=1-Math.exp(-dt*2.6),k6=1-Math.exp(-dt*6);
+  if(!reduce){const q=Math.min(1,(performance.now()-t0)/2400);U.uScatter.value=(1-q)**3}
+  const ex=mode==='explore';
+  mixE+=((ex?1:0)-mixE)*(1-Math.exp(-dt*2.2));if(Math.abs(mixE-(ex?1:0))<1e-3)mixE=ex?1:0;
+
+  // story camera along the path
+  const p=Math.min(N-1-1e-6,Math.max(0,S.p)),i=Math.floor(p),f=p-i,e=reduce?Math.round(f):sm(.08,.92,f);
+  const A=K[i],B=K[Math.min(i+1,N-1)];
+  curve.getPoint((i+e)/(N-1),sPos);
+  sLook.lerpVectors(A.look,B.look,e);
+  if(!reduce){const a=Math.sin(t*.13)*.2,dx=sPos.x-sLook.x,dz=sPos.z-sLook.z;sPos.x=sLook.x+dx*Math.cos(a)-dz*Math.sin(a);sPos.z=sLook.z+dx*Math.sin(a)+dz*Math.cos(a);sPos.y+=Math.sin(t*.21)*.1;sPos.x+=mx*.14;sPos.y-=my*.1}
+
+  if(ex){hotT.set(...tgt.h);colT.set(tgt.c);hotRT=tgt.w;eDim+=((focus>=0?1:0)-eDim)*k6;U.uFA.value=U.uFB.value=focus;U.uMix.value=0;U.uDA.value=U.uDB.value=eDim}
+  else{U.uFA.value=A.fr;U.uFB.value=B.fr;U.uMix.value=e;U.uDA.value=A.dm;U.uDB.value=B.dm;eDim=0}
+  if(false){}
+  else{hotT.lerpVectors(A.hv,B.hv,e);colT.copy(A.cc).lerp(B.cc,e);hotRT=A.w+(B.w-A.w)*e}
+  U.uCol.value.lerp(colT,k6);U.uHot.value.lerp(hotT,k6);U.uHotR.value+=(hotRT-U.uHotR.value)*k6;
+  if(wave>=0){wave+=dt*1.9;if(wave>3)wave=-1}U.uWave.value=wave;
+
+  // brain rotation (explore turns it; the journey keeps it still and moves the camera)
+  if(!down)userY*=1-dt*(ex?.15:1.4);
+  if(!ex&&!down)userX*=1-dt*1.4;
+  rotY+=(spinY-rotY)*k;tiltX+=(tiltT-tiltX)*k;
+  brain.rotation.y=rotY+userY;brain.rotation.x=tiltX+userX;
+
+  // explore camera
+  const asp=cam.aspect,mob=innerWidth<760;
+  const fitD=(tgt.f===2?tgt.d*(asp<1?1.35:1):Math.max(tgt.d,2.95/(.728*asp)))*zoomU;
+  camD+=(fitD-camD)*k;
+  const vh=.728*camD;let ox=0,oy=mob?vh*.05:0;
+  if(tgt.f===2){eR.copy(U.uHot.value).applyEuler(brain.rotation);ox=-eR.x+(mob?0:-vh*asp*.17);oy=-eR.y+(mob?vh*.2:0)}
+  holder.position.x+=((ex?ox:0)-holder.position.x)*k;holder.position.y+=((ex?oy:0)-holder.position.y)*k;
+  ePos.set(0,0,camD);
+
+  cam.position.lerpVectors(sPos,ePos,mixE);
+  look.lerpVectors(sLook,v3.set(0,0,0),mixE);
+  cam.lookAt(look);
+  const W=innerWidth,H=innerHeight,vox=(A.ox+(B.ox-A.ox)*e)*(1-mixE),voy=(A.oy+(B.oy-A.oy)*e)*(1-mixE);
+  if(Math.abs(vox)+Math.abs(voy)>1e-4)cam.setViewOffset(W,H,vox*W,voy*H,W,H);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();
+
+  // story callout: label on the region, dotted line to its card
+  {
+    const fi=Math.round(S.p),fx=fi>=2&&fi<JB?fi-2:fi>JB&&fi<N-1?fi-3:-1;
+    const show=fx>=0&&!F[fx].s&&mixE<.05;
+    const al=show?(1-sm(.22,.5,Math.abs(S.p-fi)))*Math.min(1,(t-0)/2.6):0;
+    if(al>.02){
+      holder.updateMatrixWorld();cam.updateMatrixWorld();
+      v3.copy(U.uHot.value).applyMatrix4(brain.matrixWorld).project(cam);
+      const x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;
+      if(coI!==fx){coI=fx;coT.textContent=F[fx].r;co.dataset.zr=regOf[fx];const rc=REG[regOf[fx]].k;co.style.setProperty('--ac',rc);lead.style.setProperty('--ac',rc)}
+      co.style.visibility='visible';co.style.opacity=al.toFixed(3);const fl=x>W*.6;co.classList.toggle('flip',fl);co.style.transform=`translate(${fl?x-co.offsetWidth+16:x-16}px,${y-16}px)`;
+      const c=slides.find(s=>s.j===fi).el.firstElementChild.getBoundingClientRect();
+      const mobL=innerWidth<760,sx=mobL?c.left+c.width/2:c.right,sy=mobL?c.top:c.top+Math.min(60,c.height/2);
+      ln.setAttribute('x1',sx);ln.setAttribute('y1',sy);ln.setAttribute('x2',x);ln.setAttribute('y2',y);
+      lc.setAttribute('cx',sx);lc.setAttribute('cy',sy);lead.style.opacity=(al*.85).toFixed(3);
+    }else if(co.style.visibility!=='hidden'){co.style.visibility='hidden';lead.style.opacity=0}
+  }
+  if(ex){
+    holder.updateMatrixWorld();cam.updateMatrixWorld();
+    REG.forEach((r,i)=>{
+      v3.set(...r.h).applyMatrix4(brain.matrixWorld).project(cam);
+      n3.set(...r.h).applyEuler(brain.rotation);
+      const deep=Math.hypot(...r.h)<.6,back=!deep&&n3.z<-.15;
+      const m=mks[i];m.style.transform=`translate(${(v3.x+1)/2*W-15}px,${(1-v3.y)/2*H-15}px)`;
+      m.style.opacity=i===focus?1:back?.28:1;m.style.zIndex=back?0:1;
+    });
+  }
+  dust.rotation.y=t*.008;
+  ren.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+frame();
+document.getElementById('load').textContent='';
+}
+}
+</script>
+</body>
+</html>

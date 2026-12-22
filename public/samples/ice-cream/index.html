@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Sunday Spoon sample ice cream shop website: cursor flavor reveal, scroll motion, flavor wall, calendar page">
+<title>Sunday Spoon Ice Cream (sample design)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 90 56"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 50C6 42 4 20 16 6M70 50C84 42 86 20 74 6"/><path d="M14 12l7 4M9 22l8 3M9 33l8 0M13 42l7-4M76 12l-7 4M81 22l-8 3M81 33l-8 0M77 42l-7-4"/><path d="M34 26a11 11 0 0 1 22 0M33 27h24l-12 22Z"/></g></symbol></svg>
+<div class="dot" aria-hidden="true"></div>
+<header id="hd">
+  <a class="logo" href="#top" data-go="home">Sunday<span>Spoon</span></a>
+  <a class="mark" href="#top" data-go="home" aria-label="Sunday Spoon home">S<i>S</i></a>
+  <div class="hr"><button class="btn" data-order><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h10l-1 9H4ZM6 5V4a2 2 0 0 1 4 0v1"/></svg>Order</button><button class="mb" id="open" aria-label="Open menu"><i></i><i></i></button></div>
+</header>
+<nav class="menu" id="menu" aria-label="Main">
+  <button class="x" id="close" aria-label="Close menu">&times;</button>
+  <a href="#top" data-go="home">Home</a><a href="#flavors" data-go="home">Flavors</a><a href="#takehome" data-go="home">Take home</a><a href="#calendar" data-go="cal">Calendar</a>
+</nav>
+
+<main id="home">
+<section class="hero" id="top">
+  <div class="stick">
+    <div class="mq big" id="mq"><div id="m1">We made it cold <em class="s">we made it colorful</em> we made it cold <em class="s">we made it colorful</em></div><br><div id="m2">Sprinkles forever a summer you will remember sprinkles forever a summer</div></div>
+    <div class="frame" id="frame">
+      <canvas id="faint" aria-hidden="true"></canvas>
+      <div class="bowlbox" id="bb"><img src="img/bowl.webp" alt="Three scoops of pink, teal and yellow ice cream with sprinkles in a pink bowl">
+        <svg class="dome" viewBox="0 0 824 816" aria-hidden="true"><path class="d1" d="M150 505C105 250 230 30 420 30S720 230 678 505"/><path class="d2" d="M182 440C160 250 270 82 405 66"/><path class="d2" d="M640 250C668 310 672 390 662 450"/><path class="d1" d="M150 505C250 548 580 548 678 505"/></svg></div>
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <a class="next-mini" href="#calendar" data-go="cal"><small>Next pop-up</small><svg class="mini" viewBox="0 0 700 330" aria-hidden="true"><path pathLength="1" d="M60 210L150 130L250 150L330 80L450 95L520 60L640 120L590 200L470 190L400 250L260 225L170 265Z"/></svg><b>Midtown</b><svg class="em"><use href="#em"/></svg><span>Small batch<br>since 2026</span></a>
+      <div class="tip">swipe or hover the scoops to swap flavors</div>
+    </div>
+    <p class="note" id="note"><svg class="em"><use href="#em"/></svg>A note from the scoop team</p>
+    <svg class="scrib" id="scrib" viewBox="0 0 600 300" aria-hidden="true"><path pathLength="1" d="M168 288L385 12C318 130 268 212 258 232C290 170 342 118 354 138C362 160 318 214 334 204C372 156 394 138 402 152C406 170 374 204 396 190M398 84C452 28 528 34 508 78C478 144 232 246 86 238C22 228 108 160 288 112C420 78 510 84 588 70"/></svg>
+  </div>
+</section>
+
+<section class="dk say">
+  <svg class="em big-em"><use href="#em"/></svg>
+  <p class="tiny">Churned on J Street since this morning</p>
+  <h2 class="wp"><em class="s">Rethinking</em> dessert, chasing <em class="s">smiles</em>, piling it high in every way. Building a <em class="s">habit</em> you'll be glad you kept.</h2>
+</section>
+
+<section class="col" id="col">
+  <div class="pin"><div class="track" id="track">
+  <div class="it" style="--l:62vw;--t:12%;--w:13vw;--ar:4/5"><small>Scoop one, 2026</small><img src="img/c-pink.webp" alt=""></div>
+  <div class="it q wp" style="--l:92vw;--t:10%">It doesn't matter <b>which</b> scoop you start with, only that you get another.<i>the scoop team</i></div>
+  <div class="it" style="--l:90vw;--t:37%;--w:31vw;--ar:1/1"><small>The house sundae</small><img src="img/c-bowl.webp" alt=""></div>
+  <div class="it mono" style="--l:70vw;--t:60%;--w:14vw;--ar:1/1"><img src="img/p-vanilla.webp" alt=""></div>
+  <div class="it mono" style="--l:126vw;--t:9%;--w:11vw;--ar:1/1"><img src="img/t1.webp" alt=""></div>
+  <div class="it" style="--l:132vw;--t:43%;--w:16vw;--ar:1/1"><small>Chocolate fudge</small><img src="img/p-bowl.webp" alt=""></div>
+  <div class="it" style="--l:155vw;--t:61%;--w:11vw;--ar:4/5"><small>Dark cocoa</small><img src="img/p-choc.webp" alt=""></div>
+  <div class="it x tw" style="--l:172vw;--t:8%;--w:5vw"><img src="img/k-tower.webp" alt=""></div>
+  <div class="it" style="--l:186vw;--t:8%;--w:30vw;--ar:1/1"><small>Butter pecan</small><img src="img/p-pecan.webp" alt=""></div>
+  <div class="it q wp" style="--l:188vw;--t:76%">We started with one cart and one freezer. Every tub is still made by hand.<i>since day one</i></div>
+  <div class="it x" style="--l:224vw;--t:16%;--w:14vw;--ar:4/5"><small>Strawberry patch</small><img src="img/p-straw.webp" alt=""></div>
+  <div class="it mono x" style="--l:164vw;--t:14%;--w:9vw;--ar:1/1"><img src="img/t5.webp" alt=""></div>
+  <div class="it x" style="--l:228vw;--t:55%;--w:15vw;--ar:1/1"><small>Flavor swap</small><img src="img/c-alt.webp" alt=""></div>
+  <div class="it x" style="--l:251vw;--t:22%;--w:19vw;--ar:4/3"><small>Berry bliss</small><img src="img/c-teal.webp" alt=""></div>
+  </div></div>
+</section>
+
+<div class="pile">
+<section class="split" id="split">
+  <img class="side l" src="img/bowl.webp" alt="" data-x="-1">
+  <img class="side r" src="img/k-straw.webp" alt="" data-x="1">
+  <div class="two">
+    <div><h3 class="wp"><em class="s">Eat</em>here<span class="o">yum!</span></h3><p>Sundaes, cones and booths by the window.</p><a class="btn" href="#calendar" data-go="cal" aria-label="See the calendar">&#8599;</a></div>
+    <div><h3 class="wp"><em class="s">Take</em>home</h3><p>Hand-packed pints and party tubs for your freezer.</p><a class="btn" href="#takehome" aria-label="See take home">&#8599;</a></div>
+  </div>
+</section>
+
+<section class="band"><img id="bandimg" src="img/full.webp" alt="Sundae on a yellow table with a pink wall"></section>
+</div>
+
+<section class="hall" id="flavors">
+  <div class="head"><h2 class="wp">Flavors<em class="s">hall of fame</em></h2><p>From the classics to one-weekend wonders, these are the scoops people still ask us about.</p></div>
+  <div class="grid" id="grid"></div>
+  <div class="towerwrap">
+    <h3 class="wp">Stack it<em class="s">sky high</em></h3>
+    <div class="tower" id="tower"><img src="img/k-tower.webp" alt="A cone stacked with eight scoops in eight flavors"></div>
+  </div>
+  <div class="center"><svg class="em"><use href="#em"/></svg><p>See when each flavor<br>is back in the case</p><a class="btn" href="#calendar" data-go="cal">View calendar &#8599;</a></div>
+</section>
+<svg class="curve" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q500 70 1000 8V70H0Z"/></svg>
+
+<section class="home" id="takehome">
+  <div>
+    <p class="tiny">Spoon shop</p>
+    <h2 class="wp">Party tub<em class="s">season</em></h2>
+    <p>Pick three flavors, add a jar of sprinkles and a fistful of wooden spoons. We pack it cold so it makes the drive.</p>
+    <button class="btn" data-order>Order a tub &#8599;</button>
+  </div>
+  <div class="stack">
+    <img class="a" data-s="-.06" src="img/full-alt.webp" alt="Sundae with chocolate, blackberry and pistachio scoops">
+    <div class="b" data-s=".12">Scoop<br>Club</div>
+    <div class="gold" data-s=".07" aria-hidden="true">SS1</div>
+    <img class="c" data-s="-.14" src="img/p-bowl.webp" alt="Chocolate scoops with a strawberry">
+    <img class="d" data-s=".1" src="img/p-vanilla.webp" alt="Vanilla sundae with sprinkles">
+  </div>
+</section>
+
+<section class="fr" id="fr">
+  <svg viewBox="0 0 720 300" aria-hidden="true"><text x="20" y="220" transform="rotate(-12 360 160)">friends</text></svg>
+  <div class="head"><h2>Neighbors<em class="s" style="color:inherit">&amp; suppliers</em></h2><p>Sample names. Swap in the dairies, farms and bakeries you really work with.</p></div>
+  <div class="run" id="run"></div>
+</section>
+
+<section class="soc" id="soc">
+  <svg class="em"><use href="#em"/></svg>
+  <h2 class="wp">What's new<em class="s">on socials</em></h2>
+  <div class="fan" id="fan"></div>
+  <p class="follow wp">Follow Sunday Spoon on social media</p>
+  <nav aria-label="Social"><a href="#" data-toast="Add your TikTok link here">TikTok</a><a href="#" data-toast="Add your Instagram link here">Instagram</a><a href="#" data-toast="Add your Facebook link here">Facebook</a></nav>
+</section>
+</main>
+
+<section id="cal">
+  <div class="ch"><h1 class="wp">Upcoming<em class="s">2027 scoop calendar</em></h1>
+    <svg class="scrib2" id="scrib2" viewBox="0 0 600 300" aria-hidden="true"><path pathLength="1" d="M150 270C200 190 300 60 360 30C380 40 300 160 270 210C300 170 340 130 350 150C340 200 350 200 390 140C380 190 390 200 430 160C330 150 110 210 90 190C80 160 300 100 470 90C560 90 520 120 440 140"/></svg></div>
+  <div class="stats"><p>The new season starts in January. Here is where the flavors land.</p><div><small>Flavors</small><b>13</b></div><div><small>Stops</small><b>12</b></div><button class="ob" data-jump="#card">Route map &#8599;</button><button class="ob" data-jump="#list">Calendar list &#8599;</button></div>
+  <div class="next" id="card">
+    <div class="vert">Midtown</div>
+    <div class="info">
+      <div class="when"><small>Date</small><b>09<br>Jan</b></div>
+      <div class="nums"><div><small>Flavors</small><b>8</b></div><div><small>Scoop sizes</small><b>3</b></div><div><small>First pop-up</small><b>2027</b></div><div><small>Toppings</small><b>12</b></div></div>
+      <div class="desc"><small>About this stop</small><p>Our first pop-up of the season, with Mango Sun back in the case. Sample details.</p>
+        <ul><li><span>Doors</span><b>12:00</b></li><li><span>Free tastes</span><b>1:00</b></li><li><span>Sundae bar</span><b>3:00</b></li><li class="hot"><span>Last scoop</span><b>6:00</b></li></ul></div>
+    </div>
+    <svg class="map" viewBox="0 0 700 330" role="img" aria-label="Decorative truck route">
+      <path class="route" opacity=".16" stroke-width="30" transform="translate(0 30)" d="M60 210L150 130L250 150L330 80L450 95L520 60L640 120L590 200L470 190L400 250L260 225L170 265Z"/>
+      <path class="route" opacity=".35" stroke-width="3" transform="translate(0 20)" d="M60 210L150 130L250 150L330 80L450 95L520 60L640 120L590 200L470 190L400 250L260 225L170 265Z"/>
+      <path class="route" id="r1" stroke-width="7" d="M60 210L150 130L250 150L330 80L450 95L520 60L640 120L590 200L470 190L400 250L260 225L170 265Z"/>
+      <circle id="dot" r="10" fill="#fff"/>
+    </svg>
+    <span class="cm">S<i>S</i></span>
+    <div class="sq"><button class="btn" data-go="home" aria-label="Back to the shop">&#8599;</button><button class="btn" data-order aria-label="Order">+</button></div>
+  </div>
+  <table id="list"><thead><tr><th>Stop</th><th>Location</th><th>Date</th><th>Flavor</th><th>Hours</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="center" style="margin-top:40px"><a class="btn" href="#top" data-go="home">Back to the shop</a></p>
+</section>
+
+<footer id="ft">
+  <div class="foot" id="foot">
+    <div class="sig" aria-hidden="true">Sunday Spoon</div>
+    <h2 class="wp">Always <em class="s">room for</em><br>one more <em class="s">scoop.</em></h2>
+    <div class="cols">
+      <div><small>Pages</small><nav aria-label="Pages"><a href="#top" data-go="home">Home</a><a href="#flavors" data-go="home">Flavors</a><a href="#takehome" data-go="home">Take home</a><a href="#calendar" data-go="cal">Calendar</a><a class="hot" href="#" data-order>Order</a></nav></div>
+      <img src="img/bowl.webp" alt="">
+      <div><small>Follow us</small><nav aria-label="Contact"><a href="#" data-toast="Add your TikTok link here">TikTok</a><a href="#" data-toast="Add your Instagram link here">Instagram</a><a href="#" data-toast="Add your Facebook link here">Facebook</a><a href="#" data-toast="Add your email here">Email</a><a href="tel:+19165550142">555-0142</a></nav></div>
+    </div>
+    <div class="logos" aria-hidden="true"><div id="logos"></div></div>
+    <button class="btn party" data-toast="Sample site: your party order form goes here.">Party orders &#8599;</button>
+  </div>
+  <div class="legal"><span>Sample website design by NextWave Web Design. Sunday Spoon is an invented shop. Flavors, dates and names are examples.</span><span><a href="#" data-toast="Add your privacy policy here">Privacy policy</a> &nbsp; <a href="#" data-toast="Add your terms here">Terms</a></span></div>
+</footer>
+
+<img id="peek" alt="" src="img/t0.webp">
+<div id="wipe" aria-hidden="true"><div>S<i>S</i></div></div>
+<div id="toast" role="status"></div>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<script src="app.js"></script>
+<script src="bg.js"></script>
+<script src="liquid.js"></script>
+</body>
+</html>
