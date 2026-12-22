@@ -8,6 +8,6 @@
     "run_worker_first": ["/api/*"]
   },
   "send_email": [
-    { "name": "LEADS", "destination_address": "juicebreath@proton.me" }
+    { "name": "LEADS", "destination_address": "nextwavewebdesignsac@gmail.com" }
   ]
 }

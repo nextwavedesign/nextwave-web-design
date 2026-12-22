@@ -2,7 +2,7 @@
 // Only /api/lead runs this code; every other page is served as a normal static file.
 import { EmailMessage } from 'cloudflare:email';
 
-const TO = 'juicebreath@proton.me';              // where requests are delivered
+const TO = 'nextwavewebdesignsac@gmail.com';              // where requests are delivered
 const FROM = 'leads@nextwavedigitaldesign.com';   // must be on a domain with Email Routing enabled
 
 const clean = (v, max) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);

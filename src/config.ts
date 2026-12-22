@@ -11,7 +11,7 @@ export const BIZ = {
   PHONE: '(916) 822-6075', // NextWave Google Voice number
   TEL: '+19168226075',
   SMS_BODY: 'Hi NextWave, I would like a free estimate for a website.', // used in tel: and sms: links
-  EMAIL: 'juicebreath@proton.me',
+  EMAIL: 'nextwavewebdesignsac@gmail.com',
   CITY: 'Sacramento',
   ST: 'CA',
   URL: 'https://nextwavedigitaldesign.com', // real domain
