@@ -38,14 +38,14 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         </div>
       </div>
       <div class="stack">
-        <Photo k="i" eager />
-        <div class="fcard"><strong>Free quotes</strong><span>Websites and AI tools for local businesses.</span></div>
+        <Photo k="m" eager />
+        <div class="fcard"><strong>Talk to Mike</strong><span>Call or text for a free quote.</span></div>
       </div>
     </div>
-    <nav class="tabs" aria-label="Industries we build for">
+    <div class="tabs" role="group" aria-label="Industries we build for">
       {TABS.map(([label, text, href], i) => <a href={href} class={i === 0 ? 'on' : undefined} data-t={text} title={text}>{label}</a>)}
-      <p id="tabtxt" aria-hidden="true">{TABS[0][1]}</p>
-    </nav>
+      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See more</a></p>
+    </div>
   </div>
 
   <div class="wrap">

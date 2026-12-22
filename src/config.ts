@@ -20,7 +20,7 @@ export const BIZ = {
   HOME_TITLE: 'Sacramento Web Design and SEO for Small Business | NextWave', // home page title (about 60 characters)
   HOME_DESC: 'Web design and local SEO for contractors, dentists, restaurants, hotels and more, in Sacramento and nationwide. Call (916) 822-6075.',
   TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Based in Sacramento, building websites nationwide.',
-  EYEBROW: 'Sacramento web design, serving businesses nationwide',
+  EYEBROW: 'Sacramento web design and local SEO',
   HEADLINE: 'Grow your business with websites and AI automation.',
   SUB: 'NextWave is a Sacramento web design company. We build websites, local SEO and AI automation for contractors, health care and dental offices, restaurants, bars, hotels, online stores and every other kind of local business, so more customers find you and call.',
   STD_H: 'Your business deserves to be seen',
@@ -46,6 +46,7 @@ export const PHOTOS = {
   c: { src: '/images/photo-interior.jpg', alt: 'Abstract layered wave graphic (placeholder image)' },
   d: { src: '/images/sample-roofing-site.jpg', alt: 'Sample concept: a roofing company website shown on a laptop and phone', w: 1200, h: 800 },
   e: { src: '/images/sample-automation.jpg', alt: 'Sample concept: automated Google reviews, lead capture and appointment scheduling', w: 1200, h: 800 },
+  m: { src: '/images/mike-nextwave.jpg', alt: 'Mike from NextWave Web Design in Sacramento with the NextWave robot assistant', w: 628, h: 785 },
   f: { src: '/images/sample-chatbot.jpg', alt: 'Sample concept: an AI chatbot answering customer questions and booking estimates', w: 1200, h: 800 },
   g: { src: '/images/sample-flyer-top.jpg', alt: 'NextWave flyer: websites and AI automation with Google reviews, search and social icons', w: 695, h: 463 },
   h: { src: '/images/sample-flyer-services.jpg', alt: 'NextWave flyer: website design, Google Business, review automation, AI automation and social media management', w: 695, h: 463 },

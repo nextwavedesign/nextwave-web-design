@@ -141,7 +141,7 @@ const faq = {
         const show = () => {
           document.querySelectorAll('.tabs > a').forEach((x) => x.classList.toggle('on', x === a));
           const t = document.getElementById('tabtxt');
-          if (t) t.textContent = a.dataset.t || '';
+          if (t) { t.querySelector('span')!.textContent = a.dataset.t || ''; t.querySelector('a')!.href = a.href; }
         };
         a.addEventListener('mouseenter', show);
         a.addEventListener('focus', show);

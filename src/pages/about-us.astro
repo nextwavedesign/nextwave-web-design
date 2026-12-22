@@ -12,9 +12,9 @@ import { BIZ, CITYST } from '../config';
       <div>
         <h2>Owner-led. Detail-driven.</h2>
         <p>{BIZ.ABOUT}</p>
-        <p>Owner name, background and a photo go here once confirmed.</p>
+        <p>When you call or text NextWave, you talk to Mike. Reach him at <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>.</p>
       </div>
-      <div><Photo k="e" /></div>
+      <div class="mike"><Photo k="m" /></div>
     </div>
   </section>
   <section class="band">
@@ -27,3 +27,4 @@ import { BIZ, CITYST } from '../config';
   </section>
   <Cta />
 </Base>
+<style>.mike { max-width: 380px; margin: 0 auto; } .mike :global(.pic) { aspect-ratio: 4 / 5; }</style>
