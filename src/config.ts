@@ -172,6 +172,7 @@ export const PACKAGES: Pkg[] = [
   { name: 'Trade Package', blurb: 'A 5 to 7 page site built for your trade, with forms, photos and reviews.', setup: '$799', price: '$99', featured: true, items: ['5 to 7 pages built for your trade', 'Quote and booking forms', 'Photo gallery and review widgets', 'Google Business Profile setup', 'Local SEO basics for your city', 'Hosting and up to 3 small edits per month'] },
   { name: 'Standard Build', blurb: 'A full custom site, 8 to 12 pages, with SEO and analytics.', setup: '$1,500', price: '$100', items: ['8 to 12 custom pages', 'Blog setup', 'SEO setup with service and city pages', 'Analytics and tracking', 'Contact and booking forms', 'Hosting and support included'] },
   { name: 'Premium', blurb: 'Large builds with 15 or more pages and custom features.', setup: '$3,000', price: '$100', items: ['15 or more pages', 'Online store or membership features', 'Custom functionality', 'Site migrations and multi-location sites', 'Work beyond the agreed scope billed at $85 per hour', 'Priority support'] },
+  { name: 'Enterprise', blurb: 'Ongoing project work for large-scale websites, government organizations and agencies.', setup: '$5,000+', price: '', items: ['Unlimited pages, scoped to your project', 'Custom development', 'Dedicated support', 'Ongoing retainer, quoted in writing', 'No fixed scope'] },
 ];
 
 /* One landing page per trade at /web-design/<id>/ . Each needs its own real services so the pages are not duplicates. */

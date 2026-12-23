@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, PACKAGES } from '../config';
-const TAG: Record<string, string> = { 'Starter': 'For getting online fast', 'Trade Package': 'Most popular for trades', 'Standard Build': 'For growing businesses', 'Premium': 'For big, custom builds' };
-const CLS: Record<string, string> = { 'Starter': 'c1', 'Trade Package': 'c2', 'Standard Build': 'c3', 'Premium': 'c4' };
+const TAG: Record<string, string> = { 'Starter': 'For getting online fast', 'Trade Package': 'Most popular for trades', 'Standard Build': 'For growing businesses', 'Premium': 'For big, custom builds', 'Enterprise': 'Unlimited pages, custom quote' };
+const CLS: Record<string, string> = { 'Starter': 'c1', 'Trade Package': 'c2', 'Standard Build': 'c3', 'Premium': 'c4', 'Enterprise': 'c5' };
 const num = (v: string) => v.replace(/[^0-9.]/g, '');
 const pricingSchema = {
   '@context': 'https://schema.org',
@@ -31,7 +31,7 @@ const pricingSchema = {
 };
 ---
 <Base extraSchema={pricingSchema} title="Web Design and SEO Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento small businesses from ${BIZ.NAME}, starting at $500. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
-  <PageHead eyebrow="Packages" title="Four simple packages" text="Pick the size that fits, or ask for a custom plan. We quote every project in writing before work starts." crumbs={[['Pricing', '/pricing/']]} />
+  <PageHead eyebrow="Packages" title="Five simple packages" text="Pick the size that fits, or ask for a custom plan. We quote every project in writing before work starts." crumbs={[['Pricing', '/pricing/']]} />
   <section class="pkband">
     <div class="wrap">
       <div class="pk">
@@ -41,7 +41,7 @@ const pricingSchema = {
             <h3>{p.name}</h3>
             <div class="tg">{TAG[p.name]}</div>
             <p>{p.blurb}</p>
-            <div class="price">{p.price ? <>{p.setup && <div class="pre">Starting at <b>{p.setup}</b> setup</div>}<div class="mo">{p.price} <small>/ month</small></div></> : 'Custom quote'}</div>
+            <div class="price">{p.price ? <>{p.setup && <div class="pre">Starting at <b>{p.setup}</b> setup</div>}<div class="mo">{p.price} <small>/ month</small></div></> : p.setup ? <><div class="pre">Custom quote, starting at</div><div class="mo">{p.setup}</div><div class="pre">plus an ongoing retainer</div></> : 'Custom quote'}</div>
             <ul class="ck-list">{p.items.map((i) => <li>{i}</li>)}</ul>
             <a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent(p.name)}`}>Get a free quote</a>
           </div>

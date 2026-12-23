@@ -14,7 +14,7 @@ export const GET = () => {
     ...SERVICES.map((s) => `- ${s.n}: ${s.s}`),
     '',
     '## Packages',
-    ...PACKAGES.map((p) => `- ${p.name}: ${p.setup ? `starting at ${p.setup} setup, then ` : ''}${p.price}/month. ${p.blurb}`),
+    ...PACKAGES.map((p) => p.price ? `- ${p.name}: ${p.setup ? `starting at ${p.setup} setup, then ` : ''}${p.price}/month. ${p.blurb}` : `- ${p.name}: custom quote, starting at ${p.setup}, plus an ongoing retainer. ${p.blurb}`),
     '',
     '## Who we build for',
     ...TRADES.map((t) => `- [${t.n}](${BIZ.URL}/web-design/${t.id}/)`),
