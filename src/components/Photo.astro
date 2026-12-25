@@ -3,5 +3,7 @@ import { PHOTOS, type PhotoKey } from '../config';
 interface Props { k: PhotoKey; class?: string; eager?: boolean }
 const { k, class: cls = 'pic', eager = false } = Astro.props;
 const p = PHOTOS[k];
+// photos with a known size keep their own shape, so nothing is cut off at the edges
+const shape = p.w && p.h ? `aspect-ratio:${p.w}/${p.h}` : undefined;
 ---
-<img class={cls} src={p.src} alt={p.alt} width={p.w ?? 1000} height={p.h ?? 1000} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+<img class={cls} style={shape} src={p.src} alt={p.alt} width={p.w ?? 1000} height={p.h ?? 1000} loading={eager ? 'eager' : 'lazy'} decoding="async" />
