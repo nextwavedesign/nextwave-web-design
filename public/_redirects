@@ -1,0 +1,3 @@
+# The old Gallery page now sends visitors to the Portfolio page.
+/gallery /portfolio/ 301
+/gallery/ /portfolio/ 301
