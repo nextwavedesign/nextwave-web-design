@@ -4,45 +4,120 @@ import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ } from '../config';
 
-const WORK = [
-  { n: 'Rogue Junk Removal', img: 'rogue', url: 'https://roguejunkremoval.com', tag: 'Our own business', d: 'A junk removal company site with clear services, pricing and tap-to-call buttons.' },
-  { n: 'NextWave Leads', img: 'leads', url: 'https://nextwavenewleads.com', tag: 'Our own product', d: 'A subscription site with plans, a sample list and a private call desk.' },
-  { n: 'Diamond Hands Cleaning', img: 'diamond', url: 'https://diamond-hands-cleaning.roguejunk916.workers.dev', tag: 'Local business site', d: 'A house and office cleaning site with services, a gallery and estimate requests.' },
-  { n: 'Gianna Photography', img: 'gianna', url: 'https://giannas-photos.roguejunk916.workers.dev', tag: 'Client site', d: 'A clean photo portfolio with a gallery, bio and booking contact.' },
-  { n: 'Tavelin Dental Studio', img: 'dental', url: '/samples/dental/', tag: 'Sample design', d: 'A dental practice layout with scrolling effects. The practice is made up.' },
-  { n: 'Sunday Spoon Ice Cream', img: 'ice-cream', url: '/samples/ice-cream/', tag: 'Sample design', d: 'An animated shop site with a liquid mouse effect. The shop is made up.' },
-  { n: 'Ember Lane Studio', img: 'ember-lane', url: 'https://ember-lane-photo.roguejunk916.workers.dev', tag: 'Sample design', d: 'A photo and film studio site with live video transitions and a 3D carousel. The studio is made up.' },
-  { n: 'Hotel Averline', img: 'hotel', url: 'https://hotel-averline.roguejunk916.workers.dev', tag: 'Sample design', d: 'A luxury hotel site with a lobby film, room pages and a booking form. The hotel is made up.' },
-  { n: 'Caldrey Fine Watches', img: 'caldrey', url: 'https://caldrey-watches.roguejunk916.workers.dev', tag: 'Sample design', d: 'A luxury watch site with a scroll-driven film, a 3D carousel and pixel type effects. The shop is made up.' },
-  { n: 'Blorp Boba', img: 'boba', url: 'https://blorp-boba.roguejunk916.workers.dev', tag: 'Sample design', d: 'A boba tea shop site with 3D drinks, a build-your-own cup and a working cart. The shop is made up.' },
-  { n: 'Ondelle', img: 'ondelle', url: 'https://ondelle.roguejunk916.workers.dev', tag: 'Sample design', d: 'A fashion store with a scroll-driven model, a moving fabric film, color swaps and a working bag. The brand is made up.' },
-  { n: 'Arcelle Dental', img: 'arcelle', url: 'https://arcelle-dental.roguejunk916.workers.dev', tag: 'Sample design', d: 'A luxury dental site with a before-and-after slider, a tooth shade guide and details for 15 treatments. The practice is made up.' },
-  { n: 'Blackstone & Vale', img: 'blackstone', url: 'https://blackstone-vale.roguejunk916.workers.dev', tag: 'Sample design', d: 'A luxury law firm site with a film opening, practice areas as books on a shelf, attorney profiles and a consultation form. The firm is made up.' },
-  { n: 'City of Willowmere', img: 'willowmere', url: '/samples/willowmere/', tag: 'Sample design', d: 'A city website concept with a staff directory, forms, calendar and Spanish. The city is made up.' },
-  { n: 'Inside Your Brain', img: 'brain', url: '/samples/brain/', tag: 'Interactive project', d: 'A 3D brain you can turn and explore, with a guided tour of brain facts.' },
+/* One entry per site.
+   n = name, k = the kind of website (keyword line and photo alt text), d = description,
+   ind = [link text, page] for the matching service or industry page. */
+const REAL = [
+  { n: 'Rogue Junk Removal', img: 'rogue', url: 'https://roguejunkremoval.com', tag: 'Our own business', k: 'Junk removal website',
+    d: 'A junk removal website for our own Sacramento hauling company. It has a page for each service, from furniture removal and estate cleanouts to demolition and dumpster rental, plus service area pages for Roseville, Elk Grove, Folsom and more. Clear pricing, a before-and-after gallery and tap-to-call buttons help local customers get an estimate fast.',
+    ind: ['Junk removal website design', '/web-design/junk-removal/'] },
+  { n: 'NextWave Leads', img: 'leads', url: 'https://nextwavenewleads.com', tag: 'Our own product', k: 'Online product website',
+    d: 'A website for our own online product: lists of newly licensed local businesses with phone numbers, for sales teams. It has a sample table, a city list, pricing, a video, common questions and customer sign-in to a click-to-call desk.',
+    ind: ['Website design and local SEO', '/services/website-design/'] },
+  { n: 'Diamond Hands Cleaning', img: 'diamond', url: 'https://diamond-hands-cleaning.roguejunk916.workers.dev', tag: 'Local business site', k: 'Cleaning company website',
+    d: 'A house cleaning and office cleaning website for a Sacramento area company. It covers deep cleaning, move-in and move-out cleaning, commercial cleaning and recurring service, with local service areas, a gallery and free estimate requests by phone, text or online.',
+    ind: ['Cleaning company website design', '/web-design/cleaning-companies/'] },
+  { n: 'Gianna Photography', img: 'gianna', url: 'https://giannas-photos.roguejunk916.workers.dev', tag: 'Client site', k: 'Photography portfolio website',
+    d: 'A photography portfolio website that puts the pictures first. It has recent work on the home page, a full photo gallery, an about page and a simple way to book a session.',
+    ind: ['Photography website design', '/web-design/photographers/'] },
 ];
+
+const SAMPLES = [
+  { n: 'Arcelle Dental', img: 'arcelle', url: 'https://arcelle-dental.roguejunk916.workers.dev', tag: 'Sample design', k: 'Cosmetic dentist website',
+    d: 'A luxury dental website design for cosmetic and family dentists. It explains 15 treatments, including veneers, dental implants, teeth whitening and Invisalign, with a before-and-after slider, a tooth shade guide and an appointment request form. The practice is made up.',
+    ind: ['Dental website design', '/web-design/dentists/'] },
+  { n: 'Tavelin Dental Studio', img: 'dental', url: '/samples/dental/', tag: 'Sample design', k: 'Dental practice website',
+    d: 'A dental practice website design with smooth scrolling effects. It has pages for general dentistry, cosmetic dentistry and teeth straightening, along with the team, fees, a gallery and online booking. The practice is made up.',
+    ind: ['Dental website design', '/web-design/dentists/'] },
+  { n: 'Blackstone & Vale', img: 'blackstone', url: 'https://blackstone-vale.roguejunk916.workers.dev', tag: 'Sample design', k: 'Law firm website',
+    d: 'A luxury law firm website design with a film opening. Eight practice areas, including business law, real estate law, employment law and estate planning, sit like books on a shelf, next to attorney profiles, common questions and a consultation request form. The firm is made up.',
+    ind: ['Law firm website design', '/web-design/law-firms/'] },
+  { n: 'Hotel Averline', img: 'hotel', url: 'https://hotel-averline.roguejunk916.workers.dev', tag: 'Sample design', k: 'Luxury hotel website',
+    d: 'A luxury hotel website design that opens with a lobby film. Room pages and a booking form let guests see the property and ask for a stay directly, without a travel site in between. A good fit for boutique hotels, inns and resorts. The hotel is made up.',
+    ind: ['Hotel website design', '/web-design/hotels/'] },
+  { n: 'Ondelle', img: 'ondelle', url: 'https://ondelle.roguejunk916.workers.dev', tag: 'Sample design', k: 'Fashion ecommerce website',
+    d: 'A fashion ecommerce website design for clothing brands and boutiques. Shoppers can swap colors and add pieces to a working bag, while a scroll-driven model and a moving fabric film show off the collection. The brand is made up.',
+    ind: ['Ecommerce website design', '/web-design/ecommerce/'] },
+  { n: 'Caldrey Fine Watches', img: 'caldrey', url: 'https://caldrey-watches.roguejunk916.workers.dev', tag: 'Sample design', k: 'Luxury watch store website',
+    d: 'A luxury watch website design for jewelers, watch dealers and high-end retail. A film plays as you scroll, a 3D carousel turns through the watches, and the lettering comes together pixel by pixel. The shop is made up.',
+    ind: ['Ecommerce website design', '/web-design/ecommerce/'] },
+  { n: 'Blorp Boba', img: 'boba', url: 'https://blorp-boba.roguejunk916.workers.dev', tag: 'Sample design', k: 'Boba tea shop website',
+    d: 'A boba tea shop website design with 3D drinks, a build-your-own cup and a working cart. It shows how a restaurant, cafe or drink shop can let customers explore the menu and put together an order on a phone. The shop is made up.',
+    ind: ['Restaurant website design', '/web-design/restaurants/'] },
+  { n: 'Sunday Spoon Ice Cream', img: 'ice-cream', url: '/samples/ice-cream/', tag: 'Sample design', k: 'Ice cream shop website',
+    d: 'An animated ice cream shop website design with a liquid mouse effect. It has a flavor list, take-home tubs and a calendar of upcoming scoops, and would suit gelato, frozen yogurt and dessert shops too. The shop is made up.',
+    ind: ['Ice cream shop website design', '/web-design/ice-cream-shops/'] },
+  { n: 'Ember Lane Studio', img: 'ember-lane', url: 'https://ember-lane-photo.roguejunk916.workers.dev', tag: 'Sample design', k: 'Photo and video studio website',
+    d: 'A photography and videography website design with live video transitions and a 3D carousel. It presents portraits, fashion, events and property films, with work that opens full size and a button to book a shoot. The studio is made up.',
+    ind: ['Videography website design', '/web-design/videographers/'] },
+  { n: 'City of Willowmere', img: 'willowmere', url: '/samples/willowmere/', tag: 'Sample design', k: 'City government website',
+    d: 'A city government website design for towns, cities and special districts. Residents can find departments, a staff directory, online forms, agendas and documents, news and an event calendar, in English or Spanish. The city is made up.',
+    ind: ['Website design in all 50 states', '/service-areas/nationwide/'] },
+  { n: 'Inside Your Brain', img: 'brain', url: '/samples/brain/', tag: 'Interactive project', k: 'Interactive 3D website',
+    d: 'An interactive 3D website with a brain you can turn and explore, plus a guided tour of 22 things it does without asking. It shows how 3D web design can explain a hard subject for schools, health care or product pages.',
+    ind: ['Website design and local SEO', '/services/website-design/'] },
+];
+
+const GROUPS = [
+  { h: 'Websites for real businesses', p: 'These sites belong to our own companies, local businesses and clients.', items: REAL },
+  { h: 'Sample website designs by industry', p: 'We designed these to show what is possible. The businesses are made up, but every site opens and works, so you can try it before you ask for your own.', items: SAMPLES },
+];
+
+const url = `${BIZ.URL}/portfolio/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: `Website design portfolio by ${BIZ.NAME}`, url,
+      mainEntity: { '@type': 'ItemList', itemListElement: [...REAL, ...SAMPLES].map((w, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'WebSite', name: w.n, url: new URL(w.url, BIZ.URL).href, description: w.d, image: `${BIZ.URL}/images/portfolio/${w.img}.jpg`, creator: { '@type': 'Organization', name: BIZ.NAME, url: BIZ.URL } } })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Portfolio', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
 ---
-<Base title="Website Design Portfolio" description={`Websites and sample designs by ${BIZ.NAME} in Sacramento: local business sites, law firm, dental, hotel, luxury watch, fashion store, ice cream shop, boba tea and photography designs.`}>
-  <PageHead eyebrow="Portfolio" title="Sites we have built" text="Click any one to open it and try it." crumbs={[['Portfolio', '/portfolio/']]} />
-  <section><div class="wrap"><div class="pf">
-    {WORK.map((w) => (
-      <a class="card" href={w.url} target="_blank" rel="noopener">
-        <img src={`/images/portfolio/${w.img}.jpg`} alt={`${w.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
-        <span class="pf-t"><small>{w.tag}</small><strong>{w.n}</strong><span>{w.d}</span><b>View site →</b></span>
-      </a>
+<Base title="Website Design Portfolio and Examples" description="Website design examples for dentists, law firms, hotels, restaurants, online stores and local businesses, by NextWave Web Design in Sacramento, CA." extraSchema={schema}>
+  <PageHead eyebrow="Portfolio" title="Website design portfolio" text="Sites we have built. Click any one to open it and try it." crumbs={[['Portfolio', '/portfolio/']]} />
+  <section><div class="wrap">
+    <p class="pf-in">{BIZ.NAME} is a <a href="/">Sacramento web design company</a> that builds small business websites across the United States. Below are website design examples for home services, dentists, law firms, hotels, restaurants, online stores, photographers and local government. Each one is built to work on phones, load quickly and make it easy for customers to get in touch.</p>
+    {GROUPS.map((g) => (
+      <div class="pf-g">
+        <h2>{g.h}</h2>
+        <p class="muted pf-in">{g.p}</p>
+        <div class="pf">
+          {g.items.map((w) => (
+            <article class="card">
+              <img src={`/images/portfolio/${w.img}.jpg`} alt={`${w.n}: ${w.k.charAt(0).toLowerCase() + w.k.slice(1)} design shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
+              <div class="pf-t">
+                <small>{w.tag}</small>
+                <h3><a class="pf-l" href={w.url} target="_blank" rel="noopener">{w.n}</a></h3>
+                <strong>{w.k}</strong>
+                <p>{w.d}</p>
+                <div class="pf-b"><b aria-hidden="true">View site →</b><a href={w.ind[1]}>{w.ind[0]}</a></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     ))}
-  </div></div></section>
+    <div class="pf-g">
+      <h2>Need a website for your business?</h2>
+      <p class="pf-in">If you do not see your line of work here, look through <a href="/web-design/">web design by industry</a>. We also build websites for roofers, plumbers, HVAC companies, electricians, med spas, gyms, real estate agents and many more. See <a href="/pricing/">website packages and pricing</a>, or <a href="/get-free-estimate/">get a free estimate</a>.</p>
+    </div>
+  </div></section>
   <Cta />
 </Base>
 
 <style>
-  .pf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
-  .pf a { color: inherit; text-decoration: none; transition: transform .25s, box-shadow .25s; }
-  .pf a:hover, .pf a:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0,0,0,.18); }
+  .pf-in { max-width: 46rem; }
+  .pf-g { margin-top: 2.8rem; }
+  .pf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 1.4rem; }
+  .pf .card { position: relative; }
   .pf img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-  .pf-t { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.3rem 1.3rem; }
+  .pf-t { display: flex; flex-direction: column; flex: 1; gap: .35rem; padding: 1.1rem 1.3rem 1.3rem; }
   .pf-t small { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-  .pf-t strong { font-size: 1.3rem; }
-  .pf-t b { color: var(--brand); }
+  .pf-t h3 { font-size: 1.4rem; margin: 0; }
+  .pf-l { color: inherit; text-decoration: none; }
+  .pf-l::after { content: ''; position: absolute; inset: 0; } /* the whole card opens the site */
+  .pf-b { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .6rem; }
+  .pf-b b { color: var(--brand); }
+  .pf-b a { position: relative; z-index: 1; color: var(--muted); font-size: .95rem; }
   @media (max-width: 760px) { .pf { grid-template-columns: 1fr; } }
 </style>
