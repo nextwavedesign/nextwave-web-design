@@ -1,13 +1,78 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
-import { BIZ, CITIES, CITYST } from '../../config';
+import { BIZ, CITIES, CITY_INFO, slug } from '../../config';
+
+/* One short, true sentence per county. Cities are pulled in from config.ts. */
+const COUNTIES: [string, string][] = [
+  ['Sacramento County', 'Our home county, from downtown Sacramento out to Folsom in the east and Galt in the south.'],
+  ['Placer County', 'Roseville, Rocklin and the foothill towns along Interstate 80 up to Auburn.'],
+  ['El Dorado County', 'The Highway 50 communities east of Folsom, up into the Gold Country.'],
+  ['Yolo County', 'Just across the river from downtown, including the college town of Davis and the county seat, Woodland.'],
+];
+const qa: [string, string][] = [
+  ['My town is not on the list. Can you still help?', 'Yes. These are the places we work in most, but we take on businesses anywhere in the region and in all 50 states.'],
+  ['I travel to my customers. Can I still show up on Google?', 'Yes. A Google Business Profile can list the areas you serve and keep your street address hidden. That suits contractors, cleaners, movers and anyone who works from home. We help you set it up.'],
+  ['How long does local SEO take?', 'It varies. Google has to find your new pages first, and busy searches take longer than quiet ones. Nobody can honestly promise a ranking, but clear pages, a complete profile and real reviews all help.'],
+  ['Do prices change from city to city?', 'No. The packages on our pricing page are the same everywhere.'],
+];
+const url = `${BIZ.URL}/service-areas/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: 'Web design and local SEO in the Sacramento area', serviceType: 'Website design and local SEO', url, areaServed: COUNTIES.map(([name]) => ({ '@type': 'AdministrativeArea', name: `${name}, ${BIZ.ST}` })), provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Service Areas', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
 ---
-<Base title="Web Design Service Areas in Sacramento and Nationwide" description={`Sacramento web design and local SEO for businesses in ${CITIES.filter((c) => ['Sacramento', 'Elk Grove', 'Folsom', 'Roseville'].includes(c)).join(', ')} and nearby cities, plus all 50 states. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Service areas" title={`Serving ${CITYST} and nearby cities`} text="Sacramento web design, local SEO and AI tools for Sacramento, Placer, El Dorado and Yolo County businesses. Pick your city, or see how we work nationwide." crumbs={[['Service Areas', '/service-areas/']]} />
-  <section><div class="wrap"><CityChips /></div></section>
-  <section class="band"><div class="wrap"><h2>Not near Sacramento?</h2><p class="muted" style="max-width:42rem">We build websites for businesses in all 50 states and handle everything by phone, text and email.</p><a class="btn" href="/service-areas/nationwide/">See nationwide web design</a></div></section>
+<Base title="Sacramento Web Design Service Areas" description={`Web design and local SEO for small businesses in Sacramento, Placer, El Dorado and Yolo counties. Find your city or call ${BIZ.PHONE}.`} extraSchema={schema}>
+  <PageHead eyebrow="Service areas" title="Web design and local SEO in the Sacramento area" text="Websites for local businesses in Sacramento, Placer, El Dorado and Yolo counties." crumbs={[['Service Areas', '/service-areas/']]} />
+  <section>
+    <div class="wrap">
+      <p class="sa-in">NextWave is based in Sacramento, and we build websites for small businesses in the city and the towns around it. When someone nearby needs a roofer, a dentist or a place to eat, they usually check their phone first. We set up your site so they can see what you do, where you work and how to reach you.</p>
+      <h2 style="margin-top:2.5rem">Find your city</h2>
+      <div class="sa">
+        {COUNTIES.map(([county, text]) => (
+          <div class="sa-c">
+            <h3>{county}</h3>
+            <p class="muted">{text}</p>
+            <ul class="chips">{CITIES.filter((c) => CITY_INFO[c].county === county).map((c) => <li><a href={`/service-areas/${slug(c)}/`}>{c}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>How we help nearby customers find you</h2>
+      <div class="feat f2">
+        <div><h3>Pages for the work you do</h3><p>If you repair roofs in Roseville and Rocklin, your website should say so. We write pages for your services and the places you really serve.</p></div>
+        <div><h3>Your Google Business Profile</h3><p>This is the listing people see on Google Maps. We help set up your category, hours and service area so they match your website.</p></div>
+        <div><h3>Easy to call from a phone</h3><p>Call and text buttons stay in reach, and a short form handles quote requests after hours.</p></div>
+        <div><h3>Answers when you are busy</h3><p>An <a href="/services/ai-business-automation/">AI chatbot</a> can answer common questions and take down a customer's details while you are on a job.</p></div>
+      </div>
+      <p class="sa-in" style="margin-top:1.8rem">Want to see one working? Our own hauling company, <a href="https://roguejunkremoval.com" target="_blank" rel="noopener">Rogue Junk Removal</a>, uses the same setup across the Sacramento area. You can open more sites in <a href="/portfolio/">our portfolio</a> or look through <a href="/web-design/">web design by industry</a>.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <p class="muted" style="margin-top:1rem">See <a href="/pricing/">website packages and pricing</a>.</p>
+      <h2 style="margin-top:2.5rem">Not near Sacramento?</h2>
+      <p class="muted sa-in">We build websites for businesses in all 50 states and handle everything by phone, text and email.</p>
+      <a class="btn" href="/service-areas/nationwide/">See nationwide web design</a>
+    </div>
+  </section>
   <Cta />
 </Base>
+
+<style>
+  .sa-in { max-width: 46rem; }
+  .sa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2rem 2.5rem; margin-top: 1.2rem; }
+  .sa-c h3 { font-size: 1.35rem; }
+  .sa-c p { margin: 0 0 .9rem; }
+  @media (max-width: 760px) { .sa { grid-template-columns: 1fr; } }
+</style>
