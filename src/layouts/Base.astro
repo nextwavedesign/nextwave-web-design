@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Bot from '../components/Bot.astro';
 import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, UPDATED, slug } from '../config';
 
 interface Props {
@@ -132,7 +131,6 @@ const faq = {
     </header>
 
     <main id="main"><slot /></main>
-    <Bot />
 
     <footer id="ftr">
       <div class="wrap fcols">
