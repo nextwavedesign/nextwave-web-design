@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
-import { BIZ, TRADES, lc } from '../../config';
+import { BIZ, TRADES, lc, sc } from '../../config';
 
 export function getStaticPaths() {
   return TRADES.map((t) => ({ params: { trade: t.id }, props: { t } }));
@@ -29,7 +29,7 @@ const schema = {
 };
 ---
 <Base title={title} description={desc} extraSchema={schema}>
-  <PageHead eyebrow={`For ${who}`} title={`${t.kw} website design in ${BIZ.CITY} and nationwide`} text={t.who ? t.note : `Websites and local SEO that help ${BIZ.CITY} customers find and call your ${low} business.`} crumbs={[['Who we serve', '/web-design/'], [t.n, `/web-design/${t.id}/`]]} />
+  <PageHead eyebrow={`For ${who}`} title={`${sc(t.kw)} website design in ${BIZ.CITY} and nationwide`} text={t.who ? t.note : `Websites and local SEO that help ${BIZ.CITY} customers find and call your ${low} business.`} crumbs={[['Who we serve', '/web-design/'], [t.n, `/web-design/${t.id}/`]]} />
   <section>
     <div class="wrap">
       <p class="muted" style="max-width:44rem">{t.intro || <>{t.note} NextWave builds {low} websites with a page for each service and each city you cover, a tap-to-call button and a quote form, so customers searching for {first} in {BIZ.CITY} can find you and reach you fast.</>}</p>
@@ -39,10 +39,10 @@ const schema = {
         <div class="feat f2">{t.has.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
       </>}
       {t.sample && <>
-        <h2 style="margin-top:2.5rem">See a sample</h2>
-        <a class="card smp" href={t.sample.url} target="_blank" rel="noopener">
-          <img src={`/images/portfolio/${t.sample.img}.jpg`} alt={`${t.sample.n}, a sample website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
-          <span><strong>{t.sample.n}</strong><span style="padding:0">{t.sample.t}</span><b>Open the sample →</b></span>
+        <h2 style="margin-top:2.5rem">See an example</h2>
+        <a class="card smp" href={t.sample.url} {...(t.sample.url.startsWith('/portfolio') ? {} : { target: '_blank', rel: 'noopener' })}>
+          <img src={`/images/portfolio/${t.sample.img}.webp`} alt={`${t.sample.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
+          <span><strong>{t.sample.n}</strong><span style="padding:0">{t.sample.t}</span><b>{t.sample.url.startsWith('/portfolio') ? 'Read how it is built →' : 'Open the site →'}</b></span>
         </a>
       </>}
       <h2 style="margin-top:2.5rem">Pages we build for your business</h2>
