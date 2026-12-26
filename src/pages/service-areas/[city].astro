@@ -1,30 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import ServiceCards from '../../components/ServiceCards.astro';
 import Cta from '../../components/Cta.astro';
 import { BIZ, CITIES, CITY_INFO, slug } from '../../config';
+import { CITY_COPY } from '../../data/cities';
 
 export function getStaticPaths() {
   return CITIES.map((c) => ({ params: { city: slug(c) }, props: { c } }));
 }
 const { c } = Astro.props;
 const info = CITY_INFO[c];
+const copy = CITY_COPY[c];
+const url = `${BIZ.URL}/service-areas/${slug(c)}/`;
+// The home page is the main "Sacramento web design" page, so the Sacramento city page has its own angle.
+const home = c === BIZ.CITY;
+const title = home ? 'Small Business Websites for Sacramento Neighborhoods' : `${c} Web Design and Local SEO`;
+const h1 = home ? 'Websites for Sacramento neighborhood businesses' : `Web design in ${c}, CA`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: `Web design in ${c}, CA`, serviceType: 'Website design and local SEO', url, areaServed: { '@type': 'City', name: `${c}, CA` }, provider: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Service Areas', `${BIZ.URL}/service-areas/`], [c, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
 ---
-<Base title={`${c} Web Design and Local SEO`} description={`${c} web design and local SEO for contractors, offices, restaurants and shops in ${info.county}. ${BIZ.NAME}: websites, Google Business Profile and AI tools. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Service area" title={`Web design in ${c}, CA`} text={`Websites, local SEO and AI tools for ${c} contractors, offices, restaurants and shops.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
+<Base title={title} description={`${home ? 'Websites and local SEO for shops, offices and contractors in Sacramento neighborhoods' : `${c} web design and local SEO for small businesses in ${info.county}`}. Clear pages, call buttons and Google setup. Call ${BIZ.PHONE}.`} extraSchema={schema}>
+  <PageHead eyebrow={info.county} title={h1} text={`Websites and local SEO for ${c} contractors, offices, restaurants and shops.`} crumbs={[['Service Areas', '/service-areas/'], [c, `/service-areas/${slug(c)}/`]]} />
   <section>
     <div class="wrap">
-      <p class="muted" style="max-width:42rem">NextWave builds websites for local businesses in {c}: <a href="/web-design/">contractors, health care, dentists, senior living, restaurants, bars, hotels, online stores and more</a>. Each site gets the pages its customers look for, local SEO and a quick way for {c} customers to call or request a quote.</p>
-      <p class="muted" style="max-width:42rem">If you work in {c} and {info.county}, your website should say so. We build a page for each service and each city you cover, set up your Google Business Profile, and add click-to-call and text buttons, so people searching for {c} web design, {c} contractors or the services you offer can find you and reach you fast. We also work with businesses in nearby {info.near.map((n, i) => (i === info.near.length - 1 ? 'and ' + n : n + ', ')).join('')}.</p>
-      <p class="muted">Nearby: {info.near.map((n, i) => <><a href={`/service-areas/${slug(n)}/`}>{n}</a>{i < info.near.length - 1 ? ', ' : ''}</>)}</p>
-      <a class="btn" href={`/get-free-estimate/?city=${encodeURIComponent(c)}`}>Get a free estimate in {c}</a>
+      <p class="muted" style="max-width:44rem;font-size:1.12rem">{copy.about}</p>
+      <h2 style="margin-top:2.5rem">What we would put on a {c} website</h2>
+      <div class="feat">{copy.ideas.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+      <p style="margin-top:2rem"><a class="btn" href={`/get-free-estimate/?city=${encodeURIComponent(c)}`}>Get a free estimate in {c}</a></p>
     </div>
   </section>
   <section class="band">
     <div class="wrap">
-      <h2>Services in {c}</h2>
-      <ServiceCards />
+      <h2>Quick answer for {c} businesses</h2>
+      <details open><summary>{copy.qa[0]}</summary><p>{copy.qa[1]}</p></details>
+      <p class="muted" style="margin-top:1.6rem;max-width:44rem">See <a href="/services/website-design/">small business website design</a>, <a href="/services/local-seo/">local SEO and Google Business Profile help</a>, <a href="/pricing/">pricing</a> or <a href="/web-design/">websites by industry</a>. {home && <>For an overview of what we do, start with our <a href="/">Sacramento web design</a> page.</>}</p>
+      <p class="muted">Nearby: {info.near.map((n, i) => <><a href={`/service-areas/${slug(n)}/`}>{n}</a>{i < info.near.length - 1 ? ', ' : ''}</>)}</p>
     </div>
   </section>
   <Cta />

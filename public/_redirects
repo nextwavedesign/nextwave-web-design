@@ -1,3 +1,5 @@
 # The old Gallery page now sends visitors to the Portfolio page.
 /gallery /portfolio/ 301
 /gallery/ /portfolio/ 301
+# Some tools look for the sitemap here.
+/sitemap.xml /sitemap-index.xml 301

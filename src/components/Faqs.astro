@@ -1,6 +1,8 @@
 ---
 import { FAQS } from '../config';
+/* first = show only the first few */
+const { first = FAQS.length } = Astro.props;
 ---
 <div>
-  {FAQS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  {FAQS.slice(0, first).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
 </div>

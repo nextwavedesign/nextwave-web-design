@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Photo from '../../components/Photo.astro';
-import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
 import { BIZ, CITYST, SERVICES } from '../../config';
 
@@ -10,9 +9,22 @@ export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.id }, props: { s } }));
 }
 const { s } = Astro.props;
+const PICS: Record<string, [string, string]> = {
+  'interactive-3d-website-design': ['brain', 'Inside Your Brain, an interactive 3D website, shown on a laptop and a phone'],
+  'local-seo': ['rogue', 'Rogue Junk Removal website shown on a laptop and a phone'],
+};
+const pic = PICS[s.id];
+const url = `${BIZ.URL}/services/${s.id}/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: s.n, serviceType: s.n, description: s.s, url, areaServed: [{ '@type': 'City', name: CITYST }, { '@type': 'Country', name: 'United States' }], provider: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Services', `${BIZ.URL}/services/`], [s.n, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
 ---
-<Base title={`${s.n} in ${BIZ.CITY}`} description={`${s.n} from ${BIZ.NAME} in ${CITYST}. ${s.s} Call ${BIZ.PHONE} for a free estimate.`}>
-  <PageHead eyebrow="Services" title={`${s.n} in ${CITYST}`} text={s.s} crumbs={[['Services', '/services/'], [s.n, `/services/${s.id}/`]]} />
+<Base title={s.title || `${s.n} in ${BIZ.CITY}`} description={s.desc || `${s.n} from ${BIZ.NAME} in ${CITYST}. ${s.s} Call ${BIZ.PHONE} for a free estimate.`} extraSchema={schema}>
+  <PageHead eyebrow="Services" title={s.h1 || `${s.n} in ${CITYST}`} text={s.s} crumbs={[['Services', '/services/'], [s.n, `/services/${s.id}/`]]} />
   <section>
     <div class="wrap two">
       <div>
@@ -21,14 +33,36 @@ const { s } = Astro.props;
         <ul class="ck-list">{s.l.map((x) => <li>{x}</li>)}</ul>
         <a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent(s.v)}`}>{s.cta}</a>
       </div>
-      <div><Photo k={s.photo} /></div>
+      <div>{pic
+        ? <img class="pic" style="aspect-ratio:1200/765" src={`/images/portfolio/${pic[0]}.webp`} alt={pic[1]} width="1200" height="765" decoding="async" />
+        : <Photo k={s.photo} />}</div>
     </div>
   </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>Where we work</h2>
-      <CityChips />
-    </div>
-  </section>
+  {s.has && (
+    <section class="band"><div class="wrap">
+      <h2>{s.id === 'interactive-3d-website-design' ? 'Try these examples' : 'What you get'}</h2>
+      <div class="feat f2">{s.has.map(([h, p]) => <div><h3>{h}</h3><p set:html={p} /></div>)}</div>
+    </div></section>
+  )}
+  {s.steps && (
+    <section><div class="wrap">
+      <h2>How it works</h2>
+      <div class="feat f2">{s.steps.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+      {s.cost && <><h2 style="margin-top:2.5rem">What it costs</h2><p class="muted" style="max-width:44rem">{s.cost} See <a href="/pricing/">all packages and pricing</a>.</p></>}
+    </div></section>
+  )}
+  {s.qa && (
+    <section class="band"><div class="wrap">
+      <h2>Common questions</h2>
+      <div>{s.qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div></section>
+  )}
+  {s.links && (
+    <section><div class="wrap">
+      <h2>Related pages</h2>
+      <ul class="chips">{s.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      <p class="muted" style="margin-top:1rem">Based in {CITYST}. We work across the <a href="/service-areas/">Sacramento area</a> and <a href="/service-areas/nationwide/">nationwide</a>.</p>
+    </div></section>
+  )}
   <Cta />
 </Base>

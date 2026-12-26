@@ -10,13 +10,13 @@ import { BIZ } from '../config';
 const REAL = [
   { n: 'Rogue Junk Removal', img: 'rogue', url: 'https://roguejunkremoval.com', tag: 'Our own business', k: 'Junk removal website',
     d: 'A junk removal website for our own Sacramento hauling company. It has a page for each service, from furniture removal and estate cleanouts to demolition and dumpster rental, plus service area pages for Roseville, Elk Grove, Folsom and more. Clear pricing, a before-and-after gallery and tap-to-call buttons help local customers get an estimate fast.',
-    ind: ['Junk removal website design', '/web-design/junk-removal/'] },
+    ind: ['How we built it', '/portfolio/rogue-junk-removal/'] },
   { n: 'NextWave Leads', img: 'leads', url: 'https://nextwavenewleads.com', tag: 'Our own product', k: 'Online product website',
     d: 'A website for our own online product: lists of newly licensed local businesses with phone numbers, for sales teams. It has a sample table, a city list, pricing, a video, common questions and customer sign-in to a click-to-call desk.',
     ind: ['Website design and local SEO', '/services/website-design/'] },
   { n: 'Diamond Hands Cleaning', img: 'diamond', url: 'https://diamond-hands-cleaning.roguejunk916.workers.dev', tag: 'Local business site', k: 'Cleaning company website',
     d: 'A house cleaning and office cleaning website for a Sacramento area company. It covers deep cleaning, move-in and move-out cleaning, commercial cleaning and recurring service, with local service areas, a gallery and free estimate requests by phone, text or online.',
-    ind: ['Cleaning company website design', '/web-design/cleaning-companies/'] },
+    ind: ['How we built it', '/portfolio/diamond-hands-cleaning/'] },
   { n: 'Gianna Photography', img: 'gianna', url: 'https://giannas-photos.roguejunk916.workers.dev', tag: 'Client site', k: 'Photography portfolio website',
     d: 'A photography portfolio website that puts the pictures first. It has recent work on the home page, a full photo gallery, an about page and a simple way to book a session.',
     ind: ['Photography website design', '/web-design/photographers/'] },
@@ -58,7 +58,7 @@ const SAMPLES = [
     ind: ['Website design in all 50 states', '/service-areas/nationwide/'] },
   { n: 'Inside Your Brain', img: 'brain', url: '/samples/brain/', tag: 'Interactive project', k: 'Interactive 3D website',
     d: 'An interactive 3D website with a brain you can turn and explore, plus a guided tour of 22 things it does without asking. It shows how 3D web design can explain a hard subject for schools, health care or product pages.',
-    ind: ['Website design and local SEO', '/services/website-design/'] },
+    ind: ['Interactive 3D website design', '/services/interactive-3d-website-design/'] },
 ];
 
 const GROUPS = [
@@ -87,7 +87,7 @@ const schema = {
         <div class="pf">
           {g.items.map((w) => (
             <article class="card">
-              <img src={`/images/portfolio/${w.img}.jpg`} alt={`${w.n}: ${w.k.charAt(0).toLowerCase() + w.k.slice(1)} design shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
+              <img src={`/images/portfolio/${w.img}.webp`} alt={`${w.n}: ${w.k.charAt(0).toLowerCase() + w.k.slice(1)} design shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
               <div class="pf-t">
                 <small>{w.tag}</small>
                 <h3><a class="pf-l" href={w.url} target="_blank" rel="noopener">{w.n}</a></h3>

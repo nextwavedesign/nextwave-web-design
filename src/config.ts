@@ -5,6 +5,8 @@
    NOTE: phone, email, URL and hours below are PLACEHOLDERS. Replace before launch.
    ========================================================================== */
 
+import { TRADE_EXTRA } from './data/trades';
+
 export const BIZ = {
   NAME: 'NextWave Web Design',
   SHORT: 'NextWave',
@@ -20,37 +22,40 @@ export const BIZ = {
   HOME_TITLE: 'Sacramento Web Design and SEO for Small Business | NextWave', // home page title (about 60 characters)
   HOME_DESC: 'Web design and local SEO for contractors, dentists, restaurants, hotels and more, in Sacramento and nationwide. Call (916) 822-6075.',
   TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Based in Sacramento, building websites nationwide.',
-  EYEBROW: 'Sacramento web design and local SEO',
-  HEADLINE: 'Grow your business with websites and AI automation.',
+  EYEBROW: 'Websites, local SEO and AI tools',
+  HEADLINE: 'Sacramento web design that helps customers find you and call.',
   SUB: 'NextWave is a Sacramento web design company. We build websites, local SEO and AI automation for contractors, health care and dental offices, restaurants, bars, hotels, online stores and every other kind of local business, so more customers find you and call.',
   STD_H: 'Your business deserves to be seen',
   STD_P: 'Every site starts from a proven structure: clear services, a page for each city you serve, a tap-to-call button and a simple way to request a quote. We fill it with your details, your photos and your words.',
   ABOUT:
-    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build websites, set up Google Business Profiles, automate Google reviews and add AI chatbots for contractors, dentists, chiropractors, restaurants, coffee shops, hotels and other local businesses in Sacramento, Roseville, Elk Grove, Folsom, Rancho Cordova, Citrus Heights, Rocklin, Davis and nearby cities, and we work with businesses in all 50 states by phone, text and email. You work directly with the people building it.',
+    'NextWave Web Design is a locally owned Sacramento web design and local SEO company. We build websites, set up Google Business Profiles, reply to Google reviews and add AI chatbots for contractors, dentists, chiropractors, restaurants, coffee shops, hotels and other local businesses in Sacramento, Roseville, Elk Grove, Folsom, Rancho Cordova, Citrus Heights, Rocklin, Davis and nearby cities, and we work with businesses in all 50 states by phone, text and email. You work directly with the people building it.',
   SERVICES_SUB: 'Website design with local SEO, plus AI chatbots and automation, for Sacramento contractors, offices, restaurants, shops and other local businesses.',
   HOURS: [['Every day', 'Open 24/7']],
   HOURS_SHORT: 'Open 24/7', // shown in the top bar
   SCHEMA_HOURS: 'Mo-Su 00:00-23:59', // for Google; leave '' if not 24/7
-  GOOGLE_REVIEW_URL: '', // paste the Google review link here when you have it
+  GOOGLE_REVIEW_URL: 'https://search.google.com/local/writereview?placeid=ChIJsdwLkftA7IARv-vnWHF-CKo', // opens the review box on Google
+  GOOGLE_MAPS_URL: 'https://maps.google.com/maps?cid=12252181811549432767', // public profile on Google Maps
+  GOOGLE_REVIEW_COUNT: 5, // total on Google (checked Dec 25, 2026). Some have stars only, so this can be higher than the list below
+  GA4_ID: '', // Google Analytics 4 measurement ID, for example 'G-ABC123DEF4'. Leave '' for no Google Analytics
 } as const;
 
 /* Your public profiles (Google Business Profile, YouTube, etc). Paste full https:// links here; they are added to the site's hidden business info. */
-export const SAME_AS: string[] = [];
+export const SAME_AS: string[] = ['https://maps.google.com/maps?cid=12252181811549432767', 'https://www.youtube.com/@NextWaveWebDesign'];
 
 export const CITYST = `${BIZ.CITY}, ${BIZ.ST}`;
 
 /* Photos live in /public/images. Replace the files (keep the names) or change the paths. */
 export const PHOTOS = {
-  a: { src: '/images/photo-office.jpg', alt: 'Abstract wave graphic in navy and teal (placeholder image)' } as { src: string; alt: string; w?: number; h?: number },
-  b: { src: '/images/photo-house.jpg', alt: 'Abstract wave graphic in teal and navy (placeholder image)' },
-  c: { src: '/images/photo-interior.jpg', alt: 'Abstract layered wave graphic (placeholder image)' },
-  d: { src: '/images/sample-roofing-site.jpg', alt: 'Sample concept: a roofing company website shown on a laptop and phone', w: 1200, h: 800 },
-  e: { src: '/images/sample-automation.jpg', alt: 'Sample concept: automated Google reviews, lead capture and appointment scheduling', w: 1200, h: 800 },
-  m: { src: '/images/mike-nextwave.jpg', alt: 'Mike from NextWave Web Design in Sacramento with the NextWave robot assistant', w: 628, h: 785 },
-  f: { src: '/images/sample-chatbot.jpg', alt: 'Sample concept: an AI chatbot answering customer questions and booking estimates', w: 1200, h: 800 },
-  g: { src: '/images/sample-flyer-top.jpg', alt: 'NextWave flyer: websites and AI automation with Google reviews, search and social icons', w: 695, h: 463 },
-  h: { src: '/images/sample-flyer-services.jpg', alt: 'NextWave flyer: website design, Google Business, review automation, AI automation and social media management', w: 695, h: 463 },
-  i: { src: '/images/sample-chatbot-tall.jpg', alt: 'Sample concept: an AI chatbot assistant answering a customer question', w: 640, h: 800 },
+  a: { src: '/images/photo-office.webp', alt: '' } as { src: string; alt: string; w?: number; h?: number },
+  b: { src: '/images/photo-house.webp', alt: '' },
+  c: { src: '/images/photo-interior.webp', alt: '' },
+  d: { src: '/images/sample-roofing-site.webp', alt: 'Sample concept: a roofing company website shown on a laptop and phone', w: 1200, h: 800 },
+  e: { src: '/images/sample-automation.webp', alt: 'Sample concept: automated Google reviews, lead capture and appointment scheduling', w: 1200, h: 800 },
+  m: { src: '/images/mike-nextwave.webp', alt: 'Mike from NextWave Web Design in Sacramento with the NextWave robot assistant', w: 628, h: 785 },
+  f: { src: '/images/sample-chatbot.webp', alt: 'Sample concept: an AI chatbot answering customer questions and booking estimates', w: 1200, h: 800 },
+  g: { src: '/images/sample-flyer-top.webp', alt: 'NextWave flyer: websites and AI automation with Google reviews, search and social icons', w: 695, h: 463 },
+  h: { src: '/images/sample-flyer-services.webp', alt: 'NextWave flyer: website design, Google Business, review automation, AI automation and social media management', w: 695, h: 463 },
+  i: { src: '/images/sample-chatbot-tall.webp', alt: 'Sample concept: an AI chatbot assistant answering a customer question', w: 640, h: 800 },
 } as const;
 export type PhotoKey = keyof typeof PHOTOS;
 
@@ -63,11 +68,58 @@ export interface Service {
   d: string; // paragraph on the service page
   l: string[]; // "what's included" bullets
   photo: PhotoKey;
+  core?: boolean; // shown as a card on the home and city pages
+  title?: string; // Google title (the business name is added automatically)
+  desc?: string; // Google description
+  h1?: string;
+  has?: [string, string][]; // what you get, in more detail: [title, sentence]
+  steps?: [string, string][]; // how it works
+  cost?: string; // plain-language cost note
+  qa?: [string, string][]; // questions and answers
+  links?: [string, string][]; // related pages: [text, address]
 }
 
 export const SERVICES: Service[] = [
-  { id: 'website-design', n: 'Website Design and Local SEO', s: 'A custom, mobile-friendly website built to get found on Google and bring in calls.', cta: 'Get a website quote', v: 'Website design', d: 'Web design in Sacramento for contractors, health offices, restaurants, shops and other local businesses. You get a clean, fast, mobile-friendly website with clear services, your photos, call and text buttons and a simple way to request a quote. We set up your Google Business Profile and build a page for each service and city you cover, so local customers can find you. We also host the site and keep it updated.', l: ['Custom professional website', 'Mobile-friendly design', 'Call, text and quote-request buttons', 'Google Business Profile setup', 'Local SEO for your services and cities', 'Hosting and updates included'], photo: 'd' },
-  { id: 'ai-business-automation', n: 'AI Chatbot and Google Review Replies', s: 'An AI chatbot that answers and books customers, plus automatic replies to your Google reviews.', cta: 'Automate my business', v: 'AI business automation', d: 'An AI chatbot on your website answers common questions, captures leads and books estimates around the clock, so you never lose a customer while you are on a job. We also set up automatic replies to your Google reviews, so every review gets a prompt, professional response that shows new customers you care. Built for contractors, offices, restaurants and other local businesses.', l: ['AI chatbot answering questions 24/7', 'Automatic replies to your Google reviews', 'AI lead capture and qualification', 'Automated appointment booking', 'Customer follow-up automation', 'Ongoing local SEO and monthly reports'], photo: 'f' },
+  { id: 'website-design', core: true, n: 'Website Design and Local SEO', s: 'A custom, mobile-friendly website built to get found on Google and bring in calls.', cta: 'Get a website quote', v: 'Website design',
+    title: 'Small Business Website Design in Sacramento', h1: 'Small business website design in Sacramento, CA',
+    desc: 'Small business website design in Sacramento, from $500 to set up. Mobile-friendly pages, local SEO, hosting and updates included. Call (916) 822-6075.',
+    d: 'Web design in Sacramento for contractors, health offices, restaurants, shops and other local businesses. You get a clean, fast, mobile-friendly website with clear services, your photos, call and text buttons and a simple way to request a quote. We build a page for each service you want to be known for, set up your Google Business Profile on the packages that include it, host the site and keep it updated.',
+    l: ['Custom professional website', 'Mobile-friendly design', 'Call, text and quote-request buttons', 'Google Business Profile setup with the Trade Package', 'Local SEO for your services and cities', 'Hosting and small updates included'], photo: 'd',
+    has: [['Written for your customers', 'We draft the words from a phone call with you, then you correct anything that does not sound right.'], ['Easy to use on a phone', 'Big buttons, readable text and pages that load quickly on a cell signal.'], ['Built to be found', 'Clear page titles, one topic per page, working links and a sitemap sent to Google.'], ['Redesigns too', 'If you already have a website, we keep what works and point the old page addresses to the new ones.']],
+    steps: [['1. Talk', 'A short call about your business, your best jobs and the areas you cover.'], ['2. Quote', 'A written price with the pages and features listed, before any work starts.'], ['3. Build and review', 'You open the draft on your own phone and tell us what to change.'], ['4. Launch', 'We connect your domain, send the sitemap to Google and stay on for edits.']],
+    cost: 'Packages start at $500 to set up plus $89 a month for 1 to 4 pages, and $799 plus $99 a month for 5 to 7 pages with a Google Business Profile setup.',
+    qa: [['Is a one-page website enough?', 'Sometimes. If you offer one service in one area, a small site can do the job. If you offer several services, each one usually needs its own page to show up in search.'], ['Can you redesign my current website?', 'Yes. We look at what you have, keep the content and page addresses that already bring people in, and rebuild the rest.'], ['Do I own the website?', 'Your domain is registered in your own name. Ask us about moving the site itself before you sign up, and we will put the answer in your quote.'], ['Do you use templates?', 'We start from a structure we have tested, then fit the design, words, photos and pages to your business.']],
+    links: [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Online store website design', '/web-design/ecommerce/'], ['Web design by industry', '/web-design/'], ['Packages and pricing', '/pricing/'], ['Website examples', '/portfolio/']] },
+  { id: 'local-seo', n: 'Local SEO and Google Business Profile', s: 'Help nearby customers find you on Google Search and Google Maps.', cta: 'Ask about local SEO', v: 'Local SEO and Google Business Profile',
+    title: 'Local SEO and Google Business Profile, Sacramento', h1: 'Local SEO and Google Business Profile help in Sacramento, CA',
+    desc: 'Local SEO in Sacramento: Google Business Profile setup, service pages, page titles and clean site structure. No ranking promises. Call (916) 822-6075.',
+    d: 'Local SEO is the work that helps you appear when someone nearby searches for what you do. Part of it happens on Google Maps, through your Business Profile. The rest happens on your website. We handle both, and we tell you plainly what we can and cannot control.',
+    l: ['Google Business Profile setup or cleanup', 'Main category, services, hours and service area', 'A page for each service you want to be found for', 'Page titles, descriptions and headings', 'Name, phone and hours that match everywhere', 'Sitemap and Search Console setup'], photo: 'e',
+    has: [['Your Google Business Profile', 'We choose the closest category, list your services, set your real hours and service area, and add photos you give us.'], ['Pages that match real searches', 'One clear page per service, written with details only your business would know.'], ['The technical basics', 'Fast pages, working links, a sitemap and no duplicate pages competing with each other.'], ['Reviews, the right way', 'We help you ask real customers for honest reviews and can reply to them for you. We never write or buy reviews.']],
+    steps: [['1. Check', 'We look at your profile, your website and who shows up now for your main services.'], ['2. Fix', 'Wrong categories, missing services, broken links and unclear titles come first.'], ['3. Build', 'We add the service pages you are missing.'], ['4. Measure', 'Search Console shows which searches bring you up, so the next step is based on data.']],
+    cost: 'Local SEO basics are part of the Trade Package, which starts at $799 to set up plus $99 a month. The Standard Build adds service and city pages. If you only need help with a site you already have, ask for a quote.',
+    qa: [['How long does local SEO take?', 'It depends on your area, your competition and how new your site is. Google has to find and trust the pages first, which can take weeks or months. We do not promise a position or a date.'], ['Do you sell backlinks?', 'No. Buying links goes against Google\'s rules. The links that help come from things you really do: chamber memberships, suppliers, sponsorships and local groups. We can suggest where to start.'], ['Do I need a storefront for Google Maps?', 'No. If you travel to your customers, your profile can hide your street address and show the areas you serve.'], ['Should I have a page for every city?', 'Only for places where you really work and have something specific to say. Copies with the city name swapped can count against you.']],
+    links: [['Small business website design', '/services/website-design/'], ['Automatic Google review replies', '/services/ai-business-automation/'], ['Sacramento area cities we serve', '/service-areas/'], ['How we built Rogue Junk Removal', '/portfolio/rogue-junk-removal/']] },
+  { id: 'interactive-3d-website-design', n: 'Interactive 3D Website Design', s: 'Websites people can turn, scroll through and play with, for brands that need to stand out.', cta: 'Ask about a 3D website', v: 'Interactive 3D website',
+    title: 'Interactive 3D Website Design, Sacramento and US', h1: 'Interactive 3D website design',
+    desc: 'Interactive 3D website design with product carousels, scroll-driven video and models you can turn. Try working examples. Call (916) 822-6075.',
+    d: 'An interactive website lets visitors do something: spin a product, move through a house, build a drink or explore a model. It works best when touching the thing helps people understand it. We design these for businesses in Sacramento and across the country, and you can try working examples before you ask for a quote.',
+    l: ['3D models visitors can turn and explore', 'Product carousels and build-your-own tools', 'Scroll-driven video and property tours', 'Works with touch on phones', 'A regular text version of your key information', 'Hosting and updates included'], photo: 'd',
+    has: [['Inside Your Brain', 'A 3D brain you can turn, with a guided tour of what it does. <a href="/samples/brain/">Try it</a>.'], ['Caldrey Fine Watches', 'A 3D carousel of watches with a film that plays as you scroll. The shop is made up. <a href="https://caldrey-watches.roguejunk916.workers.dev" target="_blank" rel="noopener">Open it</a>.'], ['Blorp Boba', '3D drinks and a build-your-own cup. The shop is made up. <a href="https://blorp-boba.roguejunk916.workers.dev" target="_blank" rel="noopener">Open it</a>.'], ['Aurelle Estates', 'A drone fly-through of a house that moves at your pace. The company is made up. <a href="https://aurelle-estates.roguejunk916.workers.dev" target="_blank" rel="noopener">Open it</a>.']],
+    steps: [['1. Pick the moment', 'We choose the one thing worth making interactive, such as your main product.'], ['2. Gather the pieces', 'Photos, video, or a 3D file if you have one. We tell you what is missing.'], ['3. Prototype', 'You try a rough version on your phone before we finish the design.'], ['4. Build the site around it', 'Services, prices and contact details stay in plain text, so people and Google can read them.']],
+    cost: 'Custom features like these are part of the Premium package, which starts at $3,000 to set up plus $100 a month. The price depends on the model, footage and how much visitors can do, and we quote it in writing first.',
+    qa: [['Will a 3D website be slow?', 'It can be if it is built carelessly. We load the page text first, compress the 3D files and keep the heavy parts to one area of the site.'], ['Does 3D help with Google?', 'Not directly. Google reads text, so we keep your services and details in normal page content. 3D is for the visitor who has already arrived.'], ['Does it work on phones?', 'Yes. We design for touch and test on phones. Visitors who ask their device for less motion should get a calmer version.'], ['Is it right for my business?', 'It suits products, property, food and drink, education and brands selling a look. If people mostly need your phone number in a hurry, a simple fast website is the better buy.']],
+    links: [['See every example in our portfolio', '/portfolio/'], ['Online store website design', '/web-design/ecommerce/'], ['Real estate website design', '/web-design/real-estate-agents/'], ['Small business website design', '/services/website-design/']] },
+  { id: 'ai-business-automation', core: true, n: 'AI Chatbot and Google Review Replies', s: 'An AI chatbot that answers and books customers, plus automatic replies to your Google reviews.', cta: 'Automate my business', v: 'AI business automation',
+    title: 'AI Chatbot for Small Business in Sacramento', h1: 'AI chatbot and Google review replies in Sacramento, CA',
+    desc: 'An AI chatbot for your small business website, plus automatic Google review replies. Answer questions and collect leads after hours. Call (916) 822-6075.',
+    d: 'An AI chatbot on your website answers common questions, captures leads and books estimates around the clock, so you do not lose a customer while you are on a job. We also set up automatic replies to your Google reviews, so every review gets a prompt, professional response. Built for contractors, offices, restaurants and other local businesses.',
+    l: ['AI chatbot answering questions 24/7', 'Automatic replies to your Google reviews', 'AI lead capture and qualification', 'Automated appointment booking', 'Customer follow-up automation', 'Ongoing local SEO and monthly reports'], photo: 'f',
+    has: [['Answers from your own information', 'The chatbot works from your services, hours, areas and common questions.'], ['Collects the details you need', 'Name, phone number and what the customer wants, sent to you.'], ['Hands off to a person', 'Anyone who wants a human gets your phone number.'], ['Review replies in your voice', 'Short, polite replies that thank the customer and never argue.']],
+    steps: [['1. Collect', 'We gather your services, hours, areas and the questions you hear every week.'], ['2. Set the limits', 'You decide what it should never answer, such as exact prices or medical and legal advice.'], ['3. Test', 'You try to trip it up before customers see it.'], ['4. Adjust', 'We update the answers as your business changes.']],
+    cost: 'The chatbot and review replies can be added to any website package. Ask for a quote, since the price depends on what you want it to handle.',
+    qa: [['Can I try one?', 'Yes. The robot in the corner of this site is a simple, scripted version. Ask it about pricing or service areas, and we can show you what a fuller setup does.'], ['Will the chatbot give wrong answers?', 'Any AI tool can make mistakes, so we limit it to your information, tell visitors it is an assistant and give them an easy way to reach you.'], ['Do you reply to bad reviews too?', 'We can, and we suggest you see those before they are posted. A calm reply with an offer to talk works best.'], ['Do you write reviews for us?', 'No. We only reply to reviews that real customers leave.']],
+    links: [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Small business website design', '/services/website-design/'], ['Packages and pricing', '/pricing/']] },
 ];
 
 /* Cities: each one gets its own page at /service-areas/<city>/ */
@@ -109,6 +161,8 @@ export const CITY_INFO: Record<string, { county: string; near: string[] }> = {
 };
 /* lower-case for use inside a sentence, keeping HVAC, AC, EV, ADU and Invisalign as they are */
 export const lc = (s: string) => s.toLowerCase().replace(/\b(hvac|ac|ev|adu)\b/g, (m) => m.toUpperCase()).replace('invisalign', 'Invisalign');
+/* "Coffee Shop" becomes "Coffee shop" at the start of a heading; HVAC stays HVAC */
+export const sc = (s: string) => { const l = lc(s); return l.charAt(0).toUpperCase() + l.slice(1); };
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* Hero tabs on the home page: [label, sentence, page it links to] */
@@ -143,7 +197,7 @@ export const FEATURES: [string, string][] = [
 /* FAQs: [question, answer]. They also feed FAQ schema for Google. */
 export const FAQS: [string, string][] = [
   ['What kinds of businesses do you build websites for?', 'All kinds. That includes contractors such as roofers, plumbers, electricians and HVAC companies, health care practices, dentists, chiropractors, med spas and vets, retirement communities and home care agencies, restaurants, bars, coffee shops, ice cream shops, bakeries and food trucks, hotels, salons, gyms, auto repair shops, movers, photographers, videographers, law firms, real estate agents and online stores. If yours is not listed, ask us.'],
-  ['How much does a small business website cost in Sacramento?', 'It depends on how many pages, services and cities you want covered and whether you add local SEO or AI tools. Request a free quote and we will tell you exactly what is included before any work starts.'],
+  ['How much does a small business website cost in Sacramento?', 'Our packages start at $500 to set up plus $89 a month for 1 to 4 pages. A 5 to 7 page site starts at $799 plus $99 a month, and 8 to 12 pages starts at $1,500 plus $100 a month. The final price depends on pages, features and add-ons, and you get it in writing before any work starts.'],
   ['What is local SEO and do I need it?', 'Local SEO helps you show up when nearby customers search for your services, for example "roof repair Sacramento." It covers your Google Business Profile, a page for each service and city, and consistent business details. If you rely on local customers, yes.'],
   ['Do you do SEO for my industry?', 'Yes, for contractors, dental and chiropractic offices, restaurants, coffee shops, hotels and other local businesses. We build service and city pages, set up your Google Business Profile and add structured data so Google understands what you do and where you work.'],
   ['What is an AI chatbot for a business website?', 'A chat assistant on your site that answers common questions, captures the visitor\'s details and can take an estimate or appointment request, even when you are busy or closed.'],
@@ -196,7 +250,7 @@ export interface Trade {
   qa?: [string, string][]; // questions and answers, also sent to Google as FAQ data
   sample?: { img: string; url: string; n: string; t: string }; // a design visitors can open
 }
-export const TRADES: Trade[] = [
+const BASE_TRADES: Trade[] = [
   { id: 'roofers', n: 'Roofers', kw: 'Roofing', services: ['Roof repair', 'Roof replacement', 'Roof leak repair', 'Storm damage repair', 'Gutter installation'], note: 'Homeowners with a leak or storm damage search fast and call the first company that looks trustworthy.' },
   { id: 'plumbers', n: 'Plumbers', kw: 'Plumber', services: ['Water heater repair and installation', 'Drain cleaning', 'Leak detection and repair', 'Repiping', 'Emergency plumbing'], note: 'Plumbing is an urgent search. Customers want a number to tap and proof you serve their city.' },
   { id: 'hvac', n: 'HVAC Companies', kw: 'HVAC', services: ['AC repair', 'Furnace repair', 'AC installation', 'Heating and cooling maintenance', 'Duct cleaning'], note: 'Searches spike in Sacramento summers and winters, so ranking for AC repair and furnace repair matters.' },
@@ -402,3 +456,6 @@ export const TRADES: Trade[] = [
     find: ['your product name + buy online', 'your product + near me', 'gift shop sacramento'],
     qa: [['How much does an ecommerce website cost?', 'Online stores are part of our Premium package, which starts at $3,000 for setup. The number of products and special features can change that, so ask for a free quote.'], ['Can you move my store from another platform?', 'Yes. Moving an existing site is part of our Premium package. We look at what you have first and tell you what can come over.'], ['Do I need a store or just a few buy buttons?', 'If you sell a handful of items, payment links on a regular website may be enough and cost less. We will tell you which fits.']] },
 ];
+
+/* Contractor pages get their own copy from src/data/trades.ts */
+export const TRADES: Trade[] = BASE_TRADES.map((t) => ({ ...t, ...(TRADE_EXTRA[t.id] || {}) }));
