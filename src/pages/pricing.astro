@@ -5,6 +5,7 @@ import Cta from '../components/Cta.astro';
 import { BIZ, PACKAGES } from '../config';
 const TAG: Record<string, string> = { 'Starter': 'For getting online fast', 'Trade Package': 'Most popular for trades', 'Standard Build': 'For growing businesses', 'Premium': 'For big, custom builds', 'Enterprise': 'Unlimited pages, custom quote' };
 const CLS: Record<string, string> = { 'Starter': 'c1', 'Trade Package': 'c2', 'Standard Build': 'c3', 'Premium': 'c4', 'Enterprise': 'c5' };
+const starter = PACKAGES[0];
 const num = (v: string) => v.replace(/[^0-9.]/g, '');
 const pricingSchema = {
   '@context': 'https://schema.org',
@@ -30,8 +31,8 @@ const pricingSchema = {
   })),
 };
 ---
-<Base extraSchema={pricingSchema} title="Web Design and SEO Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento small businesses from ${BIZ.NAME}, starting at $500. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
-  <PageHead eyebrow="Packages" title="Web design pricing in Sacramento" text="Pick the size that fits, or ask for a custom plan. We quote every project in writing before work starts." crumbs={[['Pricing', '/pricing/']]} />
+<Base extraSchema={pricingSchema} title="Affordable Web Design Pricing in Sacramento" description={`Web design, local SEO and AI automation packages for Sacramento small businesses from ${BIZ.NAME}, starting at $500. Custom packages available. Call ${BIZ.PHONE} for a free quote.`}>
+  <PageHead eyebrow="Packages" title="Affordable web design in Sacramento" text="Pick the size that fits, or ask for a custom plan. We quote every project in writing before work starts." crumbs={[['Pricing', '/pricing/']]} />
   <section class="pkband">
     <div class="wrap">
       <div class="pk">
@@ -48,6 +49,12 @@ const pricingSchema = {
         ))}
       </div>
       <p class="pknote">Your domain name is about $11 to $15 a year and is bought in your own name. We do not promise rankings or call volume. Monthly plans include hosting and a set number of small edits. Extra pages, bigger changes and work outside the package are quoted first or billed at $85 per hour. The AI chatbot and automatic Google review replies can be added to any package, so ask for a quote.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Affordable website design for small businesses</h2>
+      <p class="muted" style="max-width:44rem">You can start small. The Starter package is {starter.setup} to set up, then {starter.price} a month, for a 1 to 4 page website with hosting and up to 2 small edits a month. A bigger site costs more, and you get the price in writing before any work starts.</p>
     </div>
   </section>
   <Cta />

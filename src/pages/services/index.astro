@@ -1,12 +1,171 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import ServiceCards from '../../components/ServiceCards.astro';
+import Photo from '../../components/Photo.astro';
+import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
-import { BIZ, CITYST } from '../../config';
+import { BIZ, CITYST, SERVICES, TRADES, GROUPS, PACKAGES } from '../../config';
+import { CASES } from '../../data/cases';
+
+const url = `${BIZ.URL}/services/`;
+const byId = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
+const tel = `tel:${BIZ.TEL}`;
+
+/* One block per service. The "What's included" list comes from config.ts so the two pages always match. */
+const blocks: { id: string; short: string; h2: string; p: string[]; pic?: [string, string]; links: [string, string][] }[] = [
+  {
+    id: 'website-design', short: 'Website design',
+    h2: 'Website design and development in Sacramento',
+    p: [
+      'This is small business web design for owners who want the phone to ring. We write the words with you, design the pages, build them, connect your domain and host the site, so you deal with one company from start to finish.',
+      'Already have a website? A <strong>website redesign</strong> keeps the pages that bring people in, fixes what is slow or hard to read on a phone, and points your old page addresses to the new ones so visitors do not land on an error page.',
+    ],
+    links: [['Web design by industry', '/web-design/'], ['Website examples', '/portfolio/'], ['Online store design', '/web-design/ecommerce/']],
+  },
+  {
+    id: 'local-seo', short: 'Local SEO',
+    h2: 'Local SEO and SEO services in Sacramento',
+    p: [
+      'Local SEO helps nearby customers find you on Google Search and Google Maps. We set up or clean up your Google Business Profile, give each main service its own page, and write clear page titles and headings in the words your customers use.',
+      'Google decides the order of results, so no one can honestly promise a position. What we can do is make your site and profile complete, accurate and easy for Google to read.',
+    ],
+    pic: ['rogue', 'Rogue Junk Removal website shown on a laptop and a phone'],
+    links: [['Sacramento area cities', '/service-areas/'], ['How we built Rogue Junk Removal', '/portfolio/rogue-junk-removal/']],
+  },
+  {
+    id: 'ai-business-automation', short: 'AI chatbot and automation',
+    h2: 'AI automation and chatbot development for small businesses',
+    p: [
+      'A chatbot on your website can answer common questions, collect a name and phone number and take a booking request while you are on a job or closed for the night. Anyone who wants a person gets your phone number.',
+      'We can also set up automatic replies to your Google reviews. We reply only to reviews real customers leave, and we never write reviews.',
+    ],
+    links: [['Packages and pricing', '/pricing/'], ['Common questions', '/faqs/']],
+  },
+  {
+    id: 'interactive-3d-website-design', short: 'Interactive 3D websites',
+    h2: 'Interactive 3D website design',
+    p: [
+      'Some businesses sell better when visitors can try things: spin a product, build a drink or move through a house. We build those pages and keep your services, prices and contact details in plain text so people and Google can read them.',
+      'You can try working examples before you ask for a quote. The shops and companies in the samples are made up.',
+    ],
+    pic: ['brain', 'Inside Your Brain, an interactive 3D website, shown on a laptop and a phone'],
+    links: [['Try the 3D brain sample', '/samples/brain/'], ['See every example', '/portfolio/']],
+  },
+];
+
+const starter = PACKAGES[0];
+const faqs: [string, string][] = [
+  ['What services does NextWave offer?', 'Website design and redesign, local SEO and Google Business Profile help, AI chatbots, automatic Google review replies and interactive 3D websites. We are based in Sacramento and work with businesses nationwide.'],
+  ['How much does a small business website cost?', `The ${starter.name} package is ${starter.setup} to set up, then ${starter.price} a month, for a 1 to 4 page website. Larger sites cost more, and you get the price in writing before work starts.`],
+  ['Can you redesign the website I already have?', 'Yes. We look at what you have, keep the content and page addresses that already bring people in, and rebuild the rest.'],
+  ['Do you work with businesses outside Sacramento?', 'Yes. We work with businesses in all 50 states by phone, text and email, and the packages cost the same.'],
+  ['Can you guarantee a first-page Google ranking?', 'No. No one can honestly guarantee rankings. We build the pages, titles and structure that give you a good chance to be found.'],
+  ['What do you need from me to start?', 'Your business name, phone number, the services and cities you cover, and any photos or reviews you want to show.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ItemList', name: `${BIZ.NAME} services`, url, itemListElement: blocks.map((b, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: byId[b.id].n, description: byId[b.id].s, url: `${url}${b.id}/`, areaServed: [{ '@type': 'City', name: CITYST }, { '@type': 'Country', name: 'United States' }], provider: { '@id': `${BIZ.URL}/#business` } } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Services', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
 ---
-<Base title="Web Design, Local SEO and AI Chatbot Services in Sacramento" description={`Sacramento website design, local SEO, Google Business Profile setup, AI chatbots and Google review replies for local businesses. Call ${BIZ.PHONE}.`}>
-  <PageHead eyebrow="Our services" title={`Web design, local SEO and AI services in ${CITYST}`} text={BIZ.SERVICES_SUB} crumbs={[['Services', '/services/']]} />
-  <section><div class="wrap"><ServiceCards all /></div></section>
+<Base title="Web Design, SEO and AI Automation Services in Sacramento" description={`Website design and redesign, local SEO and AI chatbots for small businesses in Sacramento. See what is included and what it costs. Call ${BIZ.PHONE}.`} extraSchema={schema}>
+  <PageHead eyebrow="Our services" title={`Web design, SEO and AI automation services in ${CITYST}`} text="Websites that are built to be found, with the tools that help you answer and follow up with the customers who find you." crumbs={[['Services', '/services/']]} />
+
+  <section>
+    <div class="wrap">
+      <p class="muted" style="max-width:48rem">NextWave is a locally owned web design company in Sacramento. We build websites for contractors, dentists, restaurants, shops and other small businesses, help them show up in local searches and add AI tools that answer customers after hours. You talk directly to the people doing the work.</p>
+      <ul class="chips">{blocks.map((b) => <li><a href={`#${b.id}`}>{b.short}</a></li>)}<li><a href="#cost">What it costs</a></li><li><a href="#industries">Industries</a></li></ul>
+    </div>
+  </section>
+
+  {blocks.map((b, i) => {
+    const s = byId[b.id];
+    return (
+      <section id={b.id} class={i % 2 ? '' : 'band'}>
+        <div class="wrap two">
+          <div>
+            <h2>{b.h2}</h2>
+            {b.p.map((x) => <p set:html={x} />)}
+            <h3>What’s included</h3>
+            <ul class="ck-list">{s.l.map((x) => <li>{x}</li>)}</ul>
+            <p><a class="btn" href={`/services/${s.id}/`}>{`More about ${b.short.replace(/^(Website|Local|Interactive)/, (w) => w.toLowerCase())}`}</a></p>
+          </div>
+          <div>
+            {b.pic
+              ? <img class="pic" style="aspect-ratio:1200/765" src={`/images/portfolio/${b.pic[0]}.webp`} alt={b.pic[1]} width="1200" height="765" loading="lazy" decoding="async" />
+              : <Photo k={s.photo} />}
+            <h3 class="gh">Related pages</h3>
+            <ul class="chips">{b.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}<li><a href={`/get-free-estimate/?service=${encodeURIComponent(s.v)}`}>{s.cta}</a></li></ul>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <div class="feat">
+        <div><h3>1. We talk</h3><p>A call or a few texts about your business, your best jobs and the areas you cover.</p></div>
+        <div><h3>2. You get a written quote</h3><p>The price, pages and features are listed before any work starts.</p></div>
+        <div><h3>3. You review and we launch</h3><p>You open the site on your own phone, ask for changes and approve it. Then we connect your domain and send your sitemap to Google.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cost">
+    <div class="wrap">
+      <h2>Affordable website design packages</h2>
+      <p class="muted" style="max-width:44rem">Monthly plans include hosting and a set number of small edits. Your domain is bought in your own name.</p>
+      <ul class="ck-list">{PACKAGES.map((p) => <li><strong>{p.name}:</strong> {p.price ? `${p.setup} to set up, then ${p.price} a month. ` : `custom quote starting at ${p.setup}, plus a retainer. `}{p.blurb}</li>)}</ul>
+      <p><a class="btn" href="/pricing/">Compare all packages</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>See how we have done it</h2>
+      <div class="cards">
+        {CASES.map((c) => (
+          <div class="card">
+            <img class="pic" src={`/images/portfolio/${c.img}.webp`} alt={`${c.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" decoding="async" />
+            <div class="b"><h3>{c.n}</h3><p>{c.short}</p><a class="btn" href={`/portfolio/${c.id}/`}>Read how we built it</a></div>
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:1rem">More designs are in our <a href="/portfolio/">portfolio</a>, and you can read <a href="/reviews/">what customers say</a>.</p>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="wrap">
+      <h2>Custom small business websites by industry</h2>
+      <p class="muted" style="max-width:44rem">Each industry page lists the pages a site like yours needs and the searches your customers make.</p>
+      {GROUPS.map(([g, label]) => (
+        <h3 class="gh">{label}</h3>
+        <ul class="chips">{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Web design in Sacramento and nearby cities</h2>
+      <CityChips />
+      <p class="muted" style="margin-top:1rem">Somewhere else? We build <a href="/service-areas/nationwide/">small business websites in all 50 states</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Questions about our services</h2>
+      <div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <p class="muted" style="margin-top:1rem">Have another question? <a href="/contact-us/">Contact us</a> or call <a href={tel}>{BIZ.PHONE}</a>.</p>
+    </div>
+  </section>
   <Cta />
 </Base>
