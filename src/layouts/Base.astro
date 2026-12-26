@@ -9,10 +9,13 @@ interface Props {
   home?: boolean;
   faqSchema?: boolean;
   extraSchema?: object;
+  ogImage?: string; // picture shown when the page is shared
 }
-const { title, description: rawDesc, home = false, faqSchema = false, extraSchema } = Astro.props;
+const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg' } = Astro.props;
 const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
-const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : `${title} | ${BIZ.SHORT}`;
+// the business name is left off when it would push the title past what Google usually shows
+const withName = `${title} | ${BIZ.SHORT}`;
+const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : withName.length <= 62 ? withName : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
@@ -20,6 +23,7 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 const business = {
   '@context': 'https://schema.org',
   '@type': BIZ.SCHEMA_TYPE,
+  '@id': `${BIZ.URL}/#business`,
   name: BIZ.NAME,
   telephone: BIZ.TEL,
   email: BIZ.EMAIL,
@@ -51,12 +55,26 @@ const faq = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={BIZ.NAME} />
+    <meta property="og:image" content={new URL(ogImage, BIZ.URL).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
+    {BIZ.GA4_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${BIZ.GA4_ID}`} />}
+    {BIZ.GA4_ID && <script is:inline define:vars={{ id: BIZ.GA4_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      // count calls, texts and emails
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');
+        if (a) window.gtag('event', 'contact_click', { method: a.getAttribute('href').split(':')[0] });
+      });
+    </script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +87,7 @@ const faq = {
     <header id="hdr">
       <div class="wrap bar">
         <a class="logo" href="/" aria-label={`${BIZ.NAME} home`}>
-          <img src="/images/logo.png" alt={BIZ.NAME} width="460" height="64" />
+          <img src="/images/logo.webp" alt={BIZ.NAME} width="460" height="64" />
         </a>
         <button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav" aria-label="Main">
@@ -99,17 +117,17 @@ const faq = {
       <div class="wrap fcols">
         <div><strong style="color:#fff">{BIZ.NAME}</strong><p>{BIZ.TAGLINE}</p></div>
         <div>
-          <h4>Quick links</h4>
+          <h2 class="fh">Quick links</h2>
           <ul>
             <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/service-areas/nationwide/">Nationwide</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/web-design/">Who We Serve</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/contact-us/">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 class="fh">Services</h2>
           <ul>{SERVICES.map((s) => <li><a href={`/services/${s.id}/`}>{s.n}</a></li>)}</ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2 class="fh">Contact</h2>
           <ul>
             <li><a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></li>
             <li><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></li>
@@ -180,7 +198,10 @@ const faq = {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(Object.fromEntries(f.entries())),
-          }).then((r) => r.ok).catch(() => false);
+          }).then((r) => {
+            if (r.ok) (window as any).gtag?.('event', 'generate_lead', { service: f.get('svc') });
+            return r.ok;
+          }).catch(() => false);
           if (phone) {
             // phones: open their text app with the request filled in
             show('txt');
