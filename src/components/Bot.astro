@@ -121,27 +121,27 @@ const kb = [
 #nwb-dot{position:absolute;right:57px;top:72px;width:14px;height:14px;border-radius:50%;background:#ff4d4f;border:2px solid #fff;display:none;z-index:2}
 #nwbot.unread #nwb-dot{display:block}
 #nwb-bubble{position:absolute;right:165px;bottom:110px;width:190px;background:#fff;color:#0e2a47;font:600 .9rem/1.3 Inter,system-ui,sans-serif;padding:.7rem .9rem;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
-#nwb-bubble b{color:#0d8aa6}
+#nwb-bubble b{color:#0a748c}
 #nwbot.say:not(.open) #nwb-bubble{opacity:1;transform:none;pointer-events:auto}
 #nwb-panel{position:absolute;right:0;bottom:196px;width:360px;max-height:min(520px,calc(100vh - 220px));display:flex;flex-direction:column;background:#fff;color:#0e2a47;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
 #nwb-panel[hidden]{display:none}
-.nwb-hd{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0b2540,#0d8aa6);color:#fff;padding:.85rem 1rem}
+.nwb-hd{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0b2540,#0a748c);color:#fff;padding:.85rem 1rem}
 .nwb-hd strong{display:block;font-size:1rem}.nwb-hd span{font-size:.78rem;opacity:.85}
 #nwb-x{border:0;background:rgba(255,255,255,.15);color:#fff;width:30px;height:30px;border-radius:50%;font-size:1.3rem;line-height:1;cursor:pointer}
 #nwb-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#f4f8fb;min-height:180px}
 .nwb-m{max-width:86%;padding:.6rem .8rem;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
 .nwb-m.b{align-self:flex-start;background:#fff;border:1px solid #dbe7ee;border-bottom-left-radius:4px}
-.nwb-m.u{align-self:flex-end;background:#0d8aa6;color:#fff;border-bottom-right-radius:4px}
-.nwb-m a{color:#0d8aa6;font-weight:700}
+.nwb-m.u{align-self:flex-end;background:#0a748c;color:#fff;border-bottom-right-radius:4px}
+.nwb-m a{color:#0a748c;font-weight:700}
 .nwb-typing{display:flex;gap:4px;padding:.7rem .8rem}.nwb-typing i{width:7px;height:7px;border-radius:50%;background:#9db2c4;animation:nwdot 1s infinite}.nwb-typing i:nth-child(2){animation-delay:.15s}.nwb-typing i:nth-child(3){animation-delay:.3s}
 @keyframes nwdot{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
 #nwb-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem 0;background:#f4f8fb}
-#nwb-chips button,.nwb-act{border:1px solid #0d8aa6;color:#0d8aa6;background:#fff;border-radius:999px;padding:.4rem .75rem;font:600 .82rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
-#nwb-chips button:hover{background:#0d8aa6;color:#fff}
-.nwb-act.primary{background:#0d8aa6;color:#fff}
+#nwb-chips button,.nwb-act{border:1px solid #0a748c;color:#0a748c;background:#fff;border-radius:999px;padding:.4rem .75rem;font:600 .82rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#nwb-chips button:hover{background:#0a748c;color:#fff}
+.nwb-act.primary{background:#0a748c;color:#fff}
 #nwb-form{display:flex;gap:.4rem;padding:.7rem 1rem;background:#f4f8fb}
 #nwb-in{flex:1;border:1px solid #cfe2ea;border-radius:999px;padding:.6rem .9rem;font:inherit;font-size:.92rem;background:#fff;color:#0e2a47;min-width:0}
-#nwb-form button{border:0;border-radius:50%;width:40px;height:40px;background:#0d8aa6;color:#fff;font-size:1rem;cursor:pointer}
+#nwb-form button{border:0;border-radius:50%;width:40px;height:40px;background:#0a748c;color:#fff;font-size:1rem;cursor:pointer}
 @media (max-width:640px){#nwbot{right:0}#nwb-btn svg{width:136px;height:131px}#nwb-panel{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100vh - 16px);height:min(560px,calc(100vh - 16px));z-index:40}#nwbot.open #nwb-btn{display:none}#nwb-bubble{right:70px;bottom:70px;width:170px}#nwb-dot{right:12px;top:22px}}
 @media (prefers-reduced-motion:reduce){.nwb-dots,.nwb-ex,.nwb-gear,.nwb-wr,.nwb-bob,.nwb-drop,.nwb-flapL,.nwb-flapR,#nwb-eL ellipse,#nwb-eR ellipse,.nwb-ic,#nwb-fl,#nwb-orb,#nwbot.wave #nwb-armR,#nwbot.hop #nwb-char,#nwbot.talk #nwb-mouth,.nwb-typing i{animation:none}#nwb-btn{transition:none}}
 /* no alert dot: it sat on the face while the robot moved */

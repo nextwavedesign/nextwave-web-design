@@ -1,9 +1,12 @@
 ---
 import { SERVICES } from '../config';
 import Photo from './Photo.astro';
+/* all = every service; otherwise only the main ones */
+const { all = false } = Astro.props;
+const list = all ? SERVICES : SERVICES.filter((s) => s.core);
 ---
 <div class="cards">
-  {SERVICES.map((s) => (
+  {list.map((s) => (
     <div class="card">
       <Photo k={s.photo} />
       <div class="b">
