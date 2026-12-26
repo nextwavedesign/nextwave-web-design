@@ -23,6 +23,9 @@ const REAL = [
 ];
 
 const SAMPLES = [
+  { n: 'Solvane Optometry', img: 'solvane', url: 'https://solvane-optometry.roguejunk916.workers.dev', tag: 'Sample design', k: 'Optometry website',
+    d: 'A luxury optometry website design for eye doctors and eyewear boutiques. Visitors can turn 3D frames, try them on, see how different vision conditions look, tour the clinic and walk through a booking form. It has a page for each of 13 services, including eye exams, contact lenses, dry eye and children’s eye care. The practice is made up.',
+    ind: ['Health care website design', '/web-design/healthcare/'] },
   { n: 'Crownhold Tree Co.', img: 'crownhold', url: 'https://crownhold-tree.roguejunk916.workers.dev', tag: 'Sample design', k: 'Tree service website',
     d: 'A tree service website design for arborists and tree removal companies. It has a price calculator with a tree drawn to scale, before-and-after sliders, a page for each of 13 services, step-by-step emergency help, a service area map and an estimate form with photo upload. The company is made up.',
     ind: ['Landscaping and tree website design', '/web-design/landscapers/'] },
@@ -85,7 +88,7 @@ const schema = {
 <Base title="Website Design Portfolio and Examples" description="Website design examples for dentists, law firms, hotels, restaurants, online stores and local businesses, by NextWave Web Design in Sacramento, CA." extraSchema={schema}>
   <PageHead eyebrow="Portfolio" title="Website design portfolio" text="Sites we have built. Click any one to open it and try it." crumbs={[['Portfolio', '/portfolio/']]} />
   <section><div class="wrap">
-    <p class="pf-in">{BIZ.NAME} is a <a href="/">Sacramento web design company</a> that builds small business websites across the United States. Below are website design examples for home services, dentists, law firms, real estate, hotels, restaurants, online stores, photographers and local government. Each one is built to work on phones, load quickly and make it easy for customers to get in touch.</p>
+    <p class="pf-in">{BIZ.NAME} is a <a href="/">Sacramento web design company</a> that builds small business websites across the United States. Below are website design examples for home services, dentists, eye doctors, law firms, real estate, hotels, restaurants, online stores, photographers and local government. Each one is built to work on phones, load quickly and make it easy for customers to get in touch.</p>
     {GROUPS.map((g) => (
       <div class="pf-g">
         <h2>{g.h}</h2>
