@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Bot from '../components/Bot.astro';
-import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, slug } from '../config';
+import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, UPDATED, slug } from '../config';
 
 interface Props {
   title: string; // page-specific title (the business name is added automatically)
@@ -30,10 +30,23 @@ const business = {
   url: BIZ.URL,
   description: `${BIZ.NAME} provides ${BIZ.SERVICE} in ${CITYST} and across the United States.`,
   areaServed: [{ '@type': 'Country', name: 'United States' }, ...CITIES.map((c) => ({ '@type': 'City', name: `${c}, ${BIZ.ST}` }))],
+  address: { '@type': 'PostalAddress', addressLocality: BIZ.CITY, addressRegion: BIZ.ST, addressCountry: 'US' },
+  founder: { '@type': 'Person', name: BIZ.OWNER, jobTitle: 'Owner' },
+  priceRange: BIZ.PRICE_RANGE,
+  knowsAbout: SERVICES.map((s) => s.n),
+  makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.n, description: s.s, url: `${BIZ.URL}/services/${s.id}/` } })),
   ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   logo: `${BIZ.URL}/images/logo.png`,
   image: `${BIZ.URL}/images/logo.png`,
   ...(BIZ.SCHEMA_HOURS ? { openingHours: BIZ.SCHEMA_HOURS } : {}),
+};
+// ties each page to the site and the business, with a date only where one is recorded in config.ts
+const webpage = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${BIZ.URL}/#website`, url: `${BIZ.URL}/`, name: BIZ.NAME, publisher: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en-US', isPartOf: { '@id': `${BIZ.URL}/#website` }, about: { '@id': `${BIZ.URL}/#business` }, ...(UPDATED[path] ? { dateModified: UPDATED[path] } : {}) },
+  ],
 };
 const faq = {
   '@context': 'https://schema.org',
@@ -61,6 +74,7 @@ const faq = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    <script type="application/ld+json" set:html={JSON.stringify(webpage)} />
     {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
     {BIZ.GA4_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${BIZ.GA4_ID}`} />}
@@ -119,7 +133,7 @@ const faq = {
         <div>
           <h2 class="fh">Quick links</h2>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/service-areas/nationwide/">Nationwide</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/web-design/">Who We Serve</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/contact-us/">Contact Us</a></li>
+            <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/service-areas/nationwide/">Nationwide</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/website-cost-sacramento/">Website cost guide</a></li><li><a href="/web-design/">Who We Serve</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/contact-us/">Contact Us</a></li>
           </ul>
         </div>
         <div>

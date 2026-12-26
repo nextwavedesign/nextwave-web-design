@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CostTable from '../components/CostTable.astro';
+import Cta from '../components/Cta.astro';
+import { BIZ, PACKAGES, UPDATED, firstYear } from '../config';
+const path = '/website-cost-sacramento/';
+const url = `${BIZ.URL}${path}`;
+const [small, mid, full, big] = PACKAGES;
+const h1 = 'How much does a small business website cost in Sacramento?';
+const updated = new Date(`${UPDATED[path]}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: h1, url, mainEntityOfPage: { '@id': `${url}#webpage` }, datePublished: '2026-12-26', dateModified: UPDATED[path], author: { '@type': 'Person', name: BIZ.OWNER, jobTitle: 'Owner', worksFor: { '@id': `${BIZ.URL}/#business` } }, publisher: { '@id': `${BIZ.URL}/#business` }, image: `${BIZ.URL}/images/share.jpg` },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Pricing', `${BIZ.URL}/pricing/`], ['Website cost guide', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+---
+<Base title="Small Business Website Cost in Sacramento" description={`What a small business website costs in Sacramento, with real prices: from ${small.setup} setup plus ${small.price} a month, ${firstYear(small)} in the first year. See what changes the price.`} extraSchema={schema}>
+  <PageHead eyebrow="Website cost guide" title={h1} text={`By ${BIZ.OWNER} at ${BIZ.NAME}. Updated ${updated}.`} crumbs={[['Pricing', '/pricing/'], ['Website cost guide', path]]} />
+  <section>
+    <div class="wrap read">
+      <p class="lead">At NextWave, a small business website in Sacramento starts at {small.setup} to set up plus {small.price} a month for 1 to 4 pages. That is {firstYear(small)} in the first year. A 5 to 7 page site starts at {firstYear(mid)} for the first year, and an 8 to 12 page site at {firstYear(full)}.</p>
+      <p>Those are our own prices, not a city average. Other companies charge less and more, and some only give a number after a call. Use ours as a starting point when you compare quotes.</p>
+      <CostTable />
+      <p class="muted" style="margin-top:1rem">First year means setup plus 12 monthly payments. Add about $11 to $15 a year for your domain name.</p>
+
+      <h2>What changes the price</h2>
+      <ul class="ck-list">
+        <li><strong>Number of pages.</strong> This matters most. A page for each service takes writing, photos and checking.</li>
+        <li><strong>Selling online.</strong> A store or membership area is part of the {big.name} package, from {big.setup} setup.</li>
+        <li><strong>Custom features.</strong> 3D models, calculators and booking tools take extra building time.</li>
+        <li><strong>Moving an old site.</strong> Old page addresses have to point to the new ones so visitors do not hit an error.</li>
+        <li><strong>Add-ons.</strong> An AI chatbot and Google review replies are quoted separately.</li>
+      </ul>
+
+      <h2>Which size do you need?</h2>
+      <p>If you offer one service in one area, 1 to 4 pages can be enough. If you are a contractor with several services, 5 to 7 pages gives the main ones their own page. If you cover several services and several cities, look at 8 to 12.</p>
+      <p>Start with what you need now. Pages can be added later.</p>
+
+      <h2>Questions to ask before you sign with anyone</h2>
+      <ul class="ck-list">
+        <li>What is the total for the first year, including setup, hosting and the domain?</li>
+        <li>Is the domain registered in my name?</li>
+        <li>What happens to the site if I stop paying the monthly fee?</li>
+        <li>How many edits are included, and what does an extra one cost?</li>
+        <li>Who writes the words, and who do I call when something is wrong?</li>
+      </ul>
+      <p>Ask us the same questions. Our answers go in your written quote.</p>
+      <p><a class="btn" href="/get-free-estimate/">Get a free quote</a></p>
+      <p class="muted">See <a href="/pricing/">everything included in each package</a>, <a href="/services/website-design/">how we build a website</a> or <a href="/portfolio/">examples of our work</a>.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .read > p, .read > ul { max-width: 44rem; } .read h2 { margin-top: 2.5rem; }
+  .lead { font-size: 1.25rem; line-height: 1.55; }
+</style>

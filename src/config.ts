@@ -36,11 +36,23 @@ export const BIZ = {
   GOOGLE_REVIEW_URL: 'https://search.google.com/local/writereview?placeid=ChIJsdwLkftA7IARv-vnWHF-CKo', // opens the review box on Google
   GOOGLE_MAPS_URL: 'https://maps.google.com/maps?cid=12252181811549432767', // public profile on Google Maps
   GOOGLE_REVIEW_COUNT: 5, // total on Google (checked Dec 25, 2026). Some have stars only, so this can be higher than the list below
+  OWNER: 'Mike', // the person customers talk to; also used in the site's hidden business info
+  PRICE_RANGE: '$500 to $5,000+ setup', // keep in step with PACKAGES below
   GA4_ID: '', // Google Analytics 4 measurement ID, for example 'G-ABC123DEF4'. Leave '' for no Google Analytics
 } as const;
 
 /* Your public profiles (Google Business Profile, YouTube, etc). Paste full https:// links here; they are added to the site's hidden business info. */
 export const SAME_AS: string[] = ['https://maps.google.com/maps?cid=12252181811549432767', 'https://www.youtube.com/@NextWaveWebDesign'];
+
+/* When a page's words last really changed. Used for the sitemap and the "Updated" line.
+   Only change a date when you change the page. Pages not listed simply have no date. */
+export const UPDATED: Record<string, string> = {
+  '/about-us/': '2026-12-26',
+  '/contact-us/': '2026-12-26',
+  '/faqs/': '2026-12-26',
+  '/pricing/': '2026-12-26',
+  '/website-cost-sacramento/': '2026-12-26',
+};
 
 export const CITYST = `${BIZ.CITY}, ${BIZ.ST}`;
 
@@ -205,6 +217,11 @@ export const FAQS: [string, string][] = [
   ['What do you need from me to start?', 'Your business name, phone number, the services and cities you cover, and any photos or reviews you want to show. We can use placeholders until you have them.'],
   ['Who owns my domain?', 'You do. We recommend registering the domain in your own name and pointing it to the site we host.'],
   ['What areas do you serve?', `We build websites for businesses in all 50 states, working by phone, text and email. Locally, we serve ${CITIES.join(', ')} and nearby Sacramento-area cities.`],
+  /* Add new questions at the end: the chat helper finds the ones above by their position. */
+  ['What is NextWave Web Design?', 'NextWave Web Design is an owner-led web design and local SEO company based in Sacramento, California. It builds and hosts websites for small businesses, sets up Google Business Profiles and adds AI chatbots and Google review replies. It works locally in the Sacramento area and with businesses in all 50 states.'],
+  ['Who will I talk to at NextWave?', 'Mike. When you call or text (916) 822-6075, you talk to him directly.'],
+  ['What will a website cost me in the first year?', 'Add the setup price to 12 monthly payments. At starting prices, a 1 to 4 page site is $1,568 for the first year, a 5 to 7 page site is $1,987, and an 8 to 12 page site is $2,700. Your domain name is about $11 to $15 a year on top of that.'],
+  ['What does the monthly fee cover?', 'Hosting on every plan, plus a set number of small edits: up to 2 a month on Starter and up to 3 on the Trade Package. Extra pages and bigger changes are quoted first or billed at $85 an hour.'],
 ];
 
 /* Reviews: [name, text]. Leave empty until you have real ones.
@@ -228,6 +245,10 @@ export const PACKAGES: Pkg[] = [
   { name: 'Premium', blurb: 'Large builds with 15 or more pages and custom features.', setup: '$3,000', price: '$100', items: ['15 or more pages', 'Online store or membership features', 'Custom functionality', 'Site migrations and multi-location sites', 'Work beyond the agreed scope billed at $85 per hour', 'Priority support'] },
   { name: 'Enterprise', blurb: 'Ongoing project work for large-scale websites, government organizations and agencies.', setup: '$5,000+', price: '', items: ['Unlimited pages, scoped to your project', 'Custom development', 'Dedicated support', 'Ongoing retainer, quoted in writing', 'No fixed scope'] },
 ];
+
+/* First-year cost of a package at its starting price: setup plus 12 monthly payments. */
+export const firstYear = (p: Pkg) => { const n = (v = '') => Number(v.replace(/[^0-9.]/g, '')); return p.price && p.setup ? `$${(n(p.setup) + 12 * n(p.price)).toLocaleString('en-US')}` : ''; };
+export const PAGES: Record<string, string> = { Starter: '1 to 4', 'Trade Package': '5 to 7', 'Standard Build': '8 to 12', Premium: '15 or more', Enterprise: 'Unlimited' };
 
 /* One landing page per trade at /web-design/<id>/ . Each needs its own real services so the pages are not duplicates. */
 export type Group = 'trades' | 'health' | 'senior' | 'food' | 'hotels' | 'online' | 'local';

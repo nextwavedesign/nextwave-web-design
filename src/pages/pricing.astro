@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
-import { BIZ, PACKAGES } from '../config';
+import CostTable from '../components/CostTable.astro';
+import { BIZ, PACKAGES, firstYear } from '../config';
 const TAG: Record<string, string> = { 'Starter': 'For getting online fast', 'Trade Package': 'Most popular for trades', 'Standard Build': 'For growing businesses', 'Premium': 'For big, custom builds', 'Enterprise': 'Unlimited pages, custom quote' };
 const CLS: Record<string, string> = { 'Starter': 'c1', 'Trade Package': 'c2', 'Standard Build': 'c3', 'Premium': 'c4', 'Enterprise': 'c5' };
 const starter = PACKAGES[0];
@@ -18,13 +19,15 @@ const pricingSchema = {
       '@type': 'Service',
       name: `${p.name} website package`,
       description: `${p.blurb} ${p.setup ? `Starting at ${p.setup} setup, then ${p.price} per month.` : ''} Includes: ${p.items.join('; ')}.`,
-      provider: { '@type': 'ProfessionalService', name: BIZ.NAME, url: BIZ.URL },
-      areaServed: 'Sacramento, CA',
+      provider: { '@id': `${BIZ.URL}/#business` },
+      areaServed: [{ '@type': 'City', name: 'Sacramento, CA' }, { '@type': 'Country', name: 'United States' }],
       offers: {
         '@type': 'Offer',
         priceCurrency: 'USD',
-        price: num(p.price),
-        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'USD', price: num(p.price), unitCode: 'MON', unitText: 'month' },
+        priceSpecification: [
+          { '@type': 'UnitPriceSpecification', name: 'One-time setup, starting price', priceCurrency: 'USD', minPrice: num(p.setup || '0') },
+          { '@type': 'UnitPriceSpecification', name: 'Monthly plan', priceCurrency: 'USD', price: num(p.price), unitCode: 'MON', unitText: 'month' },
+        ],
         url: `${BIZ.URL}/pricing/`,
       },
     },
@@ -55,6 +58,10 @@ const pricingSchema = {
     <div class="wrap">
       <h2>Affordable website design for small businesses</h2>
       <p class="muted" style="max-width:44rem">You can start small. The Starter package is {starter.setup} to set up, then {starter.price} a month, for a 1 to 4 page website with hosting and up to 2 small edits a month. A bigger site costs more, and you get the price in writing before any work starts.</p>
+      <h2 style="margin-top:2.5rem">What each package costs in the first year</h2>
+      <p class="muted" style="max-width:44rem">The first year is the setup price plus 12 monthly payments. For the {starter.name} package that is {firstYear(starter)}, at starting prices.</p>
+      <CostTable />
+      <p class="muted" style="margin-top:1rem">Comparing quotes? Read <a href="/website-cost-sacramento/">what a small business website costs in Sacramento</a>.</p>
     </div>
   </section>
   <Cta />
