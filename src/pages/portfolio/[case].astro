@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { BIZ } from '../../config';
+import { CASES } from '../../data/cases';
+export function getStaticPaths() { return CASES.map((c) => ({ params: { case: c.id }, props: { c } })); }
+const { c } = Astro.props;
+const url = `${BIZ.URL}/portfolio/${c.id}/`;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Portfolio', `${BIZ.URL}/portfolio/`], [c.n, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+] };
+---
+<Base title={`${c.n} Website Case Study`} description={c.desc} extraSchema={schema} ogImage={`/images/portfolio/${c.img}.jpg`}>
+  <PageHead eyebrow={`Case study: ${c.who}`} title={`${c.n}: how we built the website`} text={c.intro} crumbs={[['Portfolio', '/portfolio/'], [c.n, `/portfolio/${c.id}/`]]} />
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>What it needed to do</h2>
+        <p>{c.goal}</p>
+        <a class="btn" href={c.url} target="_blank" rel="noopener">Open the live site</a>
+      </div>
+      <img class="cs-i" src={`/images/portfolio/${c.img}.webp`} alt={`${c.n} website shown on a laptop and a phone`} width="1200" height="765" decoding="async" />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>At a glance</h2>
+      <dl class="cs-f">{c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>What we did</h2>
+      <div class="feat f2">{c.did.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+      {c.results && <><h2 style="margin-top:2.5rem">Results</h2><ul class="ck-list">{c.results.map((r) => <li>{r}</li>)}</ul></>}
+      <h2 style="margin-top:2.5rem">Where it stands</h2>
+      <p class="muted" style="max-width:44rem">{c.next}</p>
+      <ul class="chips">{c.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}<li><a href="/portfolio/">Full portfolio</a></li></ul>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .cs-i { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .cs-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem 2rem; margin: 1rem 0 0; }
+  .cs-f dt { color: var(--muted); font-size: .95rem; } .cs-f dd { margin: 0; font-weight: 700; font-size: 1.1rem; }
+</style>
