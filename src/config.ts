@@ -48,6 +48,7 @@ export const SAME_AS: string[] = ['https://maps.google.com/maps?cid=122521818115
    Only change a date when you change the page. Pages not listed simply have no date. */
 export const UPDATED: Record<string, string> = {
   '/about-us/': '2026-12-26',
+  '/ai-chatbot/': '2026-12-26',
   '/contact-us/': '2026-12-26',
   '/faqs/': '2026-12-26',
   '/pricing/': '2026-12-26',
@@ -130,8 +131,8 @@ export const SERVICES: Service[] = [
     has: [['Answers from your own information', 'The chatbot works from your services, hours, areas and common questions.'], ['Collects the details you need', 'Name, phone number and what the customer wants, sent to you.'], ['Hands off to a person', 'Anyone who wants a human gets your phone number.'], ['Review replies in your voice', 'Short, polite replies that thank the customer and never argue.']],
     steps: [['1. Collect', 'We gather your services, hours, areas and the questions you hear every week.'], ['2. Set the limits', 'You decide what it should never answer, such as exact prices or medical and legal advice.'], ['3. Test', 'You try to trip it up before customers see it.'], ['4. Adjust', 'We update the answers as your business changes.']],
     cost: 'The chatbot and review replies can be added to any website package. Ask for a quote, since the price depends on what you want it to handle.',
-    qa: [['Can I try one?', 'Yes. Call or text us and we can show you what a full setup does.'], ['Will the chatbot give wrong answers?', 'Any AI tool can make mistakes, so we limit it to your information, tell visitors it is an assistant and give them an easy way to reach you.'], ['Do you reply to bad reviews too?', 'We can, and we suggest you see those before they are posted. A calm reply with an offer to talk works best.'], ['Do you write reviews for us?', 'No. We only reply to reviews that real customers leave.']],
-    links: [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Small business website design', '/services/website-design/'], ['Packages and pricing', '/pricing/']] },
+    qa: [['Can I try one?', 'Yes. Our AI chatbot page has one you can talk to right now. It answers questions about NextWave, so you can picture one answering questions about your business.'], ['Will the chatbot give wrong answers?', 'Any AI tool can make mistakes, so we limit it to your information, tell visitors it is an assistant and give them an easy way to reach you.'], ['Do you reply to bad reviews too?', 'We can, and we suggest you see those before they are posted. A calm reply with an offer to talk works best.'], ['Do you write reviews for us?', 'No. We only reply to reviews that real customers leave.']],
+    links: [['Try our AI chatbot', '/ai-chatbot/'], ['Local SEO and Google Business Profile', '/services/local-seo/'], ['Small business website design', '/services/website-design/'], ['Packages and pricing', '/pricing/']] },
 ];
 
 /* Cities: each one gets its own page at /service-areas/<city>/ */

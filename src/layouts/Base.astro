@@ -21,7 +21,7 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 // header: a page that sits in a dropdown also marks the menu item above it
 const here = (p: string) => (path === p ? 'page' : undefined);
 const inAbout = ['/faqs', '/service-areas', '/reviews'].some(is);
-const inServices = is('/web-design');
+const inServices = is('/web-design') || is('/ai-chatbot');
 
 const business = {
   '@context': 'https://schema.org',
@@ -118,7 +118,7 @@ const faq = {
             <li class="has">
               <a class:list={['l', { on: inServices }]} href="/services/" aria-current={is('/services') ? 'page' : undefined}>Services</a>
               <button class="sub" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Services menu"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
-              <div class="dd" id="dd-services"><div>{SERVICES.map((s) => <a href={`/services/${s.id}/`} aria-current={here(`/services/${s.id}/`)}>{s.n}</a>)}<a href="/web-design/" aria-current={here('/web-design/')}>Web design by industry</a></div></div>
+              <div class="dd" id="dd-services"><div>{SERVICES.map((s) => <a href={`/services/${s.id}/`} aria-current={here(`/services/${s.id}/`)}>{s.n}</a>)}<a href="/web-design/" aria-current={here('/web-design/')}>Web design by industry</a><a href="/ai-chatbot/" aria-current={here('/ai-chatbot/')}>Try our AI chatbot</a></div></div>
             </li>
             <li><a class="l" href="/pricing/" aria-current={is('/pricing') ? 'page' : undefined}>Pricing</a></li>
             <li><a class="l" href="/portfolio/" aria-current={is('/portfolio') ? 'page' : undefined}>Portfolio</a></li>

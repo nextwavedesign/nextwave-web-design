@@ -1,15 +1,68 @@
 // Sends each website form request to the owner's email using Cloudflare Email Routing.
-// Only /api/lead runs this code; every other page is served as a normal static file.
+// Also answers the chatbot on /ai-chatbot/ using Cloudflare Workers AI (/api/chat).
+// Only /api/lead and /api/chat run this code; every other page is served as a normal static file.
 import { EmailMessage } from 'cloudflare:email';
+import { SYSTEM } from './src/data/chat';
 
 const TO = 'nextwavewebdesignsac@gmail.com';              // where requests are delivered
 const FROM = 'leads@nextwavedigitaldesign.com';   // must be on a domain with Email Routing enabled
 
 const clean = (v, max) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 
+// Tried in order. If one is down or retired, the next one answers.
+const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];
+const MAX_CHARS = 400;   // longest question
+const MAX_TURNS = 6;     // how much of the chat the AI remembers
+const PER_MINUTE = 10;   // questions one visitor can ask in a minute
+const seen = new Map();  // visitor -> times of recent questions (kept in memory only, never saved)
+
+const tooMany = (ip) => {
+  const now = Date.now();
+  if (seen.size > 5000) seen.clear();
+  const times = (seen.get(ip) || []).filter((t) => now - t < 60000);
+  times.push(now);
+  seen.set(ip, times);
+  return times.length > PER_MINUTE;
+};
+
+// Models answer in one of two shapes. Drop any "thinking" text and stray markdown.
+const textOf = (r) => String(r?.choices?.[0]?.message?.content ?? r?.response ?? '')
+  .replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\*\*|^#+\s*/gm, '').trim().slice(0, 1200);
+
+async function chat(request, env, url) {
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+  if (request.headers.get('Origin') !== url.origin) return new Response('Forbidden', { status: 403 });
+  if (tooMany(request.headers.get('CF-Connecting-IP') || 'none')) return Response.json({ ok: false, error: 'slow' }, { status: 429 });
+
+  let d;
+  try { d = await request.json(); } catch { return new Response('Bad request', { status: 400 }); }
+  const turns = (Array.isArray(d?.messages) ? d.messages : []).slice(-MAX_TURNS)
+    .map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: String(m?.content ?? '').trim().slice(0, m?.role === 'assistant' ? 1200 : MAX_CHARS) }))
+    .filter((m) => m.content);
+  while (turns.length && turns[0].role === 'assistant') turns.shift();
+  if (!turns.length || turns.at(-1).role !== 'user') return Response.json({ ok: false, error: 'empty' }, { status: 400 });
+
+  for (const model of MODELS) {
+    try {
+      const r = await env.AI.run(model, {
+        messages: [{ role: 'system', content: SYSTEM }, ...turns],
+        max_tokens: 300,
+        temperature: 0.3,
+        chat_template_kwargs: { enable_thinking: false },
+      });
+      const text = textOf(r);
+      if (text) return Response.json({ ok: true, text });
+    } catch (e) {
+      console.log('chat', model, String(e?.message || e).slice(0, 200));
+    }
+  }
+  return Response.json({ ok: false, error: 'ai' }, { status: 503 }); // the page then uses a saved answer
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/chat') return chat(request, env, url);
     if (url.pathname !== '/api/lead') return new Response('Not found', { status: 404 });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
 
