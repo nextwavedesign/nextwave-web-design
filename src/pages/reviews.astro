@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, REVIEWS } from '../config';
-const link = BIZ.GOOGLE_REVIEW_URL || 'https://www.google.com/search?q=NextWave+Web+Design+Sacramento+reviews';
+const link = BIZ.GOOGLE_MAPS_URL;
 ---
 <Base title="Sacramento Web Design Reviews" description={`Google reviews for ${BIZ.NAME}, a Sacramento web design and local SEO company. See what local businesses say, then get your free estimate.`}>
   <PageHead eyebrow="Reviews" title="What people say about us" text="Real Google reviews, written by the people who left them." crumbs={[['Reviews', '/reviews/']]} />
@@ -11,8 +11,8 @@ const link = BIZ.GOOGLE_REVIEW_URL || 'https://www.google.com/search?q=NextWave+
     <div class="wrap">
       <div class="rvhead">
         <div class="big">5.0</div>
-        <div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div>
-        <a class="btn" href={link} target="_blank" rel="noopener">{BIZ.GOOGLE_REVIEW_URL ? 'Leave a review on Google' : 'See us on Google'}</a>
+        <div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{BIZ.GOOGLE_REVIEW_COUNT} Google reviews</div></div>
+        <a class="btn" href={link} target="_blank" rel="noopener">See us on Google</a>
       </div>
       <div class="rvgrid all">
         {REVIEWS.map(([name, text], i) => (
@@ -23,7 +23,7 @@ const link = BIZ.GOOGLE_REVIEW_URL || 'https://www.google.com/search?q=NextWave+
           </figure>
         ))}
       </div>
-      <p class="rvnote">Worked with us? We would love to hear how it went. Reviews are posted on Google exactly as written.</p>
+      <p class="rvnote">Worked with us? We would love to hear how it went. <a href={BIZ.GOOGLE_REVIEW_URL} target="_blank" rel="noopener">Leave a review on Google</a>. Reviews are posted on Google exactly as written.</p>
     </div>
   </section>
   <Cta />

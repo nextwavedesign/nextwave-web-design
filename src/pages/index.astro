@@ -6,6 +6,7 @@ import ServiceCards from '../components/ServiceCards.astro';
 import Faqs from '../components/Faqs.astro';
 import Cta from '../components/Cta.astro';
 import { BIZ, CITYST, TABS, FEATURES, TRADES, GROUPS, REVIEWS } from '../config';
+import { CASES } from '../data/cases';
 const videoSchema = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -19,7 +20,7 @@ const videoSchema = {
 const short = (t: string) => { const f = t.split('\n\n')[0]; return f.length > 230 ? f.slice(0, 227).replace(/\s+\S*$/, '') + '...' : f; };
 const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
 ---
-<Base title="Home" description={desc} home faqSchema extraSchema={videoSchema}>
+<Base title="Home" description={desc} home extraSchema={videoSchema}>
   <div class="hero">
     <div class="slides">
       <Photo k="a" class="slide" eager />
@@ -44,7 +45,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
     </div>
     <div class="tabs" role="group" aria-label="Industries we build for">
       {TABS.map(([label, text, href], i) => <a href={href} class={i === 0 ? 'on' : undefined} data-t={text} title={text}>{label}</a>)}
-      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See more</a></p>
+      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See websites for this industry</a></p>
     </div>
   </div>
 
@@ -84,6 +85,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
       <p class="eyebrow">What we do</p>
       <h2>What we offer</h2>
       <ServiceCards />
+      <p class="muted" style="margin-top:1.4rem;text-align:center">Already have a website? See <a href="/services/local-seo/">local SEO and Google Business Profile help</a>. Want something people remember? See <a href="/services/interactive-3d-website-design/">interactive 3D website design</a>.</p>
     </div>
   </section>
 
@@ -99,6 +101,22 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
     </div>
   </section>
 
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Our work</p>
+      <h2>Websites we have built for Sacramento businesses</h2>
+      <div class="cards">
+        {CASES.map((c) => (
+          <div class="card">
+            <img class="pic" src={`/images/portfolio/${c.img}.webp`} alt={`${c.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" decoding="async" />
+            <div class="b"><h3>{c.n}</h3><p>{c.short}</p><a class="btn" href={`/portfolio/${c.id}/`}>Read how we built it</a></div>
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:1.4rem;text-align:center"><a href="/portfolio/">See the full website portfolio</a></p>
+    </div>
+  </section>
+
   <section>
     <div class="wrap two">
       <div>
@@ -106,7 +124,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
         <h2>Frequently asked questions</h2>
         <a class="btn alt" href="/faqs/">All FAQs</a>
       </div>
-      <Faqs />
+      <Faqs first={4} />
     </div>
   </section>
 
@@ -127,7 +145,7 @@ const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} an
     <section class="rvband rvhome">
       <div class="wrap">
         <h2>What people say about us</h2>
-        <div class="rvhead"><div class="big">5.0</div><div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{REVIEWS.length} Google reviews</div></div></div>
+        <div class="rvhead"><div class="big">5.0</div><div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{BIZ.GOOGLE_REVIEW_COUNT} Google reviews</div></div></div>
         <div class="rvgrid">
           {REVIEWS.slice(0, 3).map(([name, text], i) => (
             <figure class={`rvcard r${i % 3}`}>
