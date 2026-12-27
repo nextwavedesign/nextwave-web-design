@@ -14,6 +14,7 @@ const PICS: Record<string, [string, string]> = {
   'local-seo': ['rogue', 'Rogue Junk Removal website shown on a laptop and a phone'],
 };
 const pic = PICS[s.id];
+const demo = s.id === 'interactive-3d-website-design' ? '/samples/brain/' : '';
 const url = `${BIZ.URL}/services/${s.id}/`;
 const schema = {
   '@context': 'https://schema.org',
@@ -32,10 +33,20 @@ const schema = {
         <h2>What’s included</h2>
         <p>{s.d}</p>
         <ul class="ck-list">{s.l.map((x) => <li>{x}</li>)}</ul>
-        <a class="btn" href={`/get-free-estimate/?service=${encodeURIComponent(s.v)}`}>{s.cta}</a>
+        <p style="display:flex;flex-wrap:wrap;gap:.75rem">
+          {demo && <a class="btn" href={demo}>Try this 3D site</a>}
+          <a class={demo ? 'btn alt' : 'btn'} href={`/get-free-estimate/?service=${encodeURIComponent(s.v)}`}>{s.cta}</a>
+        </p>
       </div>
-      <div>{pic
-        ? <img class="pic" style="aspect-ratio:1200/765" src={`/images/portfolio/${pic[0]}.webp`} alt={pic[1]} width="1200" height="765" decoding="async" />
+      <div>{s.id === 'website-design'
+        ? <div class="vidbox"><video controls preload="none" playsinline poster="/video/nextwave-explainer-poster.jpg" aria-label="NextWave Web Design explainer video">
+            <source src="/video/nextwave-explainer.mp4" type="video/mp4" />
+            Your browser cannot play this video. Call or text {BIZ.PHONE} and we will walk you through it.
+          </video></div>
+        : pic
+        ? (demo
+          ? <a href={demo}><img class="pic" style="aspect-ratio:1200/765" src={`/images/portfolio/${pic[0]}.webp`} alt={`${pic[1]}. Open the 3D sample`} width="1200" height="765" decoding="async" /></a>
+          : <img class="pic" style="aspect-ratio:1200/765" src={`/images/portfolio/${pic[0]}.webp`} alt={pic[1]} width="1200" height="765" decoding="async" />)
         : <Photo k={s.photo} />}</div>
     </div>
   </section>
