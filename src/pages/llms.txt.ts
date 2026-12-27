@@ -32,6 +32,7 @@ export const GET = () => {
     `- [Pricing](${BIZ.URL}/pricing/)`,
     `- [What a small business website costs in Sacramento](${BIZ.URL}/website-cost-sacramento/)`,
     `- [Try our AI chatbot](${BIZ.URL}/ai-chatbot/)`,
+    `- [Software development, with a live demo](${BIZ.URL}/software-development/)`,
     `- [Get a free estimate](${BIZ.URL}/get-free-estimate/)`,
     '',
   ];
