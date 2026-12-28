@@ -5,15 +5,15 @@ import { BIZ } from '../config';
 const url = `${BIZ.URL}/software-development/`;
 const demo = '/demos/biobridge/';
 const steps: [string, string][] = [
-  ['Load a messy file', 'It opens on a made-up lab file with mixed units, copied rows and missing results. You can also try your own CSV, Excel or JSON file.'],
-  ['Approve the fixes', 'Every problem is explained in plain words. Nothing changes until a person says yes, and any decision can be undone.'],
-  ['Compare predictions with results', 'It matches computer predictions to lab measurements and shows where they disagree.'],
-  ['Print the report', 'Charts, results, methods and every decision, ready to print or save as a PDF.'],
+  ['Ingest the data', 'It opens on a synthetic lab dataset with mixed units, duplicate records and missing results. Study, compound, biological model, assay, replicate and control fields are detected automatically. You can load your own CSV, Excel or JSON instead.'],
+  ['Review the quality findings', 'Unit conversions, inconsistent identifiers, duplicate sample IDs, replicate structure, normalisation mismatches, missing controls and potential outliers are each explained in plain words. Nothing changes until a person approves it, and every decision can be undone.'],
+  ['Evaluate the predictions', 'It compares a computational prediction set against the measurements, matching only on the same compound, model, endpoint, normalisation and conditions, and reports MAE, RMSE, bias and both correlations.'],
+  ['Produce a traceable report', 'Methods, metadata, quality findings, excluded records with reasons, the full transformation log, limitations and file checksums. Print it or save it as a PDF.'],
 ];
 const builds: [string, string][] = [
-  ['Spreadsheet cleanup tools', 'Load the files you already have, catch the mistakes and get back one clean list.'],
-  ['Dashboards and reports', 'Your numbers in one place, with a report you can print or send.'],
-  ['Customer and job trackers', 'See who called, what was quoted and what happens next.'],
+  ['Data cleanup and standardisation', 'Load the files you already have, catch the mistakes, convert the units and get back one clean dataset with the originals preserved.'],
+  ['Dashboards and reporting', 'Your numbers in one place, with a traceable report you can print, send or export.'],
+  ['Workflow automation', 'Save a processing run as a template and replay it on the next file, with approval checkpoints where they matter.'],
   ['AI assistants', 'Chat helpers that answer from your own information and hand off to a person.'],
 ];
 const live: [string, string, string, string][] = [
@@ -22,7 +22,7 @@ const live: [string, string, string, string][] = [
 ];
 const qa: [string, string][] = [
   ['What does custom software cost?', 'It depends on what it has to do, so we quote each project in writing before any work starts. The first conversation is free.'],
-  ['Is BioBridge AI finished?', 'No. This is an early demo with made-up data. It has no logins or saved projects yet, and it has not been validated for regulated or clinical work.'],
+  ['Is BioBridge AI finished?', 'No. This is an early build with synthetic data. It saves projects, templates and workflows in your own browser only, has no user accounts or shared storage, and has not been validated for regulated, GxP or clinical work. It makes no FDA, SOC 2, ISO or 21 CFR Part 11 compliance claim.'],
   ['Does the demo upload my file?', 'No. The file is read inside your browser and is not sent to us. Closing or refreshing the page clears it.'],
   ['Can you work with the software we already use?', 'Often, yes. If your current system can export a file or offers a connection, we can usually build around it. We check that first and tell you if it will not work.'],
 ];
@@ -44,19 +44,19 @@ const schema = {
         <p>We build tools that take over the slow parts: cleaning up files, checking for mistakes, tracking work and writing reports. Try one now, no signup.</p>
         <div class="cta"><a class="btn go" href={demo}>Open the live demo</a><a class="btn alt" href="/get-free-estimate/">Get a free estimate</a></div>
       </div>
-      <a class="shot" href={demo}><img src="/images/biobridge-compare.webp" width="1200" height="800" alt="BioBridge AI demo comparing predicted and measured lab results, with a scatter plot and a dose response chart" fetchpriority="high" /></a>
+      <a class="shot" href={demo}><img src="/images/biobridge-compare.webp" width="1200" height="800" alt="BioBridge AI evaluating predictions against laboratory measurements, showing error statistics, a predicted-against-observed plot and a residual plot" fetchpriority="high" /></a>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <h2>BioBridge AI: from messy lab data to a clear report</h2>
-      <p class="muted lead">Labs collect results from many instruments and people, and the files rarely match. BioBridge AI is a product we are developing to bring them together. The demo walks through the whole job in about three minutes.</p>
+      <h2>BioBridge AI: from messy laboratory data to a traceable report</h2>
+      <p class="muted lead">Labs collect results from many instruments and people, and the files rarely match. BioBridge AI is a product we are developing to bring them together, with every change approved by a researcher and traceable back to the source file. The demo walks through the whole job in about three minutes, and there is a guided walkthrough built into it.</p>
       <div class="sdg">
         <ol>{steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol>
-        <a class="shot" href={demo}><img src="/images/biobridge-clean.webp" width="1200" height="1000" loading="lazy" alt="BioBridge AI listing problems found in a lab file, each with buttons to approve or reject the fix" /></a>
+        <a class="shot" href={demo}><img src="/images/biobridge-clean.webp" width="1200" height="1000" loading="lazy" alt="BioBridge AI listing data quality findings in a laboratory dataset, each with buttons for the researcher to approve or reject" /></a>
       </div>
-      <p class="note" style="margin:2rem 0 1.5rem">Early demo. All sample data is made up, and the checks follow fixed rules, not an AI model.</p>
+      <p class="note" style="margin:2rem 0 1.5rem">Early demo. All sample data is synthetic, and the validation follows configurable rules rather than an AI model.</p>
       <a class="btn" href={demo}>Try it yourself</a>
     </div>
   </section>

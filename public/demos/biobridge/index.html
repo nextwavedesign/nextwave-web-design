@@ -1,164 +1,1070 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioBridge AI demo | NextWave</title>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioBridge AI | Scientific data platform demo</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="/favicon.svg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; connect-src 'none'">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#020617;--mut:#475569;--line:#dbe2ea;--soft:#f1f5f9;--teal:#0d9488;--deep:#0f766e;--red:#b42318;--amb:#92500a;--pred:#c2410c}
-*{box-sizing:border-box;min-width:0}body{margin:0;color:var(--ink);background:#fff;font:16px/1.55 'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif}
-.w{max-width:1200px;margin:auto;padding:0 20px}h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h3{font-size:18px}
-.mut{color:var(--mut)}.mono,td.n{font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}
-header{background:var(--ink);color:#fff}.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding-block:16px}
-.logo{font-weight:800;font-size:20px;flex:1 1 220px}.logo small{display:block;font-weight:400;font-size:13px;color:#a8b5c7}
-.score{flex:1 1 320px;max-width:440px}.score div:first-child{display:flex;justify-content:space-between;font-size:14px}.bar{height:10px;border-radius:5px;background:#1e293b;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#22d3ee;transition:width .4s}
-nav{display:flex;gap:4px;overflow-x:auto}nav button{flex:1 0 auto;background:none;border:0;color:#cbd5e1;padding:12px 14px;min-height:46px;font:600 15px inherit;font-family:inherit;border-radius:8px 8px 0 0;cursor:pointer}nav button[aria-selected=true]{background:#fff;color:var(--ink)}
-.note{background:#fff4d6;color:#5c3a00;font-size:14px;padding:8px 0}
-main.w{padding-block:36px 72px}.lead{max-width:66ch;margin-top:10px;color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}.b.p{background:var(--deep);border-color:var(--deep);color:#fff}.b:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
-.drop{border:2px dashed #94a3b8;border-radius:12px;padding:18px 20px;margin-top:22px}.drop.on{border-color:var(--teal);background:#ecfdf8}
-.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-weight:600;color:var(--mut);white-space:nowrap}th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
-.raw td{font-family:'JetBrains Mono',Consolas,monospace;white-space:nowrap}.critical{background:#fde4e1}.warning{background:#fff0c9}.info{background:#dff3fb}
-.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}label{font-size:14px;font-weight:600;display:block}select,input,textarea{width:100%;font:16px inherit;font-family:inherit;padding:9px 10px;min-height:44px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);margin-top:4px}
-.sec{margin-top:40px}.iss{display:grid;grid-template-columns:112px 1fr auto;gap:8px 18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}.iss.done{opacity:.72}.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;justify-self:start}.critical.tag{color:var(--red)}.warning.tag{color:var(--amb)}.info.tag{color:#075985}
-.iss .a{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.iss .mw{width:120px;margin:0}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px;border-block:1px solid var(--line);padding-block:18px}.kp b{display:block;font-size:30px;line-height:1.15}.kp span{font-size:14px;color:var(--mut)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;margin-top:32px}svg{display:block;width:100%;overflow:visible}svg text{font:13px 'Plus Jakarta Sans','Segoe UI',sans-serif;fill:#475569}
-.key{display:flex;gap:18px;font-size:14px;margin:8px 0}.key i{display:inline-block;width:20px;border-top:3px solid var(--teal);vertical-align:middle;margin-right:6px}.key i.q{border-top:3px dashed var(--pred)}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;max-width:260px;display:none;z-index:9;white-space:pre-line}
-#rep h3{margin-top:28px}#rep li{margin:4px 0}footer{border-top:1px solid var(--line);padding:20px 0;font-size:14px;color:var(--mut)}
-@media(max-width:700px){.iss{grid-template-columns:1fr}.iss .a{justify-content:flex-start}nav button{padding-inline:11px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{header,.note,footer,.np{display:none!important}main.w{padding:0}body{font-size:12px}h2{font-size:24px}.two{grid-template-columns:1fr 1fr}tr,svg,.kp{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style></head><body>
-<header><div class="w"><div class="top"><h1 class="logo">BioBridge AI<small>Product demo by <a href="/software-development/" style="color:inherit">NextWave Web Design</a></small></h1>
-<div class="score"><div><span>Rows ready for analysis</span><b id="sc"></b></div><div class="bar"><i id="sb"></i></div></div></div>
-<nav role="tablist" id="nav"></nav></div></header>
-<div class="note"><div class="w" id="note"></div></div>
-<main class="w" id="main"></main>
-<footer><div class="w">Files are read inside this browser and are not uploaded. Closing or refreshing the page clears your work. This is an early demo, not validated for regulated or clinical use.</div></footer>
-<div id="tip"></div>
-<script>{
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f1=x=>x==null||!isFinite(x)?'n/a':(Math.round(x*10)/10).toFixed(1).replace(/^-0\.0$/,'0.0'),sg=x=>(x>0?'+':'')+f1(x),fc=x=>String(+x.toPrecision(4)),pl=(n,w)=>n+' '+w+(n===1?'':'s');
-const F=[['sample','Sample ID'],['compound','Compound'],['organ','Organ or tissue'],['conc','Concentration'],['cu','Concentration unit'],['time','Exposure time'],['via','Cell viability (%)']];
-const RX=[['cu',/unit/i],['sample',/sample|specimen|well/i],['compound',/compound|cmpd|drug|molecule/i],['organ',/organ|tissue/i],['conc',/conc|dose/i],['time',/expos|time|duration|hours/i],['via',/viab|result|response|predict/i]];
-const MOL={pm:1e-6,nm:.001,um:1,mm:1000,m:1e6},MASS={'ng/ml':1,'ug/l':1,'ug/ml':1e3,'mg/l':1e3,'mg/ml':1e6},HR={h:1,hr:1,hrs:1,hour:1,hours:1,min:1/60,mins:1/60,minute:1/60,minutes:1/60,d:24,day:24,days:24,s:1/3600,sec:1/3600};
-const nu=u=>String(u||'').trim().toLowerCase().replace(/[μµ]/g,'u'),ck=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,''),med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2},mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+:root{--navy:#0b1f33;--navy2:#13304d;--ink:#0b1f33;--mut:#53687e;--line:#d7e0e8;--soft:#f1f5f9;--bg:#fff;--panel:#fff;--teal:#0d7a72;--teal2:#0f8f86;--cyan:#0e7490;--red:#a4262c;--redbg:#fdecea;--amb:#8a5a00;--ambbg:#fff6e0;--inf:#0b5c7a;--infbg:#e4f3f9;--ok:#1b6b3a;--okbg:#e6f4ea;--pred:#b3471b;--focus:#22d3ee}
+html[data-theme=dark]{--navy:#06121f;--navy2:#0f2740;--ink:#e8eef4;--mut:#9fb2c4;--line:#23384f;--soft:#102033;--bg:#0a1726;--panel:#0e1e30;--teal:#2bb3a3;--teal2:#35c7b6;--cyan:#38bdf8;--red:#ff8d85;--redbg:#3a1a1a;--amb:#f0b857;--ambbg:#3a2c10;--inf:#7fd1ec;--infbg:#0f2d3b;--ok:#73d99a;--okbg:#10301e;--pred:#ff9a63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p{margin:0}
+h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h3{font-size:16px;font-weight:700}h4{font-size:14px;font-weight:700}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.mono,td.n,th.n,.kpi b{font-family:'JetBrains Mono',Consolas,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* shell */
+.shell{display:grid;grid-template-columns:auto 1fr;min-height:100vh}
+aside{background:var(--navy);color:#cfe0ee;width:232px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:width .18s}
+body.narrow aside{width:60px}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand b{font-size:16px;color:#fff;font-weight:800;white-space:nowrap}
+.brand span{display:block;font-size:11px;color:#8fa6bd;font-weight:400}
+.logo{width:28px;height:28px;flex:none;border-radius:7px;background:linear-gradient(140deg,#0d9488,#22d3ee);display:grid;place-items:center;color:#04202b;font-weight:800;font-size:14px;font-family:'JetBrains Mono',monospace}
+body.narrow .brand b,body.narrow .navtxt,body.narrow .asf{display:none}
+nav{padding:10px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
+nav button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;color:#b9cde0;font:600 13.5px inherit;font-family:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left;min-height:40px}
+nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+nav button[aria-current=page]{background:var(--navy2);color:#fff;box-shadow:inset 2px 0 0 var(--focus)}
+nav .ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .cnt{margin-left:auto;font:700 11px 'JetBrains Mono',monospace;background:rgba(255,255,255,.14);padding:1px 6px;border-radius:9px}
+nav .cnt.hot{background:#b3332f;color:#fff}
+.navsec{font:700 10px inherit;letter-spacing:.12em;text-transform:uppercase;color:#6f88a1;padding:14px 10px 5px}
+body.narrow .navsec{font-size:0;padding:10px}body.narrow .navsec::after{content:"";display:block;height:1px;background:rgba(255,255,255,.12)}
+.asf{padding:10px 14px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:#8fa6bd}
+/* topbar */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:9px 18px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px inherit;font-family:inherit;cursor:pointer}
+.tbtn:hover{border-color:var(--teal)}
+.search{flex:1;min-width:150px;max-width:400px;position:relative}
+.search input{width:100%;min-height:38px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px inherit;font-family:inherit}
+.res{position:absolute;top:44px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px rgba(6,20,34,.22);max-height:330px;overflow:auto;z-index:30}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;font:14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.res button:hover{background:var(--soft)}.res small{display:block;color:var(--mut);font-size:12px}
+.pill{font:700 11px 'JetBrains Mono',monospace;padding:3px 9px;border-radius:20px;background:var(--infbg);color:var(--inf);white-space:nowrap}
+.synth{background:var(--ambbg);color:var(--amb);border-bottom:1px solid var(--line);padding:7px 18px;font-size:13px}
+main{padding:24px 18px 80px;max-width:1240px}
+.lead{max-width:70ch;color:var(--mut);margin-top:8px}
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.b:hover{border-color:var(--teal)}
+.b.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.b.p:hover{background:var(--teal2);border-color:var(--teal2)}
+.b.sm{min-height:34px;padding:5px 11px;font-size:13px}
+.b:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+/* cards + tables */
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px}
+.grid{display:grid;gap:16px;margin-top:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.kpi b{display:block;font-size:27px;line-height:1.2;font-weight:700}
+.kpi span{font-size:12.5px;color:var(--mut);display:block;margin-top:2px}
+.kpi em{font-style:normal;font-size:11px;color:var(--mut);display:block;margin-top:5px}
+.scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:700;color:var(--mut);background:var(--soft);white-space:nowrap;font-size:12px;letter-spacing:.03em;text-transform:uppercase;position:sticky;top:0}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-size:13px}
+.raw td{font-family:'JetBrains Mono',Consolas,monospace;white-space:nowrap;font-size:12.5px}
+.critical{background:var(--redbg)}.warning{background:var(--ambbg)}.info{background:var(--infbg)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tag.critical{color:var(--red)}.tag.warning{color:var(--amb)}.tag.info{color:var(--inf)}.tag.ok{color:var(--ok);background:var(--okbg)}
+.ctl{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--okbg);color:var(--ok)}
+/* issues */
+.iss{display:grid;grid-template-columns:118px 1fr auto;gap:10px 18px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
+.iss:last-child{border-bottom:0}
+.iss.done{opacity:.7}
+.iss .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.iss input.mw{width:118px;min-height:38px;margin:0}
+.iss code{font-size:12px;color:var(--mut);font-family:'JetBrains Mono',monospace}
+/* forms */
+label{font-size:13px;font-weight:600;display:block}
+select,input,textarea{width:100%;font:15px inherit;font-family:inherit;padding:8px 10px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--teal)}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:500;font-size:14px;margin:8px 0}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin-top:12px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px 16px;margin:14px 0 0}
+legend{font:700 11.5px inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 6px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.drop.on{border-color:var(--teal);background:var(--okbg)}
+.note{border-left:4px solid var(--amb);background:var(--ambbg);color:var(--amb);padding:11px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:16px}
+.note.i{border-color:var(--inf);background:var(--infbg);color:var(--inf)}
+.sec{margin-top:34px}
+/* charts */
+svg.ch{display:block;width:100%;overflow:visible}
+svg.ch text{font:12px 'Plus Jakarta Sans',sans-serif;fill:var(--mut)}
+.key{display:flex;gap:16px;font-size:12.5px;margin:6px 0 2px;flex-wrap:wrap;color:var(--mut)}
+.key i{display:inline-block;width:18px;border-top:3px solid var(--teal);vertical-align:middle;margin-right:5px}
+.key i.q{border-top:3px dashed var(--pred)}
+#tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;padding:7px 10px;border-radius:7px;max-width:270px;display:none;z-index:90;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* lineage */
+.lin{display:flex;gap:0;flex-wrap:wrap;margin-top:18px;align-items:stretch}
+.lin>div{flex:1 1 150px;border:1px solid var(--line);border-left-width:4px;border-left-color:var(--teal);border-radius:9px;padding:12px 14px;margin:0 16px 14px 0;position:relative;background:var(--panel)}
+.lin>div::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:17px}
+.lin>div:last-child{margin-right:0}.lin>div:last-child::after{content:""}
+.lin h4{font-size:13px}.lin p{font-size:12px;color:var(--mut);margin-top:4px}
+.lin .mono{font-size:11px;overflow-wrap:anywhere;display:block;margin-top:5px}
+/* tour */
+#tour{display:none}
+#tour.on{display:block}
+#tourbox{position:fixed;z-index:300;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 22px 50px rgba(6,20,34,.35);padding:16px 18px;max-width:330px}
+#tourbox h4{font-size:15px}#tourbox p{font-size:13.5px;color:var(--mut);margin-top:6px}
+#tourbox .row{margin-top:14px;gap:8px}
+#tourdim{position:fixed;inset:0;background:rgba(6,18,31,.52);z-index:101}
+.hl{position:relative;z-index:103;box-shadow:0 0 0 4px var(--focus);border-radius:10px}
+#rep h3{margin-top:26px}#rep h4{margin-top:16px}#rep ul{margin:6px 0;padding-left:20px}#rep li{margin:3px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:16px 18px;font-size:12.5px;color:var(--mut)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:60;transform:translateX(-100%);transition:transform .2s;width:232px}body.navopen aside{transform:none}body.narrow aside{width:232px}body.narrow .brand b,body.narrow .navtxt,body.narrow .asf{display:block}.iss{grid-template-columns:1fr}.iss .acts{justify-content:flex-start}main{padding:18px 14px 70px}}
+@media print{aside,.top,.synth,footer,.np,#tour{display:none!important}main{padding:0;max-width:none}body{font-size:11.5px}h2{font-size:21px}.card,tr,svg,.kpi{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div class="shell">
+<aside id="side"><div class="brand"><span class="logo" aria-hidden="true">BB</span><b>BioBridge AI<span>NextWave Web Design</span></b></div>
+<nav id="nav" aria-label="Main"></nav>
+<div class="asf">Browser-local processing. Demo build.</div></aside>
+<div>
+<div class="top">
+<button class="tbtn np" id="navbtn" aria-label="Toggle navigation"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="search np"><input id="q" type="search" placeholder="Search datasets, issues, compounds, projects" aria-label="Global search" autocomplete="off"><div class="res" id="qres" hidden></div></div>
+<span class="pill" id="proj">No project</span>
+<button class="tbtn np" id="tourbtn">Guided demo</button>
+<button class="tbtn np" id="theme" aria-label="Switch colour mode">Dark</button>
+</div>
+<div class="synth" id="synth"></div>
+<main id="main"><p class="mut">Loading…</p></main>
+<footer>Files are processed in your browser and are not uploaded. Research software for evaluation only: not validated for regulated, GxP or clinical use, and it makes no FDA, SOC 2, ISO or 21 CFR Part 11 compliance claim.</footer>
+</div></div>
+<div id="tip" role="status"></div>
+<div id="tour"><div id="tourdim"></div><div id="tourbox" role="dialog" aria-modal="true" aria-labelledby="tourh"><h4 id="tourh"></h4><p id="tourp"></p><div class="row"><button class="b p sm" id="tnext">Next</button><button class="b sm" id="tback">Back</button><button class="b sm" id="tend">End demo</button><span class="mut sm" id="tstep"></span></div></div></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f1=x=>x==null||!isFinite(x)?'n/a':(Math.round(x*10)/10).toFixed(1).replace(/^-0\.0$/,'0.0');
+const f2=x=>x==null||!isFinite(x)?'n/a':(Math.round(x*100)/100).toFixed(2).replace(/^-0\.00$/,'0.00');
+const sg=x=>x==null||!isFinite(x)?'n/a':(x>0?'+':'')+f1(x);
+const fc=x=>String(+(+x).toPrecision(4));
+const pl=(n,w,p)=>n+' '+(n===1?w:(p||w+'s'));
+const nu=u=>String(u||'').trim().toLowerCase().replace(/[\u03bc\u00b5]/g,'u');
+const ck=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const med=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const sdev=a=>{if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const pear=(x,y)=>{if(x.length<3)return null;const a=mean(x),b=mean(y);let sxy=0,sxx=0,syy=0;for(let i=0;i<x.length;i++){const u=x[i]-a,v=y[i]-b;sxy+=u*v;sxx+=u*u;syy+=v*v}return sxx&&syy?sxy/Math.sqrt(sxx*syy):null};
+const rank=a=>{const idx=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),r=[];let i=0;while(i<idx.length){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const av=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=av;i=j+1}return r};
+const spear=(x,y)=>x.length<3?null:pear(rank(x),rank(y));
+const now=()=>new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+const today=()=>new Date().toLocaleDateString(undefined,{dateStyle:'long'});
 const num=s=>{const m=String(s??'').trim().replace(/(\d),(?=\d{3}\b)/g,'$1').match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*(.*)$/i);return m?{n:+m[1],u:m[2]}:null};
-let D,P,tab=0,all=false,sel='';
+const store={get(k,d){try{const v=localStorage.getItem('bb.'+k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem('bb.'+k,JSON.stringify(v));return true}catch(e){return false}},
+del(k){try{localStorage.removeItem('bb.'+k)}catch(e){}}};
 
-/* ---- file reading ---- */
-function csv(t){t=t.replace(/^\uFEFF/,'');const h=t.split(/\r?\n/,1)[0],d=[',','\t',';'].map(c=>[h.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1];const R=[];let r=[],c='',q=false;
-for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"'&&!c)q=true;else if(x===d){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}
+/* ---------- scientific field dictionary ---------- */
+const FIELDS=[
+ {k:'study',l:'Study ID',g:'Study identification',rx:/\bstudy\b/i},
+ {k:'exp',l:'Experiment ID',g:'Study identification',rx:/experiment|\bexpt\b/i},
+ {k:'sample',l:'Sample ID',g:'Study identification',rx:/sample|specimen|\bwell\b/i},
+ {k:'batch',l:'Batch ID',g:'Study identification',rx:/batch|\blot\b/i},
+ {k:'chip',l:'Chip ID',g:'Study identification',rx:/\bchip\b|device/i},
+ {k:'cid',l:'Compound ID',g:'Compound',rx:/(compound|cmpd|drug)[\s_-]*(id|code)/i},
+ {k:'compound',l:'Compound name',g:'Compound',rx:/compound|cmpd|drug|molecule|test article/i,core:1},
+ {k:'mw',l:'Molecular weight (g/mol)',g:'Compound',rx:/mol(ecular)?[\s_-]*(weight|wt|mass)|\bmw\b/i},
+ {k:'organ',l:'Organ / tissue model',g:'Biological model',rx:/organ|tissue/i},
+ {k:'cellsrc',l:'Cell source',g:'Biological model',rx:/cell[\s_-]*source|primary|ipsc/i},
+ {k:'cellline',l:'Cell line',g:'Biological model',rx:/cell[\s_-]*line/i},
+ {k:'donor',l:'Donor ID',g:'Biological model',rx:/donor/i},
+ {k:'assay',l:'Assay type',g:'Assay',rx:/assay(?![\s_-]*endpoint)/i},
+ {k:'endpoint',l:'Assay endpoint',g:'Assay',rx:/endpoint|readout/i},
+ {k:'rep',l:'Replicate ID',g:'Replicates and controls',rx:/replicate[\s_-]*(id|no|num|n)\b|\brep[\s_-]*(id|no|num)\b/i},
+ {k:'reptype',l:'Replicate type',g:'Replicates and controls',rx:/replicate[\s_-]*type|rep[\s_-]*type/i},
+ {k:'ctrl',l:'Control type',g:'Replicates and controls',rx:/control/i},
+ {k:'conc',l:'Compound concentration',g:'Exposure',rx:/conc|dose/i,core:1},
+ {k:'cu',l:'Concentration unit',g:'Exposure',rx:/(conc|dose)[\s_-]*unit|^unit/i},
+ {k:'time',l:'Exposure duration',g:'Exposure',rx:/expos|duration|incubat|\btime\b|hours/i},
+ {k:'via',l:'Cell viability (%)',g:'Measurement',rx:/viab|survival|response|result|value/i,core:1},
+ {k:'biomarker',l:'Biomarker measurement',g:'Measurement',rx:/biomarker|\bldh\b|albumin|urea|\batp\b|marker/i},
+ {k:'method',l:'Measurement method',g:'Measurement',rx:/(measure|detection)[\s_-]*method|instrument|platform/i},
+ {k:'norm',l:'Normalization method',g:'Measurement',rx:/normali/i},
+ {k:'notes',l:'Researcher notes',g:'Notes',rx:/note|comment|observation/i},
+];
+const FKEY=Object.fromEntries(FIELDS.map(f=>[f.k,f]));
+const DETECT=['cu','cid','mw','reptype','rep','cellline','cellsrc','donor','chip','batch','study','exp','sample','endpoint','assay','ctrl','norm','method','biomarker','compound','conc','time','via','organ','notes'];
+const lab=k=>FKEY[k].l;
+/* conversion tables */
+const MOL={pm:1e-6,nm:.001,um:1,mm:1e3,m:1e6},MASS={'ng/ml':1,'ug/l':1,'ug/ml':1e3,'mg/l':1e3,'mg/ml':1e6,'g/l':1e6},
+HR={s:1/3600,sec:1/3600,secs:1/3600,second:1/3600,seconds:1/3600,min:1/60,mins:1/60,minute:1/60,minutes:1/60,h:1,hr:1,hrs:1,hour:1,hours:1,d:24,day:24,days:24,wk:168,week:168,weeks:168};
+const CTRLWORDS=[['vehicle','Vehicle control'],['negative','Negative control'],['untreated','Untreated control'],
+ ['positive','Positive control'],['baseline','Baseline measurement'],['blank','Negative control'],['ctrl',''],['control','']];
+/* only recognised control wording marks a record as a control; anything else is treated as a treatment */
+const ctrlOf=v=>{const s=nu(v);if(!s)return '';
+ if(/^(treatment|treated|test|sample|exposed|dosed|none|no|na|n\/a|-|0|false)$/.test(s))return '';
+ for(const[w,l]of CTRLWORDS)if(s.includes(w))return l||('Control ('+String(v).trim()+')');return ''};
+const repOf=v=>{const s=nu(v);if(!s)return '';if(s.startsWith('tech'))return 'technical';if(s.startsWith('bio'))return 'biological';return s};
+
+/* ---------- validation settings (configurable per laboratory / assay) ---------- */
+const VCDEF={viaMax:200,viaMin:-20,minRep:3,outK:3,outMin:15,needCtrl:true,strictNorm:true,strictRep:true,dupSample:true};
+let VC={...VCDEF,...store.get('vc',{})};
+const saveVC=()=>store.set('vc',VC);
+
+/* ---------- file ingestion (browser-local, untrusted input) ---------- */
+function csvParse(t){t=t.replace(/^\uFEFF/,'');const h=t.split(/\r?\n/,1)[0],d=[',','\t',';','|'].map(c=>[h.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1];
+const R=[];let r=[],c='',q=false;
+for(let i=0;i<t.length;i++){const x=t[i];
+ if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+ else if(x==='"'&&!c)q=true;
+ else if(x===d){r.push(c);c=''}
+ else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}
+ else c+=x}
 if(c||r.length){r.push(c);R.push(r)}return R}
-async function xlsx(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('This is not a readable .xlsx file.');
-const Z={};let p=v.getUint32(e+16,true);for(let k=v.getUint16(e+10,true);k--;){const a=v.getUint16(p+28,true),nm=td.decode(u.subarray(p+46,p+46+a));Z[nm]=[v.getUint16(p+10,true),v.getUint32(p+20,true),v.getUint32(p+42,true)];p+=46+a+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
-const get=async n=>{if(!Z[n])return null;const[m,s,o]=Z[n],st=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),b=u.slice(st,st+s);const t=m?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(b);return new DOMParser().parseFromString(t,'text/xml')};
-const T=(x,n)=>[...x.getElementsByTagNameNS('*',n)],ss=await get('xl/sharedStrings.xml'),S=ss?T(ss,'si').map(x=>T(x,'t').map(t=>t.textContent).join('')):[];
-const wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels');let path='xl/worksheets/sheet1.xml';if(wb&&rel){const s=T(wb,'sheet')[0],id=[...s.attributes].find(a=>a.localName==='id'&&a.prefix)?.value,r=T(rel,'Relationship').find(x=>x.getAttribute('Id')===id)?.getAttribute('Target');if(r)path=r[0]==='/'?r.slice(1):'xl/'+r}
-const sh=await get(path);if(!sh)throw Error('No worksheet found in this file.');return T(sh,'row').map(r=>{const o=[];T(r,'c').forEach((c,i)=>{const l=(c.getAttribute('r')||'').replace(/\d/g,''),j=l?[...l].reduce((a,x)=>a*26+x.charCodeAt(0)-64,0)-1:i,t=c.getAttribute('t'),w=T(c,'v')[0]?.textContent??'';o[j]=t==='s'?S[+w]:t==='inlineStr'?T(c,'t').map(x=>x.textContent).join(''):w});return Array.from(o,x=>x??'')})}
-async function table(name,buf){let R;if(/\.xlsx$/i.test(name))R=await xlsx(buf);else{const t=new TextDecoder().decode(buf);if(/\.json$/i.test(name)){let j=JSON.parse(t);if(!Array.isArray(j))j=Object.values(j).find(Array.isArray);if(!j?.length)throw Error('The JSON file needs a list of records.');const h=[...new Set(j.flatMap(o=>Object.keys(o)))];R=[h,...j.map(o=>h.map(k=>o[k]??''))]}else R=csv(t)}
-R=R.filter(r=>r.some(c=>String(c).trim()));if(R.length<2)throw Error('This file has no data rows.');const head=R[0].map((h,i)=>String(h).trim()||'Column '+(i+1)),rows=R.slice(1).map(r=>head.map((_,i)=>String(r[i]??'')));
-const map={},used=new Set;for(const[k,x]of RX){const i=head.findIndex((h,i)=>!used.has(i)&&x.test(h));map[k]=i;if(i>=0)used.add(i)}
-let hash='not available';try{hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{}
-return{name,head,rows,map,hash,dec:{},log:[],mw:{},sample:false}}
 
-/* ---- checks and standardization ---- */
-const hu=h=>(h.match(/\(([^)]+)\)/)||h.match(/_(h|hr|min|um|nm|mm)$/i)||[])[1]||'';
-function analyze(d){const I=new Map,cell=(r,k)=>d.map[k]>=0?r[d.map[k]].trim():'';
-const add=(id,i,o)=>{if(!I.has(id))I.set(id,{id,rows:[],...o});I.get(id).rows.push(i)};
-const seen={},names={};d.rows.forEach(r=>{const c=cell(r,'compound');if(c){const g=names[ck(c)]??={};g[c]=(g[c]||0)+1}});
-const Q=d.rows.map((r,i)=>{const q={i,sample:cell(r,'sample'),organ:cell(r,'organ')};const gate=(id,yes,no)=>{const x=d.dec[id];if(!x)q.wait=true;(x==='no'?no:yes)()};
-const key=F.map(([k])=>cell(r,k).toLowerCase()).join('|');if(key in seen){const id='dup'+i,s=d.map.sample>=0;add(id,i,{f:'sample',sev:'warning',title:'Duplicate row',text:`Row ${i+2} repeats row ${seen[key]+2} exactly.`,yes:'Exclude copy',no:'Keep both',routine:s});if(!d.dec[id]){q.wait=true;q.dupe=true}else if(d.dec[id]==='yes')q.gone=true}else seen[key]=i;
-const c=cell(r,'compound');if(!c){add('nocomp',i,{f:'compound',sev:'critical',title:'Missing compound name',text:'These rows cannot be matched to anything, so they stay out of the analysis.'});q.out=true}
-else{const best=Object.entries(names[ck(c)]).sort((a,b)=>b[1]-a[1])[0][0];q.compound=c;if(best!==c){const id='name'+c;add(id,i,{f:'compound',sev:'warning',title:'Compound name written differently',text:`"${c}" looks like "${best}".`,yes:`Change to ${best}`,no:'Keep as is',routine:true});gate(id,()=>q.compound=best,()=>{})}}
-const x=num(cell(r,'conc'));if(!x){add('noconc',i,{f:'conc',sev:'critical',title:'Concentration missing or not a number',text:'Left out of the analysis. BioBridge never fills in a value.'});q.out=true}
-else{const raw=x.u||cell(r,'cu')||hu(d.head[d.map.conc]||''),u=nu(raw);if(!u){add('noconcu',i,{f:'conc',sev:'critical',title:'Concentration has no unit',text:'The file does not say what unit these are in.',yes:'Treat as µM',no:'Leave out'});gate('noconcu',()=>q.c=x.n,()=>q.out=true)}
-else if(u==='um')q.c=x.n;else if(MOL[u]){const id='conc'+u;add(id,i,{f:'conc',sev:'warning',title:`Concentration in ${raw}, not µM`,text:`Multiply by ${MOL[u]} to convert. Example: ${x.n} ${raw} becomes ${fc(x.n*MOL[u])} µM.`,yes:'Convert to µM',no:'Leave out',routine:true});gate(id,()=>q.c=x.n*MOL[u],()=>q.out=true)}
-else if(MASS[u]){const k=ck(c),id='mass'+u+k,w=d.mw[k];add(id,i,{f:'conc',sev:'critical',mw:k,ok:w>0,title:`${c} is in ${raw}, which needs its molecular weight`,text:w>0?`${raw} ${MASS[u]===1?'':'× '+MASS[u]+' '}÷ ${w} g/mol. Example: ${x.n} ${raw} becomes ${fc(x.n*MASS[u]/w)} µM.`:'Mass cannot be turned into µM without it. Enter the weight in g/mol.',yes:'Convert to µM',no:'Leave out',routine:true});if(w>0)gate(id,()=>q.c=x.n*MASS[u]/w,()=>q.out=true);else q.out=true}
-else{add('cx'+u,i,{f:'conc',sev:'critical',title:`Unknown concentration unit "${raw}"`,text:'Left out of the analysis.'});q.out=true}}
-if(d.map.time>=0){const t=num(cell(r,'time'));if(!t){add('notime',i,{f:'time',sev:'critical',title:'Exposure time missing or not a number',text:'Left out of the analysis.'});q.out=true}else{const raw=t.u||hu(d.head[d.map.time]),u=nu(raw);if(!u){add('notimeu',i,{f:'time',sev:'critical',title:'Exposure time has no unit',text:'The file does not say whether these are hours or something else.',yes:'Treat as hours',no:'Leave out'});gate('notimeu',()=>q.t=t.n,()=>q.out=true)}
-else if(HR[u]===1)q.t=t.n;else if(HR[u]){const id='time'+u;add(id,i,{f:'time',sev:'warning',title:`Exposure time in "${raw}", not hours`,text:`Example: ${t.n} ${raw} becomes ${fc(t.n*HR[u])} h.`,yes:'Convert to hours',no:'Leave out',routine:true});gate(id,()=>q.t=t.n*HR[u],()=>q.out=true)}else{add('tx'+u,i,{f:'time',sev:'critical',title:`Unknown time unit "${raw}"`,text:'Left out of the analysis.'});q.out=true}}}
-const v=num(cell(r,'via'));if(!v||(v.u&&v.u!=='%')){add('miss',i,{f:'via',sev:'critical',title:'No usable result',text:'The measurement is blank or is not a number. Left out of the analysis. BioBridge never fills in a value.'});q.out=true}else q.v=v.n;return q});
-const nv=Q.filter(q=>q.v!=null);if(nv.length>3&&nv.every(q=>q.v>=0&&q.v<=1.5)){nv.forEach(q=>{add('frac',q.i,{f:'via',sev:'warning',title:'Viability looks like a fraction, not a percent',text:'Every value is between 0 and 1.5. Example: 0.85 becomes 85%.',yes:'Multiply by 100',no:'Keep as is'});if(!d.dec.frac)q.wait=true;if(d.dec.frac!=='no')q.v*=100})}
-const G={};Q.forEach(q=>{if(q.v==null)return;if(q.v<0||q.v>150){const id='range'+q.i;add(id,q.i,{f:'via',sev:'critical',title:`Viability of ${fc(q.v)}% is outside 0 to 150%`,text:`Row ${q.i+2}. Possibly a missing decimal point. Check the original record.`,yes:'Leave out',no:'Keep as is'});if(!d.dec[id])q.wait=true;if(d.dec[id]!=='no'){q.odd=true;if(d.dec[id])q.out=true}}
-if(!q.odd&&!q.gone&&!q.dupe&&q.c!=null)(G[gk(q)]??=[]).push(q)});
-Object.values(G).forEach(g=>{if(g.length<3)return;const m=med(g.map(q=>q.v)),k=3*1.4826*med(g.map(q=>Math.abs(q.v-m)));g.forEach(q=>{if(Math.abs(q.v-m)>Math.max(15,k)){const id='out'+q.i;add(id,q.i,{f:'via',sev:'info',title:'Replicate far from the others',text:`Row ${q.i+2}: ${fc(q.v)}% against a typical ${f1(m)}% for ${q.compound} at ${fc(q.c)} µM. Could be an error or a real effect.`,yes:'Leave out',no:'Keep it'});if(!d.dec[id])q.wait=true;else if(d.dec[id]==='yes')q.out=true}})});
-const live=Q.filter(q=>!q.gone),ready=live.filter(q=>!q.wait&&!q.out);return{I:[...I.values()].sort((a,b)=>'cwi'.indexOf(a.sev[0])-'cwi'.indexOf(b.sev[0])),Q,live,ready}}
-function gk(q,o=true,t=true){return[ck(q.compound||''),o?q.organ.toLowerCase():'',+(+q.c).toPrecision(4),t&&q.t!=null?+(+q.t).toPrecision(4):''].join('|')}
-function groups(rs,o,t){const G={};rs.forEach(q=>(G[gk(q,o,t)]??={compound:q.compound,organ:q.organ,c:q.c,t:q.t,v:[]}).v.push(q.v));return G}
-function compare(A){if(!P)return null;const o=D.map.organ>=0&&P.map.organ>=0,t=D.map.time>=0&&P.map.time>=0,d={...P,mw:D.mw,dec:{}};analyze(d).I.forEach(i=>{if(i.yes)d.dec[i.id]=/^(out|range|dup)/.test(i.id)?'no':'yes'});
-const B=analyze(d),M=groups(A.ready,o,t),R=groups(B.ready,o,t),rows=[],lost=[];for(const k in R)M[k]?rows.push({...M[k],k,m:mean(M[k].v),s:sd(M[k].v),n:M[k].v.length,p:mean(R[k].v)}):lost.push(R[k]);
-rows.forEach(r=>r.e=r.p-r.m);rows.sort((a,b)=>Math.abs(b.e)-Math.abs(a.e));const e=rows.map(r=>r.e),z={rows,lost,extra:Object.keys(M).filter(k=>!R[k]).length,o,t};if(e.length){z.mae=mean(e.map(Math.abs));z.rmse=Math.sqrt(mean(e.map(x=>x*x)));z.bias=mean(e);if(e.length>2){const a=mean(rows.map(r=>r.m)),b=mean(rows.map(r=>r.p)),c=(f,g)=>rows.reduce((s,r)=>s+f(r)*g(r),0),x=r=>r.m-a,y=r=>r.p-b;z.r=c(x,y)/Math.sqrt(c(x,x)*c(y,y))}}return z}
+async function xlsxParse(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();
+let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+if(e<0)throw Error('This is not a readable .xlsx workbook.');
+const Z={};let p=v.getUint32(e+16,true);
+for(let k=v.getUint16(e+10,true);k--;){const a=v.getUint16(p+28,true);Z[td.decode(u.subarray(p+46,p+46+a))]=[v.getUint16(p+10,true),v.getUint32(p+20,true),v.getUint32(p+42,true)];p+=46+a+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+const get=async n=>{if(!Z[n])return null;const[m,s,o]=Z[n],st=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),b=u.slice(st,st+s);
+ const t=m?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(b);
+ return new DOMParser().parseFromString(t,'text/xml')};
+const T=(x,n)=>[...x.getElementsByTagNameNS('*',n)];
+const ss=await get('xl/sharedStrings.xml'),S=ss?T(ss,'si').map(x=>T(x,'t').map(t=>t.textContent).join('')):[];
+const wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels');
+let path='xl/worksheets/sheet1.xml';
+if(wb&&rel){const s=T(wb,'sheet')[0],id=[...s.attributes].find(a=>a.localName==='id'&&a.prefix)?.value,
+ r=T(rel,'Relationship').find(x=>x.getAttribute('Id')===id)?.getAttribute('Target');if(r)path=r[0]==='/'?r.slice(1):'xl/'+r}
+const sh=await get(path);if(!sh)throw Error('No worksheet found in this workbook.');
+return T(sh,'row').map(r=>{const o=[];T(r,'c').forEach((c,i)=>{const L=(c.getAttribute('r')||'').replace(/\d/g,''),
+ j=L?[...L].reduce((a,x)=>a*26+x.charCodeAt(0)-64,0)-1:i,t=c.getAttribute('t'),w=T(c,'v')[0]?.textContent??'';
+ o[j]=t==='s'?S[+w]:t==='inlineStr'?T(c,'t').map(x=>x.textContent).join(''):w});
+ return Array.from(o,x=>x??'')})}
 
-/* ---- charts ---- */
-const lab=r=>`${r.compound}${r.organ?', '+r.organ:''}, ${fc(r.c)} µM${r.t!=null?', '+fc(r.t)+' h':''}`;
-function scatter(el,C){const W=el.clientWidth||480,H=Math.min(W,380),L=46,B=44,T=10,mx=Math.max(110,...C.rows.flatMap(r=>[r.m,r.p])),X=v=>L+v/mx*(W-L-12),Y=v=>H-B-v/mx*(H-B-T);let s='';for(let v=0;v<=100;v+=25)s+=`<line x1="${L}" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text><text x="${X(v)}" y="${H-B+20}" text-anchor="middle">${v}</text>`;
-s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="#64748b" stroke-dasharray="4 4"/><text x="${X(3)}" y="${Y(90)}">predicted too high</text><text x="${X(76)}" y="${Y(58)}">predicted too low</text><text x="${(L+W)/2}" y="${H-4}" text-anchor="middle">Measured viability (%)</text>`;
-C.rows.forEach((r,i)=>{s+=`<circle cx="${X(r.m)}" cy="${Y(r.p)}" r="6" fill="${i?'#0d9488':'#c2410c'}" stroke="#fff" stroke-width="2"/><circle cx="${X(r.m)}" cy="${Y(r.p)}" r="14" fill="transparent" data-t="${esc(lab(r)+`\nPredicted ${f1(r.p)}%, measured ${f1(r.m)}%`)}"/>`});el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s}
-function dose(el,C,g){const R=C.rows.filter(r=>r.compound+'|'+r.organ+'|'+(r.t??'')===g).sort((a,b)=>a.c-b.c);if(!R.length)return;const W=el.clientWidth||480,H=Math.min(W,380),L=46,B=44,T=10,mx=Math.max(110,...R.flatMap(r=>[r.m+(r.s||0),r.p])),l=R.map(r=>Math.log10(Math.max(r.c,1e-9))),a=Math.min(...l),b=Math.max(...l),X=i=>a===b?(L+W)/2:L+24+(l[i]-a)/(b-a)*(W-L-60),Y=v=>H-B-v/mx*(H-B-T);let s='';for(let v=0;v<=100;v+=25)s+=`<line x1="${L}" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
-const line=(k,c,d)=>`<path d="${R.map((r,i)=>(i?'L':'M')+X(i)+' '+Y(r[k])).join('')}" fill="none" stroke="${c}" stroke-width="2.5" ${d?'stroke-dasharray="7 5"':''}/>`;s+=line('p','#c2410c',1)+line('m','#0d9488');
-R.forEach((r,i)=>{if(r.s)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(r.m-r.s)}" y2="${Y(r.m+r.s)}" stroke="#0d9488" stroke-width="2"/>`;s+=`<rect x="${X(i)-5}" y="${Y(r.p)-5}" width="10" height="10" fill="#c2410c" stroke="#fff" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(r.m)}" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/><text x="${X(i)}" y="${H-B+20}" text-anchor="middle">${fc(r.c)}</text><rect x="${X(i)-18}" y="${T}" width="36" height="${H-B-T}" fill="transparent" data-t="${esc(`${fc(r.c)} µM\nMeasured ${f1(r.m)}% (${pl(r.n,'replicate')}${r.s!=null?', SD '+f1(r.s):''})\nPredicted ${f1(r.p)}%`)}"/>`});
-el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s+`<text x="${(L+W)/2}" y="${H-4}" text-anchor="middle">Concentration (µM, log scale)</text>`}
+async function readTable(name,buf){let R;
+if(/\.xlsx$/i.test(name))R=await xlsxParse(buf);
+else{const t=new TextDecoder().decode(buf);
+ if(/\.json$/i.test(name)){let j=JSON.parse(t);if(!Array.isArray(j))j=Object.values(j).find(Array.isArray);
+  if(!j||!j.length)throw Error('The JSON file needs an array of records.');
+  const h=[...new Set(j.flatMap(o=>Object.keys(o)))];R=[h,...j.map(o=>h.map(k=>o[k]??''))]}
+ else R=csvParse(t)}
+R=R.filter(r=>r.some(c=>String(c).trim()!==''));
+if(R.length<2)throw Error('No data rows were found in this file.');
+const head=R[0].map((h,i)=>String(h).trim()||'Column '+(i+1));
+const rows=R.slice(1).map(r=>head.map((_,i)=>String(r[i]??'')));
+let hash='unavailable in this browser';
+try{hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}
+return{name,head,rows,map:autoMap(head),hash,bytes:buf.byteLength,at:now(),dec:{},log:[],mw:{},obs:'',ver:1,sample:false}}
 
-/* ---- screens ---- */
-const find=C=>!C?.rows.length?'No matching conditions yet':`Predictions miss by ${f1(C.mae)} points on average`;
-const say=C=>{const r=C.rows[0];return `The largest gap is ${lab(r)}: predicted ${f1(r.p)}% viability, measured ${f1(r.m)}%.`};
-const stats=C=>`<div class="kp"><div><b>${C.rows.length}</b><span>matched conditions</span></div><div><b>${f1(C.mae)}</b><span>mean absolute error, points</span></div><div><b>${f1(C.rmse)}</b><span>root mean squared error</span></div><div><b>${sg(C.bias)}</b><span>average bias, predicted minus measured</span></div><div><b>${C.r==null||!isFinite(C.r)?'n/a':C.r.toFixed(2)}</b><span>correlation (Pearson r)</span></div></div>`;
-const ctab=C=>`<div class="scroll"><table><thead><tr><th>Condition</th><th class="n">Replicates</th><th class="n">Measured mean ± SD</th><th class="n">Predicted</th><th class="n">Error</th></tr></thead><tbody>${C.rows.map(r=>`<tr><td>${esc(lab(r))}</td><td class="n">${r.n}</td><td class="n">${f1(r.m)}${r.s!=null?' ± '+f1(r.s):''}</td><td class="n">${f1(r.p)}</td><td class="n ${Math.abs(r.e)>=15?'critical':''}">${sg(r.e)}</td></tr>`).join('')}</tbody></table></div>`;
-const charts=C=>{const g=[...new Set(C.rows.map(r=>r.compound+'|'+r.organ+'|'+(r.t??'')))];if(!g.includes(sel))sel=g[0];return `<div class="two"><div><h3>Predicted against measured</h3><p class="mut" style="font-size:14px">Dots on the dashed line are perfect predictions. The orange dot is the largest gap.</p><svg id="s1" role="img" aria-label="Scatter plot of predicted and measured viability. Values are in the table below."></svg></div><div><label for="pick">Dose response</label><select id="pick">${g.map(k=>{const[a,b,c]=k.split('|');return `<option value="${esc(k)}" ${k===sel?'selected':''}>${esc(a)}${b?', '+esc(b):''}${c?', '+fc(+c)+' h':''}</option>`}).join('')}</select><div class="key"><span><i></i>Measured, with SD</span><span><i class="q"></i>Predicted</span></div><svg id="s2" role="img" aria-label="Dose response line chart. Values are in the table below."></svg></div></div>`};
-const V=[
-A=>{const mark={};A.I.forEach(i=>i.rows.forEach(r=>{const k=r+'|'+D.map[i.f];mark[k]??=i}));const n=all?Math.min(D.rows.length,500):Math.min(12,D.rows.length),open=A.I.length;
-return `<h2>${open?`${pl(open,'problem')} found in ${pl(D.rows.length,'row')}`:`No problems found in ${pl(D.rows.length,'row')}`}</h2><p class="lead">This is the file exactly as it arrived. Shaded cells need attention. Point at one to see why.</p>
-<div class="scroll raw"><table><thead><tr><th>Row</th>${D.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${D.rows.slice(0,n).map((r,i)=>`<tr><td>${i+2}</td>${r.map((c,j)=>{const m=mark[i+'|'+j];return `<td ${m?`class="${m.sev}" data-t="${esc(m.title)}"`:''}>${esc(c)||(m?'(blank)':'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
-<div class="row"><button class="b p" data-a="go1">Review the problems</button>${D.rows.length>12?`<button class="b" data-a="all">${all?'Show fewer rows':'Show all rows'}</button>`:''}</div>
-<div class="sec"><h3>How the columns were understood</h3><p class="mut">Change any that are wrong.</p><div class="maps">${F.map(([k,l])=>`<label>${l}<select data-map="${k}" id="m-${k}"><option value="-1">Not in this file</option>${D.head.map((h,i)=>`<option value="${i}" ${D.map[k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div></div>
-<div class="sec"><h3>Try your own file</h3><div class="drop" id="drop"><p>Drop a lab results file here, or choose one. Works with CSV, TSV, Excel (.xlsx) and JSON.</p><div class="row"><label class="b" for="fd">Choose lab results</label><input id="fd" type="file" accept=".csv,.tsv,.txt,.xlsx,.json" hidden><button class="b" data-a="dl1">Download sample lab file</button><button class="b" data-a="dl2">Download sample predictions</button>${D.sample?'':'<button class="b" data-a="reset">Go back to the sample</button>'}</div></div></div>`},
-A=>{const o=A.I.filter(i=>i.yes&&!D.dec[i.id]),dn=A.I.filter(i=>D.dec[i.id]),fx=A.I.filter(i=>!i.yes),rt=o.filter(i=>i.routine&&(!i.mw||i.ok));
-const it=i=>`<div class="iss ${D.dec[i.id]?'done':''}"><span class="tag ${i.sev}">${{critical:'Critical',warning:'Warning',info:'Review'}[i.sev]}</span><div><b>${esc(i.title)}</b><div class="mut">${esc(i.text)}</div><div class="mono mut">${pl(i.rows.length,'row')}: ${i.rows.slice(0,8).map(r=>r+2).join(', ')}${i.rows.length>8?'…':''}</div></div><div class="a">${D.dec[i.id]?`<span class="mut" style="align-self:center">${esc(D.dec[i.id]==='yes'?i.yes:i.no)}</span><button class="b" data-u="${esc(i.id)}">Undo</button>`:i.yes?`${i.mw?`<input class="mw" type="number" min="0" step="any" id="mw-${esc(i.mw)}" data-mw="${esc(i.mw)}" value="${D.mw[i.mw]||''}" placeholder="g/mol" aria-label="Molecular weight in g/mol">`:''}<button class="b p" data-y="${esc(i.id)}" ${i.mw&&!i.ok?'disabled':''}>${esc(i.yes)}</button><button class="b" data-n="${esc(i.id)}">${esc(i.no)}</button>`:'<span class="mut">Left out automatically</span>'}</div></div>`;
-return `<h2>${o.length?`${pl(o.length,'decision')} for you to make`:'Every decision is made'}</h2><p class="lead">Nothing changes until a person approves it. The original file is never edited, and every decision can be undone.</p><div class="row">${rt.length?`<button class="b p" data-a="rt">Approve ${pl(rt.length,'routine fix').replace('fixs','fixes')}</button><span class="mut">Names, units and exact copies only. Unusual results still need your judgment.</span>`:`<button class="b p" data-a="go2">Compare with predictions</button>`}</div>
-<div class="sec">${o.map(it).join('')}</div>${fx.length?`<div class="sec"><h3>Cannot be fixed here</h3>${fx.map(it).join('')}</div>`:''}${dn.length?`<div class="sec"><h3>Decided</h3>${dn.map(it).join('')}</div>`:''}<div class="row"><button class="b" data-a="dl3" ${A.ready.length?'':'disabled'}>Download clean data (opens in Excel)</button></div>`},
-(A,C)=>{const w=A.I.filter(i=>i.yes&&!D.dec[i.id]).length,up=`<div class="row"><label class="b" for="fp">Choose a predictions file</label><input id="fp" type="file" accept=".csv,.tsv,.txt,.xlsx,.json" hidden>${P?`<span class="mut">Using ${esc(P.name)}</span>`:''}</div>`;
-if(!C)return `<h2>Add a predictions file to compare</h2><p class="lead">It needs a compound, a concentration and a predicted viability. Organ and exposure time are matched too when both files have them.</p>${up}`;
-if(!C.rows.length)return `<h2>No matching conditions yet</h2><p class="lead">${w?'Approve the fixes first. Rows waiting for a decision are not compared.':'No prediction has the same compound, organ, concentration and time as a measured row.'}</p><div class="row"><button class="b p" data-a="go1">Review the problems</button></div>${up}`;
-return `<h2>${find(C)}</h2><p class="lead">${esc(say(C))}${w?` <b>${pl(w,'decision')} still open, so these numbers can change.</b>`:''}</p>${stats(C)}${charts(C)}<div class="sec"><h3>Every matched condition, largest gap first</h3>${ctab(C)}</div>
-<div class="sec"><h3>Not compared</h3><p class="mut">${C.lost.length?`${pl(C.lost.length,'prediction')} had no measurement under the same conditions: ${esc(C.lost.slice(0,6).map(lab).join('; '))}${C.lost.length>6?'; and more':''}.`:'Every prediction had a matching measurement.'} ${C.extra?pl(C.extra,'measured condition')+' had no prediction.':''}</p>${up}<div class="row"><button class="b p" data-a="go3">Create the report</button></div></div>`},
-(A,C)=>`<div id="rep"><div class="row np" style="margin:0 0 28px"><button class="b p" data-a="print">Print or save as PDF</button><button class="b" data-a="dl3" ${A.ready.length?'':'disabled'}>Download clean data</button></div>
-<h2>${D.sample?'Liver and kidney toxicity screen':'Data comparison report'}</h2><p class="mut">Prepared with the BioBridge AI demo on ${new Date().toLocaleDateString(undefined,{dateStyle:'long'})}. ${D.sample?'All data is synthetic.':''}</p>
-${C?.rows.length?`<h3>${find(C)}</h3><p>${esc(say(C))}</p>${stats(C)}${charts(C)}<h3>Results by condition</h3>${ctab(C)}`:'<h3>Comparison</h3><p>No comparison yet. Approve the fixes and add a predictions file.</p>'}
-<h3>Data quality</h3><p>${A.ready.length} of ${D.rows.length} rows were used. ${A.Q.filter(q=>q.gone).length} excluded as copies, ${A.live.filter(q=>q.out).length} left out, ${A.live.filter(q=>q.wait&&!q.out).length} waiting for a decision.</p>
-<h3>Decisions made</h3>${D.log.length?`<div class="scroll"><table><thead><tr><th>Time</th><th>Issue</th><th>Decision</th><th class="n">Rows</th></tr></thead><tbody>${D.log.map(l=>`<tr><td>${l.t}</td><td>${esc(l.w)}</td><td>${esc(l.d)}</td><td class="n">${l.n}</td></tr>`).join('')}</tbody></table></div>`:'<p>None yet.</p>'}
-<h3>Method</h3><ul><li>Measured and predicted rows are compared only when compound${C?.o?', organ':''}${C?.t?', exposure time':''} and concentration are the same.</li><li>Replicates are averaged. SD is the sample standard deviation. Error is predicted minus measured, in percentage points.</li><li>A replicate is flagged when it is more than 15 points and more than 3 scaled median deviations from its group's median.</li><li>Units in the predictions file are converted automatically.</li></ul>
-<h3>Limits</h3><ul><li>This report describes agreement between two data sets. It does not predict drug safety or clinical outcomes.</li><li>Correlation alone does not show that predictions are accurate.</li></ul>
-<h3>Source files</h3><p class="mono" style="overflow-wrap:anywhere">${esc(D.name)}, SHA-256 ${D.hash}${P?`<br>${esc(P.name)}, SHA-256 ${P.hash}`:''}</p>
-<h3><label for="obs" style="font-size:18px">Researcher notes</label></h3><textarea id="obs" rows="4" placeholder="Your own observations">${esc(D.obs||'')}</textarea></div>`];
-function draw(){const A=analyze(D),C=compare(A);$('#sc').textContent=`${A.ready.length} of ${A.live.length}`;$('#sb').style.width=(A.live.length?A.ready.length/A.live.length*100:0)+'%';$('#note').textContent=D.sample?'You are looking at made-up sample data. No real compounds or experiments.':'Loaded: '+D.name;
-$('#nav').innerHTML=['Import','Clean','Compare','Report'].map((n,i)=>`<button role="tab" id="t${i}" aria-selected="${i===tab}" data-tab="${i}">${n}</button>`).join('');$('#main').innerHTML=V[tab](A,C);plot(C)}
-function plot(C){if(C?.rows.length&&$('#s1')){scatter($('#s1'),C);dose($('#s2'),C,sel)}}
-const go=i=>{tab=i;draw();scrollTo(0,0)},save=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+t],{type:'text/csv'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)};
-const q=c=>{c=String(c??'');if(/^[=+@\t]|^-(?![\d.])/.test(c))c="'"+c;return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
-function decide(i,x){D.dec[i.id]=x;D.log.push({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),w:i.title+(i.mw?` (${D.mw[i.mw]||'no weight'} g/mol)`:''),d:x==='yes'?i.yes:i.no,n:i.rows.length})}
-async function load(f,pred){try{if(f.size>2e7)throw Error('This demo reads files up to 20 MB.');const d=await table(f.name,await f.arrayBuffer());if(pred){P=d}else{D=d;P=null;tab=0;all=false}draw()}catch(e){draw();$('#note').textContent=`Could not read ${f.name}. ${e.message}`;scrollTo(0,0)}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset,A=analyze(D),by=id=>A.I.find(i=>i.id===id);
-if(s.tab)return go(+s.tab);if(s.y){decide(by(s.y),'yes');return draw()}if(s.n){decide(by(s.n),'no');return draw()}if(s.u){const i=by(s.u);delete D.dec[s.u];D.log.push({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),w:i.title,d:'Undone',n:i.rows.length});return draw()}
-switch(s.a){case'go1':go(1);break;case'go2':go(2);break;case'go3':go(3);break;case'all':all=!all;draw();break;case'print':print();break;case'reset':sample();break;case'dl1':save('sample_lab_results.csv',SL);break;case'dl2':save('sample_predictions.csv',SP);break;
-case'rt':A.I.filter(i=>i.routine&&!D.dec[i.id]&&(!i.mw||i.ok)).forEach(i=>decide(i,'yes'));draw();break;
-case'dl3':save('clean_data.csv',[['Original row','Sample ID','Compound','Organ','Concentration (uM)','Exposure (h)','Viability (%)','Original concentration','Original unit','Original exposure','Original viability'],...A.ready.map(r=>[r.i+2,r.sample,r.compound,r.organ,fc(r.c),r.t==null?'':fc(r.t),r.v,...['conc','cu','time','via'].map(k=>D.map[k]>=0?D.rows[r.i][D.map[k]]:'')])].map(r=>r.map(q).join(',')).join('\r\n'))}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='fd'||t.id==='fp'){if(t.files[0])load(t.files[0],t.id==='fp')}else if(t.dataset.map){D.map[t.dataset.map]=+t.value;D.dec={};D.log=[];draw()}else if(t.dataset.mw){D.mw[t.dataset.mw]=+t.value;const y=e.target.closest('.a').querySelector('[data-y]')?.dataset.y;draw();[...document.querySelectorAll('[data-y]')].find(b=>b.dataset.y===y)?.focus()}else if(t.id==='pick'){sel=t.value;plot(compare(analyze(D)))}});
-document.addEventListener('input',e=>{if(e.target.id==='obs')D.obs=e.target.value});
-for(const n of['dragover','dragleave','drop'])document.addEventListener(n,e=>{e.preventDefault();$('#drop')?.classList.toggle('on',n==='dragover');if(n==='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0],tab===2)});
-document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]'),p=$('#tip');if(!t)return p.style.display='none';p.textContent=t.dataset.t;p.style.display='block';p.style.left=Math.min(e.clientX+14,innerWidth-p.offsetWidth-8)+'px';p.style.top=Math.max(8,e.clientY-p.offsetHeight-12)+'px'});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>plot(compare(analyze(D))),120)});
+function autoMap(head){const map={},used=new Set();
+for(const k of DETECT){const i=head.findIndex((h,i)=>!used.has(i)&&FKEY[k].rx.test(h));map[k]=i;if(i>=0)used.add(i)}
+return map}
+/* mapping templates are stored by column name so they apply to any file with the same headers */
+const mapByName=(d)=>Object.fromEntries(FIELDS.map(f=>[f.k,d.map[f.k]>=0?d.head[d.map[f.k]]:null]).filter(x=>x[1]));
+const applyMapByName=(d,byName)=>{const m={};for(const f of FIELDS){const h=byName[f.k];const i=h==null?-1:d.head.findIndex(x=>x.toLowerCase()===String(h).toLowerCase());m[f.k]=i}d.map=m};
+const unitHint=h=>(String(h).match(/\(([^)]+)\)/)||String(h).match(/[_\s](nm|um|mm|h|hr|min|d)\b/i)||[])[1]||'';
 
-/* ---- synthetic sample data ---- */
-let sd0=7;const rnd=()=>(sd0=sd0*16807%2147483647)/2147483647,hill=(c,k)=>100/(1+c/k);
-const [SL,SP]=(()=>{const L=[],R=[['Compound','Organ','Concentration (uM)','Exposure (h)','Predicted viability']];let n=1;for(const[c,o,k,p]of[['BB-101','Liver',400,350],['BB-102','Liver',45,55],['BB-103','Liver',60,400],['BB-104','Liver',900,800],['BB-101','Kidney',600,500],['BB-102','Kidney',70,75]])for(const x of[1,10,100]){R.push([c,o,x,24,f1(hill(x,p))]);for(let r=1;r<4;r++){let nm=c,q=x,u='uM',t='24 h',v=f1(hill(x,k)+rnd()*6-3);
-if(c==='BB-103'){q=x*1000;u='nM'}if(c==='BB-104'){q=x*412.5;u='ng/mL'}if(c==='BB-102'&&o==='Liver'){t='1 d';if(r===2)nm='bb102';if(x===1&&r===3)v=String(Math.round(+v*10))}if(c==='BB-101'&&o==='Kidney'){t='1440 min';if(r===1)nm='BB 101';if(x===10&&r===3)v=''}if(c==='BB-102'&&o==='Kidney'&&x===1&&r===1)v='n/a';if(c==='BB-101'&&o==='Liver'&&x===1&&r===2)v='31.4';
-L.push(['S-'+String(n++).padStart(3,'0'),nm,o,q,u,t,v])}}
-R.push(['BB-103','Liver',10,48,'95.1'],['BB-105','Liver',10,24,'88.0']);for(let i=L.length-1;i;i--){const j=Math.floor(rnd()*(i+1));[L[i],L[j]]=[L[j],L[i]]}L.splice(6,0,[...L[2]]);L.push([...L[20]]);
-const j=a=>a.map(r=>r.map(q).join(',')).join('\r\n');return[j([['Sample_ID','Compound','Organ','Conc','Conc Unit','Exposure','Viability %'],...L]),j(R)]})();
-async function sample(){const E=new TextEncoder;D=await table('sample_lab_results.csv',E.encode(SL).buffer);P=await table('sample_predictions.csv',E.encode(SP).buffer);D.sample=true;D.mw.BB104=412.5;tab=0;all=false;draw()}
-sample()}
-</script></body></html>
+/* ---------- data quality and standardization engine ----------
+   Nothing is altered without an explicit researcher decision; originals are always preserved. */
+/* validation groups one experimental condition together; normalisation is deliberately left out of the key
+   so that records normalised differently land in the same group and the mismatch is detected. */
+const gkey=q=>[ck(q.compound||''),nu(q.organ),nu(q.endpoint),+(+q.c).toPrecision(4),q.t==null?'':+(+q.t).toPrecision(4)].join('|');
+const gname=g=>`${g.compound}${g.organ?' · '+g.organ:''}${g.endpoint?' · '+g.endpoint:''} · ${fc(g.c)} \u00b5M${g.t!=null?' · '+fc(g.t)+' h':''}`;
+
+function analyze(d){
+ const I=new Map(),cell=(r,k)=>d.map[k]>=0?String(r[d.map[k]]).trim():'';
+ const add=(id,i,o)=>{if(!I.has(id))I.set(id,{id,rows:[],...o});const x=I.get(id);if(i>=0&&!x.rows.includes(i))x.rows.push(i);return x};
+ /* compound name variants */
+ const names={};d.rows.forEach(r=>{const c=cell(r,'compound');if(c){const g=names[ck(c)]??={};g[c]=(g[c]||0)+1}});
+ /* dataset-level: missing recommended metadata */
+ const missMeta=['organ','endpoint','assay','norm','reptype','ctrl'].filter(k=>d.map[k]<0);
+ if(missMeta.length)add('meta',-1,{f:null,sev:'info',title:'Missing experimental metadata',
+  text:'These fields are not present in the file: '+missMeta.map(lab).join(', ')+'. Records can still be processed, but matching to predictions is weaker and the report will note the gap.'});
+ const seen={},sampleSeen={},cidOf={};
+ const Q=d.rows.map((r,i)=>{
+  const q={i,sample:cell(r,'sample'),organ:cell(r,'organ'),endpoint:cell(r,'endpoint'),assay:cell(r,'assay'),
+   norm:cell(r,'norm'),method:cell(r,'method'),study:cell(r,'study'),exp:cell(r,'exp'),chip:cell(r,'chip'),
+   donor:cell(r,'donor'),cellline:cell(r,'cellline'),batch:cell(r,'batch'),rep:cell(r,'rep'),
+   reptype:repOf(cell(r,'reptype')),ctrl:ctrlOf(cell(r,'ctrl')),cid:cell(r,'cid')};
+  const gate=(id,yes,no)=>{const x=d.dec[id];if(!x)q.wait=true;(x==='no'?no:yes)()};
+  /* duplicate record */
+  const key=FIELDS.map(f=>cell(r,f.k).toLowerCase()).join('\u0001');
+  if(key in seen){const id='dup'+i;add(id,i,{f:'sample',sev:'warning',title:'Duplicate record',
+    text:`Row ${i+2} repeats row ${seen[key]+2} in every mapped field.`,yes:'Exclude duplicate',no:'Keep both',routine:true});
+   if(!d.dec[id]){q.wait=true;q.dupe=true}else if(d.dec[id]==='yes')q.gone=true}
+  else seen[key]=i;
+  /* duplicate sample identifier carrying different data */
+  if(VC.dupSample&&q.sample){if(q.sample in sampleSeen){if(sampleSeen[q.sample].key!==key){const id='dsid'+q.sample;
+    add(id,i,{f:'sample',sev:'warning',title:'Duplicate sample identifier with different values',
+     text:`Sample ${q.sample} appears on more than one row with different measurements. One of them is probably mislabelled.`,yes:'Exclude these rows',no:'Keep and flag'});
+    add(id,sampleSeen[q.sample].i,{});
+    if(!d.dec[id])q.wait=true;else if(d.dec[id]==='yes')q.out=true}}
+   else sampleSeen[q.sample]={key,i}}
+  /* compound identity */
+  const c=cell(r,'compound');
+  if(!c){add('nocomp',i,{f:'compound',sev:'critical',title:'Missing compound name',
+    text:'Records with no compound cannot be matched to any condition and are excluded from analysis.'});q.out=true}
+  else{const best=Object.entries(names[ck(c)]).sort((a,b)=>b[1]-a[1])[0][0];q.compound=c;
+   if(best!==c){const id='name'+ck(c);add(id,i,{f:'compound',sev:'warning',title:'Inconsistent compound identifier',
+     text:`"${c}" differs only in spacing or case from "${best}".`,yes:`Standardise to ${best}`,no:'Keep as written',routine:true});
+    gate(id,()=>q.compound=best,()=>{})}
+   if(q.cid){const K=ck(best||c);if(cidOf[K]&&cidOf[K]!==q.cid){const id='cid'+K;
+     add(id,i,{f:'cid',sev:'warning',title:'Compound name linked to two compound IDs',
+      text:`${best||c} appears with ${lab('cid')} "${cidOf[K]}" and "${q.cid}". These may be different materials, so no automatic correction is offered.`});
+     if(!d.dec[id])q.wait=true}else cidOf[K]=q.cid}}
+  /* concentration and units */
+  const x=num(cell(r,'conc'));
+  if(!x){add('noconc',i,{f:'conc',sev:'critical',title:'Compound concentration missing or non-numeric',
+    text:'Excluded from analysis. BioBridge never substitutes a value for a missing measurement.'});q.out=true}
+  else{const raw=x.u||cell(r,'cu')||unitHint(d.head[d.map.conc]||''),u=nu(raw);q.cRaw=`${x.n}${raw?' '+raw:''}`;
+   if(!u){add('noconcu',i,{f:'conc',sev:'critical',title:'Concentration unit not stated',
+     text:'The file does not record a unit for these concentrations.',yes:'Interpret as \u00b5M',no:'Exclude from analysis'});
+    gate('noconcu',()=>q.c=x.n,()=>q.out=true)}
+   else if(u==='um')q.c=x.n;
+   else if(MOL[u]){const id='conc'+u;add(id,i,{f:'conc',sev:'warning',title:`Concentration reported in ${raw}`,
+     text:`Molar conversion to \u00b5M: multiply by ${MOL[u]}. Example: ${x.n} ${raw} = ${fc(x.n*MOL[u])} \u00b5M.`,yes:'Convert to \u00b5M',no:'Exclude from analysis',routine:true});
+    gate(id,()=>q.c=x.n*MOL[u],()=>q.out=true)}
+   else if(MASS[u]){const K=ck(q.compound||c),id='mass'+u+K;
+    let w=d.mw[K];if(!w&&d.map.mw>=0){const g=num(cell(r,'mw'));if(g&&g.n>0){w=g.n;d.mw[K]=g.n}}
+    add(id,i,{f:'conc',sev:'critical',mw:K,ok:w>0,title:`${q.compound||c} reported as mass concentration (${raw})`,
+     text:w>0?`Molar conversion uses MW ${w} g/mol: ${raw} \u00f7 ${w}${MASS[u]===1?'':' \u00d7 '+MASS[u]}. Example: ${x.n} ${raw} = ${fc(x.n*MASS[u]/w)} \u00b5M.`
+      :'Mass concentration cannot be converted to molar concentration without the molecular weight. Enter it in g/mol to enable the conversion.',
+     yes:'Convert to \u00b5M',no:'Exclude from analysis',routine:true});
+    if(w>0)gate(id,()=>q.c=x.n*MASS[u]/w,()=>q.out=true);else q.out=true}
+   else{add('cx'+u,i,{f:'conc',sev:'critical',title:`Unrecognised concentration unit "${raw}"`,
+     text:'Excluded from analysis. Add the unit to the mapping, or correct it at source.'});q.out=true}}
+  /* exposure duration */
+  if(d.map.time>=0){const t=num(cell(r,'time'));
+   if(!t){add('notime',i,{f:'time',sev:'critical',title:'Exposure duration missing or non-numeric',text:'Excluded from analysis.'});q.out=true}
+   else{const raw=t.u||unitHint(d.head[d.map.time]),u=nu(raw);q.tRaw=`${t.n}${raw?' '+raw:''}`;
+    if(!u){add('notimeu',i,{f:'time',sev:'critical',title:'Exposure duration unit not stated',
+      text:'The file does not record whether these durations are hours or some other unit.',yes:'Interpret as hours',no:'Exclude from analysis'});
+     gate('notimeu',()=>q.t=t.n,()=>q.out=true)}
+    else if(HR[u]===1)q.t=t.n;
+    else if(HR[u]){const id='time'+u;add(id,i,{f:'time',sev:'warning',title:`Exposure duration reported in "${raw}"`,
+      text:`Example: ${t.n} ${raw} = ${fc(t.n*HR[u])} h.`,yes:'Convert to hours',no:'Exclude from analysis',routine:true});
+     gate(id,()=>q.t=t.n*HR[u],()=>q.out=true)}
+    else{add('tx'+u,i,{f:'time',sev:'critical',title:`Unrecognised duration unit "${raw}"`,text:'Excluded from analysis.'});q.out=true}}}
+  /* measurement */
+  const v=num(cell(r,'via'));
+  if(!v||(v.u&&v.u!=='%')){add('miss',i,{f:'via',sev:'critical',title:'No usable measurement',
+    text:'The measurement is blank or non-numeric. Excluded from analysis. BioBridge never imputes a measurement.'});q.out=true}
+  else{q.v=v.n;q.vRaw=cell(r,'via')}
+  return q});
+ /* fractional scale */
+ const nv=Q.filter(q=>q.v!=null);
+ if(nv.length>3&&nv.every(q=>q.v>=0&&q.v<=1.5)){nv.forEach(q=>{
+  add('frac',q.i,{f:'via',sev:'warning',title:'Measurements appear to be fractions rather than percentages',
+   text:'Every value falls between 0 and 1.5. Example: 0.85 would become 85%.',yes:'Multiply by 100',no:'Keep the original scale'});
+  if(!d.dec.frac)q.wait=true;if(d.dec.frac!=='no')q.v*=100})}
+ /* unexpected measurements: a normalised readout may legitimately exceed 100% */
+ Q.forEach(q=>{if(q.v==null)return;
+  if(q.v>VC.viaMax||q.v<VC.viaMin){const id='range'+q.i;
+   add(id,q.i,{f:'via',sev:'warning',title:`Unexpected measurement: ${fc(q.v)}%`,
+    text:`Row ${q.i+2} falls outside the configured plausible range (${VC.viaMin}% to ${VC.viaMax}%). Normalised assay readouts can legitimately exceed 100%, so this is flagged for review rather than treated as invalid. Adjust the range in Validation settings if it does not suit this assay.`,
+    yes:'Exclude from analysis',no:'Keep as measured'});
+   if(!d.dec[id])q.wait=true;else if(d.dec[id]==='yes')q.out=true}});
+ /* grouping: controls are held apart from treatment groups */
+ const G={},ctrls=[];
+ Q.forEach(q=>{if(q.gone||q.dupe||q.v==null||q.c==null)return;
+  if(q.ctrl){ctrls.push(q);return}
+  (G[gkey(q)]??=[]).push(q)});
+ /* replicate structure, normalisation consistency, replicate count, outliers */
+ Object.entries(G).forEach(([k,g])=>{
+  const types=[...new Set(g.map(q=>q.reptype).filter(Boolean))];
+  if(VC.strictRep&&types.length>1){const id='mix'+k;
+   add(id,-1,{f:'reptype',sev:'warning',title:'Technical and biological replicates in one condition',
+    text:`${gname(g[0])} contains ${types.join(' and ')} replicates. Pooling different replicate types changes what the standard deviation means, so it needs a documented method.`,
+    yes:'Pool, and record the method',no:'Use biological replicates only'});
+   g.forEach(q=>add(id,q.i,{}));
+   if(!d.dec[id])g.forEach(q=>q.wait=true);
+   else if(d.dec[id]==='no')g.forEach(q=>{if(q.reptype&&q.reptype!=='biological')q.out=true});
+   else g.forEach(q=>q.pooled=true)}
+  const norms=[...new Set(g.map(q=>q.norm).filter(Boolean))];
+  if(VC.strictNorm&&norms.length>1){const id='norm'+k;
+   const tally={};g.forEach(q=>{if(q.norm)tally[q.norm]=(tally[q.norm]||0)+1});
+   const top=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+   add(id,-1,{f:'norm',sev:'critical',title:'Inconsistent normalisation within one condition',
+    text:`${gname(g[0])} mixes "${norms.join('", "')}". Measurements normalised differently are not on the same scale and must not be averaged together.`,
+    yes:`Keep "${top}" only`,no:'Exclude this condition'});
+   g.forEach(q=>add(id,q.i,{}));
+   if(!d.dec[id])g.forEach(q=>q.wait=true);
+   else if(d.dec[id]==='yes')g.forEach(q=>{if(q.norm&&q.norm!==top)q.out=true});
+   else g.forEach(q=>q.out=true)}
+  const use=g.filter(q=>!q.out);
+  if(use.length&&use.length<VC.minRep){const id='rep'+k;
+   add(id,-1,{f:'rep',sev:'info',title:'Below the configured replicate minimum',
+    text:`${gname(g[0])} has ${pl(use.length,'replicate')}; this laboratory profile expects at least ${VC.minRep}. Reported statistics for this condition carry more uncertainty.`});
+   use.forEach(q=>add(id,q.i,{}))}
+  if(use.length>=3){const m=med(use.map(q=>q.v)),k2=VC.outK*1.4826*med(use.map(q=>Math.abs(q.v-m)));
+   use.forEach(q=>{if(Math.abs(q.v-m)>Math.max(VC.outMin,k2)){const id='out'+q.i;
+    add(id,q.i,{f:'via',sev:'info',title:'Potential replicate outlier',
+     text:`Row ${q.i+2}: ${fc(q.v)}% against a group median of ${f1(m)}% for ${gname(use[0])}. It may be a handling error or a real biological response, so it is never removed automatically.`,
+     yes:'Exclude from analysis',no:'Retain in analysis'});
+    if(!d.dec[id])q.wait=true;else if(d.dec[id]==='yes')q.out=true}})}});
+ /* control coverage */
+ if(VC.needCtrl&&d.map.ctrl>=0){
+  const byModel={};Q.forEach(q=>{if(q.gone)return;const m=q.organ||'(all records)';(byModel[m]??={t:0,c:[]});
+   if(q.ctrl)byModel[m].c.push(q.ctrl);else byModel[m].t++});
+  Object.entries(byModel).forEach(([m,o])=>{
+   const has=o.c.some(c=>/Vehicle|Negative|Untreated|Baseline/.test(c));
+   if(o.t&&!has)add('ctrl'+m,-1,{f:'ctrl',sev:'warning',title:`No vehicle, negative or untreated control for ${m}`,
+    text:'Treatment measurements without a reference control cannot be interpreted on their own. Import the control records, or switch the control requirement off in Validation settings.'})});}
+ const order={critical:0,warning:1,info:2};
+ const live=Q.filter(q=>!q.gone),ready=live.filter(q=>!q.wait&&!q.out&&!q.ctrl);
+ return{I:[...I.values()].sort((a,b)=>order[a.sev]-order[b.sev]),Q,live,ready,ctrls,
+  groups:G,open:[...I.values()].filter(x=>x.yes&&!d.dec[x.id]).length}}
+
+function groupsOf(rows,relax){const G={};
+ rows.forEach(q=>{const k=gkey(q,relax);(G[k]??={k,compound:q.compound,organ:q.organ,endpoint:q.endpoint,norm:q.norm,c:q.c,t:q.t,v:[],reps:[]});
+  G[k].v.push(q.v);G[k].reps.push(q)});
+ return G}
+
+/* ---------- predictive model evaluation ---------- */
+let MATCH={organ:true,endpoint:true,norm:true,time:true};
+const ckey=(q,o)=>[ck(q.compound||''),o.organ?nu(q.organ):'',o.endpoint?nu(q.endpoint):'',o.norm?nu(q.norm):'',
+ +(+q.c).toPrecision(4),o.time&&q.t!=null?+(+q.t).toPrecision(4):''].join('|');
+const cgroups=(rows,o)=>{const G={};rows.forEach(q=>{const k=ckey(q,o);
+ (G[k]??={k,compound:q.compound,organ:q.organ,endpoint:q.endpoint,norm:q.norm,c:q.c,t:q.t,v:[],types:new Set()});
+ G[k].v.push(q.v);if(q.reptype)G[k].types.add(q.reptype)});return G};
+
+function modelMeta(p){const m={name:'',version:'',date:'',source:p.name,endpoint:'',conf:null};
+ if(!p)return m;const col=rx=>{const i=p.head.findIndex(h=>rx.test(h));return i<0?null:i};
+ const pick=(rx)=>{const i=col(rx);if(i==null)return '';const v=[...new Set(p.rows.map(r=>String(r[i]).trim()).filter(Boolean))];return v.length===1?v[0]:v.length?v.length+' values':''};
+ m.name=pick(/model[\s_-]*(name)?$|^model/i)||'';m.version=pick(/version|\bver\b|revision/i);
+ m.date=pick(/(prediction|predicted|run)[\s_-]*date|^date/i);m.endpoint=pick(/endpoint|readout/i);
+ const ci=col(/confidence|probability|\bscore\b/i);
+ if(ci!=null){const v=p.rows.map(r=>num(r[ci])?.n).filter(x=>x!=null&&isFinite(x));if(v.length)m.conf=mean(v)}
+ return{...m,...(p.meta||{})}}
+
+function evaluate(A){if(!P)return null;
+ const o={organ:MATCH.organ&&D.map.organ>=0&&P.map.organ>=0,endpoint:MATCH.endpoint&&D.map.endpoint>=0&&P.map.endpoint>=0,
+  norm:MATCH.norm&&D.map.norm>=0&&P.map.norm>=0,time:MATCH.time&&D.map.time>=0&&P.map.time>=0};
+ /* the prediction file gets the same engine, with unit and naming conversions applied automatically */
+ const pd={...P,mw:{...D.mw,...P.mw},dec:{},log:[]};
+ const pa=analyze(pd);
+ pa.I.forEach(x=>{if(x.yes)pd.dec[x.id]=/^(out|range|dup|dsid|norm|mix)/.test(x.id)?'no':'yes'});
+ const B=analyze(pd);
+ const M=cgroups(A.ready,o),R=cgroups(B.ready,o);
+ const rows=[],lost=[],bad=[];
+ for(const k in R){const p=R[k];
+  if(M[k]){const m=M[k],mv=mean(m.v),pv=mean(p.v);
+   rows.push({...m,k,n:m.v.length,m:mv,s:sdev(m.v),p:pv,pn:p.v.length,e:pv-mv,types:[...m.types]})}
+  else lost.push(p)}
+ /* endpoints that exist on both sides but never line up are reported as incompatible */
+ if(o.endpoint){const me=new Set(A.ready.map(q=>nu(q.endpoint))),pe=new Set(B.ready.map(q=>nu(q.endpoint)));
+  pe.forEach(e=>{if(e&&!me.has(e))bad.push(e)})}
+ rows.sort((a,b)=>Math.abs(b.e)-Math.abs(a.e));
+ const extra=Object.values(M).filter(m=>!R[m.k]);
+ const z={rows,lost,extra,bad,opt:o,model:modelMeta(P),nObs:A.ready.length,nPred:B.ready.length};
+ if(rows.length){const e=rows.map(r=>r.e),ob=rows.map(r=>r.m),pr=rows.map(r=>r.p);
+  z.mae=mean(e.map(Math.abs));z.rmse=Math.sqrt(mean(e.map(x=>x*x)));z.mbe=mean(e);
+  z.r=pear(ob,pr);z.rho=spear(ob,pr);
+  z.sdres=sdev(e);z.maxe=rows[0];z.within10=e.filter(x=>Math.abs(x)<=10).length}
+ return z}
+
+/* ---------- charts ---------- */
+const cvar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+const condLabel=r=>`${r.compound}${r.organ?', '+r.organ:''}${r.endpoint?', '+r.endpoint:''}, ${fc(r.c)} \u00b5M${r.t!=null?', '+fc(r.t)+' h':''}`;
+function axes(W,H,L,B,T,xmax,ymax,xlab,ylab,steps){let s='',g=cvar('--line'),m=cvar('--mut');
+ for(let i=0;i<=steps;i++){const v=ymax*i/steps,y=H-B-(v/ymax)*(H-B-T);
+  s+=`<line x1="${L}" x2="${W-14}" y1="${y}" y2="${y}" stroke="${g}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${f1(v).replace(/\.0$/,'')}</text>`}
+ for(let i=0;i<=steps;i++){const v=xmax*i/steps,x=L+(v/xmax)*(W-L-14);
+  s+=`<text x="${x}" y="${H-B+19}" text-anchor="middle">${f1(v).replace(/\.0$/,'')}</text>`}
+ s+=`<text x="${(L+W)/2}" y="${H-3}" text-anchor="middle" fill="${m}">${esc(xlab)}</text>`;
+ s+=`<text transform="translate(12,${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="${m}">${esc(ylab)}</text>`;
+ return s}
+function scatterCh(el,C){const W=el.clientWidth||520,H=Math.min(Math.max(W*.74,260),390),L=56,B=42,T=12;
+ const mx=Math.max(110,...C.rows.flatMap(r=>[r.m,r.p])),X=v=>L+v/mx*(W-L-14),Y=v=>H-B-v/mx*(H-B-T);
+ let s=axes(W,H,L,B,T,mx,mx,'Observed viability (%)','Predicted viability (%)',4);
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="${cvar('--mut')}" stroke-dasharray="5 4"/>`;
+ s+=`<text x="${X(mx*.04)}" y="${Y(mx*.93)}">over-predicted</text><text x="${X(mx*.6)}" y="${Y(mx*.42)}">under-predicted</text>`;
+ C.rows.forEach((r,i)=>{const col=i?cvar('--teal'):cvar('--pred');
+  s+=`<circle cx="${X(r.m)}" cy="${Y(r.p)}" r="6" fill="${col}" stroke="${cvar('--panel')}" stroke-width="2"/>`+
+   `<circle cx="${X(r.m)}" cy="${Y(r.p)}" r="15" fill="transparent" data-t="${esc(condLabel(r)+`\nObserved ${f1(r.m)}% (n=${r.n})\nPredicted ${f1(r.p)}%\nError ${sg(r.e)} pp`)}"/>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s}
+function residCh(el,C){const W=el.clientWidth||520,H=Math.min(Math.max(W*.74,240),340),L=56,B=42,T=12;
+ const mx=Math.max(110,...C.rows.map(r=>r.m)),me=Math.max(12,...C.rows.map(r=>Math.abs(r.e)))*1.18;
+ const X=v=>L+v/mx*(W-L-14),Y=v=>T+(me-v)/(2*me)*(H-B-T);
+ let s='',g=cvar('--line');
+ for(const v of[me,me/2,0,-me/2,-me]){s+=`<line x1="${L}" x2="${W-14}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?cvar('--mut'):g}" ${v===0?'stroke-dasharray="5 4"':''}/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${sg(v)}</text>`}
+ for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<text x="${X(v)}" y="${H-B+19}" text-anchor="middle">${f1(v).replace(/\.0$/,'')}</text>`}
+ s+=`<text x="${(L+W)/2}" y="${H-3}" text-anchor="middle" fill="${cvar('--mut')}">Observed viability (%)</text>`;
+ s+=`<text transform="translate(12,${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="${cvar('--mut')}">Residual (pp)</text>`;
+ C.rows.forEach((r,i)=>{s+=`<circle cx="${X(r.m)}" cy="${Y(r.e)}" r="5.5" fill="${i?cvar('--teal'):cvar('--pred')}" stroke="${cvar('--panel')}" stroke-width="2"/>`+
+  `<circle cx="${X(r.m)}" cy="${Y(r.e)}" r="15" fill="transparent" data-t="${esc(condLabel(r)+`\nResidual ${sg(r.e)} pp`)}"/>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s}
+function crCh(el,C,sel){const R=C.rows.filter(r=>crKey(r)===sel).sort((a,b)=>a.c-b.c);if(!R.length){el.innerHTML='';return}
+ const W=el.clientWidth||520,H=Math.min(Math.max(W*.74,260),390),L=56,B=42,T=12;
+ const ymax=Math.max(110,...R.flatMap(r=>[r.m+(r.s||0),r.p]));
+ const lg=R.map(r=>Math.log10(Math.max(r.c,1e-9))),a=Math.min(...lg),b=Math.max(...lg);
+ const X=i=>a===b?(L+W-14)/2:L+26+(lg[i]-a)/(b-a)*(W-L-58),Y=v=>H-B-v/ymax*(H-B-T);
+ let s='';for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);
+  s+=`<line x1="${L}" x2="${W-14}" y1="${y}" y2="${y}" stroke="${cvar('--line')}"/><text x="${L-8}" y="${y+4}" text-anchor="end">${f1(v).replace(/\.0$/,'')}</text>`}
+ const path=(k,col,dash)=>`<path d="${R.map((r,i)=>(i?'L':'M')+X(i)+' '+Y(r[k])).join('')}" fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="7 5"':''}/>`;
+ s+=path('p',cvar('--pred'),1)+path('m',cvar('--teal'),0);
+ R.forEach((r,i)=>{if(r.s)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(r.m-r.s)}" y2="${Y(r.m+r.s)}" stroke="${cvar('--teal')}" stroke-width="2"/><line x1="${X(i)-5}" x2="${X(i)+5}" y1="${Y(r.m+r.s)}" y2="${Y(r.m+r.s)}" stroke="${cvar('--teal')}" stroke-width="2"/><line x1="${X(i)-5}" x2="${X(i)+5}" y1="${Y(r.m-r.s)}" y2="${Y(r.m-r.s)}" stroke="${cvar('--teal')}" stroke-width="2"/>`;
+  s+=`<rect x="${X(i)-5}" y="${Y(r.p)-5}" width="10" height="10" fill="${cvar('--pred')}" stroke="${cvar('--panel')}" stroke-width="2"/>`+
+   `<circle cx="${X(i)}" cy="${Y(r.m)}" r="6" fill="${cvar('--teal')}" stroke="${cvar('--panel')}" stroke-width="2"/>`+
+   `<text x="${X(i)}" y="${H-B+19}" text-anchor="middle">${fc(r.c)}</text>`+
+   `<rect x="${X(i)-20}" y="${T}" width="40" height="${H-B-T}" fill="transparent" data-t="${esc(`${fc(r.c)} \u00b5M\nObserved ${f1(r.m)}% (n=${r.n}${r.s!=null?', SD '+f1(r.s):''})\nPredicted ${f1(r.p)}%`)}"/>`});
+ s+=`<text x="${(L+W)/2}" y="${H-3}" text-anchor="middle" fill="${cvar('--mut')}">Compound concentration (\u00b5M, log scale)</text>`;
+ s+=`<text transform="translate(12,${(T+H-B)/2}) rotate(-90)" text-anchor="middle" fill="${cvar('--mut')}">Cell viability (%)</text>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s}
+const crKey=r=>[r.compound,r.organ,r.endpoint,r.t].join('|');
+const crName=k=>{const[c,o,e,t]=k.split('|');return c+(o?', '+o:'')+(e?', '+e:'')+(t&&t!=='null'?', '+fc(+t)+' h':'')};
+
+/* ---------- application state ---------- */
+let D=null,P=null,view='mission',allRows=false,selCR='',projName='',qTerm='';
+const NAV=[
+ ['Workspace',[['mission','Mission Control','M3 12h4l3 8 4-16 3 8h4'],['ingest','Data Ingestion','M12 3v12M7 10l5 5 5-5M4 20h16'],
+  ['quality','Data Quality & Standardization','M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7zM9 12l2 2 4-4'],
+  ['evaluate','Predictive Model Evaluation','M4 19V5M4 19h16M8 15l3-4 3 3 4-6'],['report','Scientific Reporting','M7 3h7l5 5v13H7zM14 3v5h5M9 13h8M9 17h5']]],
+ ['Traceability',[['lineage','Data Lineage','M5 7h5v4H5zM14 13h5v4h-5zM10 9h4v6'],['projects','Projects & Workflows','M3 7h6l2 2h10v10H3zM7 13h10']]],
+ ['Configuration',[['settings','Validation Settings','M12 9a3 3 0 100 6 3 3 0 000-6M4 12h2m12 0h2M12 4v2m0 12v2'],
+  ['discovery','Research Needs','M11 4a7 7 0 107 7 7 7 0 00-7-7M20 20l-4-4']]],
+];
+const TITLE=Object.fromEntries(NAV.flatMap(s=>s[1]).map(n=>[n[0],n[1]]));
+
+/* ---------- shared fragments ---------- */
+const kpi=(b,s,e)=>`<div class="kpi"><b>${b}</b><span>${esc(s)}</span>${e?`<em>${esc(e)}</em>`:''}</div>`;
+const sevName={critical:'Critical',warning:'Warning',info:'Review'};
+function issueEl(i,dec){const done=dec[i.id];
+ return `<div class="iss ${done?'done':''}"><span class="tag ${i.sev}">${sevName[i.sev]}</span>
+ <div><b>${esc(i.title)}</b><div class="mut sm">${esc(i.text)}</div>
+ ${i.rows.length?`<code>${pl(i.rows.length,'record')}: row ${i.rows.slice(0,10).map(r=>r+2).join(', ')}${i.rows.length>10?' \u2026':''}</code>`:'<code>Dataset level</code>'}</div>
+ <div class="acts">${done
+  ?`<span class="mut sm">${esc(done==='yes'?i.yes:i.no)}</span><button class="b sm" data-u="${esc(i.id)}">Undo</button>`
+  :i.yes?`${i.mw?`<input class="mw" type="number" min="0" step="any" data-mw="${esc(i.mw)}" value="${D.mw[i.mw]||''}" placeholder="g/mol" aria-label="Molecular weight in grams per mole">`:''}
+   <button class="b p sm" data-y="${esc(i.id)}" ${i.mw&&!i.ok?'disabled':''}>${esc(i.yes)}</button>
+   <button class="b sm" data-n="${esc(i.id)}">${esc(i.no)}</button>`
+  :'<span class="mut sm">Excluded automatically</span>'}</div></div>`}
+const upload=(id,txt)=>`<div class="drop" data-drop="${id}"><p class="sm">${txt}</p>
+ <div class="row" style="margin-top:12px"><label class="b" for="f-${id}">Choose file</label>
+ <input id="f-${id}" type="file" accept=".csv,.tsv,.txt,.xlsx,.json" hidden data-in="${id}">
+ <button class="b sm" data-a="dl-${id}">Download synthetic example</button></div></div>`;
+
+/* ---------- views ---------- */
+const VIEW={};
+
+VIEW.mission=(A,C)=>{const pr=store.get('projects',[]),fl=store.get('flows',[]),tp=store.get('maps',[]);
+ const res=A.I.filter(i=>D.dec[i.id]).length,ids=A.I.length;
+ const cards=[kpi(pr.length,'Research projects','Saved in this browser'),
+  kpi(D?1:0,'Datasets ingested',esc(D.name)),
+  kpi(D.rows.length,'Records processed',`${A.ready.length} analysis-ready`),
+  kpi(ids,'Data quality issues identified',`${A.open} awaiting approval`),
+  kpi(res,'Transformations approved','Researcher decisions logged'),
+  kpi(A.ctrls.length,'Control records','Held apart from treatments'),
+  kpi(C?C.rows.length:0,'Matched experimental conditions',C?`${C.lost.length} predictions unmatched`:'No prediction set loaded'),
+  kpi(fl.length,'Saved workflows',tp.length+' mapping templates')].join('');
+ const act=D.log.slice(-8).reverse();
+ return `<h2>Mission Control</h2><p class="lead">Every figure below is derived from the records currently loaded in this browser. Nothing is estimated or pre-filled.</p>
+ <div class="grid g3">${cards}</div>
+ <div class="grid g2 sec"><div class="card"><h3>Analysis readiness</h3>
+  <p class="sm mut" style="margin-top:6px">${A.ready.length} of ${A.live.length} records are standardised, validated and ready for analysis.</p>
+  <div style="height:12px;border-radius:6px;background:var(--soft);margin-top:12px;overflow:hidden"><i style="display:block;height:100%;width:${A.live.length?A.ready.length/A.live.length*100:0}%;background:var(--teal)"></i></div>
+  <table style="margin-top:14px"><tbody>
+   <tr><td>Awaiting a researcher decision</td><td class="n">${A.live.filter(q=>q.wait&&!q.out).length}</td></tr>
+   <tr><td>Excluded by decision or validation</td><td class="n">${A.live.filter(q=>q.out).length}</td></tr>
+   <tr><td>Control records</td><td class="n">${A.ctrls.length}</td></tr>
+   <tr><td>Duplicate records removed</td><td class="n">${A.Q.filter(q=>q.gone).length}</td></tr></tbody></table>
+  <div class="row"><button class="b p" data-go="quality">Review data quality</button></div></div>
+ <div class="card"><h3>Recent activity</h3>${act.length?`<table style="margin-top:10px"><tbody>${act.map(l=>`<tr><td class="mono sm">${esc(l.t)}</td><td>${esc(l.w)}<br><span class="mut sm">${esc(l.d)}</span></td></tr>`).join('')}</tbody></table>`:'<p class="mut sm" style="margin-top:8px">No transformations recorded yet. Approvals you make in Data Quality &amp; Standardization appear here and in the Data Transformation Log.</p>'}</div></div>`};
+
+VIEW.ingest=(A)=>{const mark={};A.I.forEach(i=>i.rows.forEach(r=>{if(!i.f)return;const k=r+'|'+D.map[i.f];if(!mark[k])mark[k]=i}));
+ const n=allRows?Math.min(D.rows.length,400):Math.min(14,D.rows.length);
+ const groups=[...new Set(FIELDS.map(f=>f.g))];
+ const tp=store.get('maps',[]);
+ return `<h2>Data Ingestion</h2><p class="lead">The source file is shown exactly as supplied. Shaded cells carry a data quality issue; hover to see which. The original file is never modified.</p>
+ <div class="grid g3" style="margin-top:16px">${kpi(D.rows.length,'Records',esc(D.name))}${kpi(D.head.length,'Source columns',FIELDS.filter(f=>D.map[f.k]>=0).length+' mapped to scientific fields')}${kpi(A.I.length,'Data quality issues identified',A.open+' awaiting approval')}</div>
+ <div class="scroll"><table class="raw"><thead><tr><th>Row</th>${D.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+ ${D.rows.slice(0,n).map((r,i)=>`<tr><td>${i+2}</td>${r.map((c,j)=>{const m=mark[i+'|'+j];
+   return `<td ${m?`class="${m.sev}" data-t="${esc(m.title)}"`:''}>${esc(c)||(m?'(blank)':'')}</td>`}).join('')}</tr>`).join('')}
+ </tbody></table></div>
+ <div class="row"><button class="b p" data-go="quality">Review data quality issues</button>${D.rows.length>14?`<button class="b" data-a="all">${allRows?'Show first 14 records':'Show more records'}</button>`:''}</div>
+ <div class="sec"><h3>Experimental field mapping</h3><p class="mut sm" style="margin-top:6px">Fields are detected from the column headings. Correct anything that is wrong, then save the mapping as a template for future files from the same instrument or partner.</p>
+ ${groups.map(g=>`<fieldset><legend>${esc(g)}</legend><div class="maps">${FIELDS.filter(f=>f.g===g).map(f=>`<label>${esc(f.l)}${f.core?' <span class="tag critical" style="padding:1px 6px">required</span>':''}
+  <select data-map="${f.k}"><option value="-1">Not supplied</option>${D.head.map((h,i)=>`<option value="${i}" ${D.map[f.k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div></fieldset>`).join('')}
+ <div class="row"><button class="b" data-a="savemap">Save as mapping template</button>
+ ${tp.length?`<select id="usemap" style="max-width:260px;width:auto"><option value="">Apply a saved template\u2026</option>${tp.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select>`:'<span class="mut sm">No templates saved yet</span>'}</div></div>
+ <div class="sec"><h3>Load your own data</h3>${upload('obs','Drop a laboratory results file here, or choose one. CSV, TSV, Excel (.xlsx) and JSON are supported. Files are read inside this browser and are never uploaded.')}
+ ${D.sample?'':'<div class="row"><button class="b" data-a="reset">Return to the synthetic demonstration dataset</button></div>'}</div>`};
+
+VIEW.quality=(A)=>{const open=A.I.filter(i=>i.yes&&!D.dec[i.id]),done=A.I.filter(i=>D.dec[i.id]),
+ fixed=A.I.filter(i=>!i.yes&&!D.dec[i.id]),routine=open.filter(i=>i.routine&&(!i.mw||i.ok));
+ const byCtrl={};A.ctrls.forEach(q=>{(byCtrl[q.ctrl]??=[]).push(q)});
+ return `<h2>${open.length?`${pl(open.length,'decision')} awaiting researcher approval`:'All data quality decisions recorded'}</h2>
+ <p class="lead">No measurement is altered, excluded or imputed until a person approves it. Every decision is reversible and is written to the Data Transformation Log.</p>
+ <div class="grid g3" style="margin-top:16px">${kpi(A.I.filter(i=>i.sev==='critical').length,'Critical','Block analysis until resolved')}${kpi(A.I.filter(i=>i.sev==='warning').length,'Warning','Standardisation or structure')}${kpi(A.I.filter(i=>i.sev==='info').length,'Review','Judgment required')}${kpi(A.ready.length,'Analysis-ready records','of '+A.live.length)}</div>
+ <div class="row">${routine.length?`<button class="b p" data-a="routine">Approve ${pl(routine.length,'routine standardisation')}</button><span class="mut sm">Unit conversions, identifier spelling and exact duplicates only. Outliers, unexpected measurements and replicate structure always stay with you.</span>`
+  :`<button class="b p" data-go="evaluate">Continue to model evaluation</button>`}</div>
+ ${open.length?`<div class="sec"><h3>Open decisions</h3>${open.map(i=>issueEl(i,D.dec)).join('')}</div>`:''}
+ ${fixed.length?`<div class="sec"><h3>Excluded automatically, no valid interpretation available</h3>${fixed.map(i=>issueEl(i,D.dec)).join('')}</div>`:''}
+ ${done.length?`<div class="sec"><h3>Recorded decisions</h3>${done.map(i=>issueEl(i,D.dec)).join('')}</div>`:''}
+ <div class="sec"><h3>Experimental controls</h3>
+ ${A.ctrls.length?`<p class="mut sm" style="margin-top:6px">Control records are identified from ${lab('ctrl')} and are never pooled with treatment measurements.</p>
+  <div class="scroll"><table><thead><tr><th>Control type</th><th>Organ / tissue model</th><th class="n">Records</th><th class="n">Mean (%)</th><th class="n">SD</th></tr></thead><tbody>
+  ${Object.entries(byCtrl).flatMap(([c,qs])=>{const by={};qs.forEach(q=>(by[q.organ||'\u2014']??=[]).push(q.v));
+   return Object.entries(by).map(([o,v])=>`<tr><td><span class="ctl">${esc(c)}</span></td><td>${esc(o)}</td><td class="n">${v.length}</td><td class="n">${f1(mean(v))}</td><td class="n">${v.length>1?f1(sdev(v)):'\u2014'}</td></tr>`)}).join('')}
+  </tbody></table></div>`
+  :`<p class="mut sm" style="margin-top:6px">No control records were identified. Map the ${lab('ctrl')} field in Data Ingestion so vehicle, negative, untreated, positive and baseline records can be separated from treatments.</p>`}</div>
+ <div class="row"><button class="b" data-a="export" ${A.ready.length?'':'disabled'}>Export standardised dataset (CSV)</button>
+ <button class="b" data-go="settings">Adjust validation thresholds</button></div>`};
+
+VIEW.evaluate=(A,C)=>{const up=upload('pred','Drop a prediction file here, or choose one. It needs at least a compound, a concentration and a predicted value; model name, version, date and confidence columns are read automatically when present.');
+ if(!C)return `<h2>Predictive Model Evaluation</h2><p class="lead">Load a set of computational or AI-generated predictions to compare against the observed laboratory measurements.</p>${up}`;
+ const m=C.model,opt=C.opt;
+ const matchBox=`<fieldset><legend>Matching requirements</legend><p class="mut sm">Records are only compared when they describe the same measurement. Loosen a requirement only with a scientific reason, and the report will record that you did.</p>
+  ${[['organ','Organ / tissue model must match'],['endpoint','Assay endpoint must match'],['norm','Normalisation method must match'],['time','Exposure duration must match']]
+   .map(([k,l])=>`<label class="chk"><input type="checkbox" data-match="${k}" ${MATCH[k]?'checked':''}><span>${l}${(k==='organ'?D.map.organ<0||P.map.organ<0:k==='endpoint'?D.map.endpoint<0||P.map.endpoint<0:k==='norm'?D.map.norm<0||P.map.norm<0:D.map.time<0||P.map.time<0)?' <span class="mut sm">(not available in both files)</span>':''}</span></label>`).join('')}</fieldset>`;
+ if(!C.rows.length)return `<h2>No scientifically compatible records to compare</h2>
+  <p class="lead">${A.open?`${pl(A.open,'data quality decision')} are still open. Records awaiting a decision are held out of the comparison.`:'No prediction shares a compound, condition and endpoint with an observed measurement.'}</p>
+  ${C.bad.length?`<div class="note">Incompatible assay endpoints: the prediction set contains ${C.bad.map(esc).join(', ')}, which do not appear in the observed data. BioBridge will not compare measurements of different endpoints.</div>`:''}
+  <div class="row">${A.open?'<button class="b p" data-go="quality">Review open decisions</button>':''}</div>${matchBox}${up}`;
+ const groups=[...new Set(C.rows.map(crKey))];if(!groups.includes(selCR))selCR=groups[0];
+ return `<h2>Predictions miss observed viability by ${f1(C.mae)} percentage points on average</h2>
+ <p class="lead">Largest discrepancy: ${esc(condLabel(C.maxe))} \u2014 predicted ${f1(C.maxe.p)}%, observed ${f1(C.maxe.m)}% (n=${C.maxe.n}). Agreement between two datasets is not evidence that the model predicts drug safety or clinical outcome.
+ ${A.open?`<b>${pl(A.open,'decision')} still open, so these statistics may change.</b>`:''}</p>
+ <div class="grid g3" style="margin-top:18px">
+ ${kpi(C.rows.length,'Matched conditions',`${C.nObs} observed and ${C.nPred} predicted records`)}
+ ${kpi(f2(C.mae),'MAE (pp)','Mean absolute error')}
+ ${kpi(f2(C.rmse),'RMSE (pp)','Root mean squared error')}
+ ${kpi(sg(C.mbe),'MBE (pp)','Mean bias error, predicted \u2212 observed')}
+ ${kpi(C.r==null?'n/a':f2(C.r),'Pearson r','Linear correlation')}
+ ${kpi(C.rho==null?'n/a':f2(C.rho),'Spearman \u03c1','Rank correlation')}
+ ${kpi(C.sdres==null?'n/a':f2(C.sdres),'SD of residuals','Sample standard deviation')}
+ ${kpi(C.within10+'/'+C.rows.length,'Within 10 pp','Conditions inside a 10-point band')}</div>
+ <div class="card sec"><h3>Prediction model metadata</h3><div class="maps" style="margin-top:10px">
+ ${[['name','Model name'],['version','Model version'],['date','Prediction date'],['source','Prediction source'],['endpoint','Predicted endpoint']].map(([k,l])=>`<label>${l}<input data-model="${k}" value="${esc(m[k]||'')}" placeholder="Not supplied"></label>`).join('')}
+ <label>Mean model confidence<input value="${m.conf==null?'Not supplied':f2(m.conf)}" readonly></label></div>
+ <p class="mut sm" style="margin-top:10px">Values are read from the prediction file where the columns exist, and can be completed by hand. They are carried into the report.</p></div>
+ ${matchBox}
+ <div class="grid g2 sec"><div><h3>Predicted against observed</h3><p class="mut sm">Points on the dashed line are exact agreement. The orange point is the largest discrepancy.</p><svg class="ch" id="s1" role="img" aria-label="Scatter plot of predicted against observed viability. The same values appear in the table below."></svg></div>
+ <div><h3>Residual analysis</h3><p class="mut sm">Residual = predicted \u2212 observed. A trend here means the error depends on the measurement.</p><svg class="ch" id="s2" role="img" aria-label="Residual plot. The same values appear in the table below."></svg></div></div>
+ <div class="sec"><div class="row" style="margin:0 0 6px"><label style="max-width:360px">Concentration\u2013response analysis<select id="crsel">${groups.map(k=>`<option value="${esc(k)}" ${k===selCR?'selected':''}>${esc(crName(k))}</option>`).join('')}</select></label></div>
+ <div class="key"><span><i></i>Observed, mean \u00b1 SD</span><span><i class="q"></i>Predicted</span></div>
+ <svg class="ch" id="s3" role="img" aria-label="Concentration-response curve comparing observed and predicted viability. The same values appear in the table below."></svg></div>
+ <div class="sec"><h3>Matched conditions, largest discrepancy first</h3>${condTable(C)}</div>
+ <div class="sec"><h3>Records not compared</h3>
+ <p class="mut sm">${C.lost.length?`${pl(C.lost.length,'predicted condition')} had no compatible observed measurement: ${esc(C.lost.slice(0,5).map(condLabel).join('; '))}${C.lost.length>5?'; and others':''}.`:'Every predicted condition had a compatible observed measurement.'}
+ ${C.extra.length?` ${pl(C.extra.length,'observed condition')} had no prediction.`:''}</p>
+ ${C.bad.length?`<div class="note">Incompatible assay endpoints in the prediction set: ${C.bad.map(esc).join(', ')}. These are never compared against a different endpoint.</div>`:''}</div>
+ ${up}<div class="row"><button class="b p" data-go="report">Generate scientific report</button>
+ <button class="b" data-a="exportxl">Export evaluation table (CSV for Excel)</button></div>`};
+const condTable=C=>`<div class="scroll"><table><thead><tr><th>Experimental condition</th><th class="n">n</th><th class="n">Observed mean \u00b1 SD (%)</th><th class="n">Predicted (%)</th><th class="n">Residual (pp)</th><th>Replicate type</th></tr></thead><tbody>
+ ${C.rows.map(r=>`<tr><td>${esc(condLabel(r))}</td><td class="n">${r.n}</td><td class="n">${f1(r.m)}${r.s!=null?' \u00b1 '+f1(r.s):''}</td><td class="n">${f1(r.p)}</td><td class="n ${Math.abs(r.e)>=15?'critical':''}">${sg(r.e)}</td><td class="sm">${esc(r.types.join(', ')||'\u2014')}</td></tr>`).join('')}</tbody></table></div>`;
+
+VIEW.report=(A,C)=>{const m=C?.model,ex=A.live.filter(q=>q.out),rep=store.get('repmeta',{org:'',proj:'',obj:''});
+ const groups=C?[...new Set(C.rows.map(crKey))]:[];if(C&&!groups.includes(selCR))selCR=groups[0];
+ return `<div class="row np" style="margin:0 0 20px"><button class="b p" data-a="print">Print or save as PDF</button>
+ <button class="b" data-a="export" ${A.ready.length?'':'disabled'}>Export standardised dataset (CSV)</button>
+ <button class="b" data-a="exportxl" ${C?'':'disabled'}>Export evaluation table (CSV for Excel)</button></div>
+ <div class="card np" style="margin-bottom:22px"><h3>Report header</h3><div class="maps" style="margin-top:10px">
+ <label>Organisation<input data-rep="org" value="${esc(rep.org)}" placeholder="Your organisation"></label>
+ <label>Project title<input data-rep="proj" value="${esc(rep.proj)}" placeholder="Project or study title"></label>
+ <label>Study objective<input data-rep="obj" value="${esc(rep.obj)}" placeholder="What this analysis set out to establish"></label></div></div>
+ <div id="rep">
+ <h2>${esc(rep.proj||(D.sample?'Hepatic and renal toxicity screen':'Scientific data evaluation'))}</h2>
+ <p class="mut">${esc(rep.org?rep.org+' \u00b7 ':'')}Prepared with BioBridge AI on ${today()} \u00b7 Report version ${D.ver}.0${D.sample?' \u00b7 Synthetic demonstration dataset':''}</p>
+ ${rep.obj?`<h3>Study objective</h3><p>${esc(rep.obj)}</p>`:''}
+ <h3>Assay methodology and experimental metadata</h3>
+ <div class="scroll"><table><tbody>
+ ${[['Assay type','assay'],['Assay endpoint','endpoint'],['Organ / tissue model','organ'],['Cell source','cellsrc'],['Cell line','cellline'],['Measurement method','method'],['Normalisation method','norm'],['Replicate types','reptype'],['Control types','ctrl']]
+  .map(([l,k])=>{const v=D.map[k]>=0?[...new Set(D.rows.map(r=>String(r[D.map[k]]).trim()).filter(Boolean))]:[];
+   return `<tr><td>${l}</td><td>${v.length?esc(v.slice(0,8).join(', ')):'<span class="mut">Not supplied in the source file</span>'}</td></tr>`}).join('')}
+ <tr><td>Concentrations analysed</td><td>${[...new Set(A.ready.map(q=>fc(q.c)))].sort((a,b)=>a-b).join(', ')||'\u2014'} \u00b5M</td></tr>
+ <tr><td>Exposure durations</td><td>${[...new Set(A.ready.map(q=>q.t).filter(x=>x!=null))].sort((a,b)=>a-b).map(fc).join(', ')||'\u2014'} h</td></tr>
+ </tbody></table></div>
+ ${C&&C.rows.length?`<h3>Predictive model evaluation</h3>
+  <p>Predictions miss observed viability by ${f1(C.mae)} percentage points on average. The largest discrepancy is ${esc(condLabel(C.maxe))}: predicted ${f1(C.maxe.p)}%, observed ${f1(C.maxe.m)}%.</p>
+  <div class="scroll"><table><tbody>
+  <tr><td>Prediction model</td><td>${esc(m.name||'Not supplied')}${m.version?' , version '+esc(m.version):''}</td></tr>
+  <tr><td>Prediction date</td><td>${esc(m.date||'Not supplied')}</td></tr>
+  <tr><td>Prediction source</td><td>${esc(m.source||'Not supplied')}</td></tr>
+  <tr><td>Predicted endpoint</td><td>${esc(m.endpoint||'Not supplied')}</td></tr>
+  <tr><td>Mean model confidence</td><td>${m.conf==null?'Not supplied':f2(m.conf)}</td></tr></tbody></table></div>
+  <div class="grid g3" style="margin-top:14px">${kpi(C.rows.length,'Matched conditions')}${kpi(f2(C.mae),'MAE (pp)')}${kpi(f2(C.rmse),'RMSE (pp)')}${kpi(sg(C.mbe),'MBE (pp)')}${kpi(C.r==null?'n/a':f2(C.r),'Pearson r')}${kpi(C.rho==null?'n/a':f2(C.rho),'Spearman \u03c1')}</div>
+  <div class="grid g2"><div><h4>Predicted against observed</h4><svg class="ch" id="s1"></svg></div><div><h4>Residual analysis</h4><svg class="ch" id="s2"></svg></div></div>
+  <h4>Concentration\u2013response analysis: ${esc(crName(selCR))}</h4>
+  <div class="key"><span><i></i>Observed, mean \u00b1 SD</span><span><i class="q"></i>Predicted</span></div><svg class="ch" id="s3"></svg>
+  <h4>Results by experimental condition</h4>${condTable(C)}
+  <h4>Records not compared</h4><p class="sm">${C.lost.length?`${pl(C.lost.length,'predicted condition')} had no compatible observed measurement.`:'Every predicted condition was matched.'} ${C.extra.length?pl(C.extra.length,'observed condition')+' had no prediction.':''} Matching required compound${C.opt.organ?', organ or tissue model':''}${C.opt.endpoint?', assay endpoint':''}${C.opt.norm?', normalisation method':''}${C.opt.time?', exposure duration':''} and concentration to agree.${C.bad.length?' Incompatible endpoints present in the prediction set: '+esc(C.bad.join(', '))+'.':''}</p>`
+  :'<h3>Predictive model evaluation</h3><p>No prediction set was evaluated in this report.</p>'}
+ <h3>Data quality findings</h3>
+ <p>${A.ready.length} of ${D.rows.length} records were used. ${A.Q.filter(q=>q.gone).length} excluded as duplicate records, ${ex.length} excluded by validation or researcher decision, ${A.live.filter(q=>q.wait&&!q.out).length} still awaiting a decision, ${A.ctrls.length} held apart as controls.</p>
+ <div class="scroll"><table><thead><tr><th>Severity</th><th>Finding</th><th class="n">Records</th><th>Status</th></tr></thead><tbody>
+ ${A.I.map(i=>`<tr><td><span class="tag ${i.sev}">${sevName[i.sev]}</span></td><td>${esc(i.title)}</td><td class="n">${i.rows.length||'\u2014'}</td><td class="sm">${D.dec[i.id]?esc(D.dec[i.id]==='yes'?i.yes:i.no):(i.yes?'Awaiting approval':'Excluded automatically')}</td></tr>`).join('')||'<tr><td colspan="4">No issues identified.</td></tr>'}
+ </tbody></table></div>
+ <h3>Excluded records and reasons</h3>
+ ${ex.length?`<div class="scroll"><table><thead><tr><th class="n">Source row</th><th>Sample ID</th><th>Compound</th><th>Reason</th></tr></thead><tbody>
+  ${ex.slice(0,60).map(q=>{const why=A.I.filter(i=>i.rows.includes(q.i)&&(D.dec[i.id]||!i.yes)).map(i=>i.title);
+   return `<tr><td class="n">${q.i+2}</td><td>${esc(q.sample||'\u2014')}</td><td>${esc(q.compound||'\u2014')}</td><td class="sm">${esc(why.join('; ')||'Validation')}</td></tr>`}).join('')}
+  </tbody></table></div>${ex.length>60?`<p class="sm mut">Showing the first 60 of ${ex.length}.</p>`:''}`:'<p>No records were excluded.</p>'}
+ <h3>Data transformation log</h3>
+ ${D.log.length?`<div class="scroll"><table><thead><tr><th>Time</th><th>Finding</th><th>Decision recorded</th><th class="n">Records</th></tr></thead><tbody>
+  ${D.log.map(l=>`<tr><td class="mono sm">${esc(l.t)}</td><td>${esc(l.w)}</td><td>${esc(l.d)}</td><td class="n">${l.n}</td></tr>`).join('')}</tbody></table></div>`:'<p>No transformations have been applied.</p>'}
+ <h3>Statistical methods</h3><ul>
+ <li>Replicates within an experimental condition are summarised as an arithmetic mean; SD is the sample standard deviation (n\u22121).</li>
+ <li>Residual = predicted \u2212 observed, in percentage points. MAE is the mean absolute residual, RMSE the root mean squared residual, MBE the mean residual.</li>
+ <li>Pearson r measures linear correlation; Spearman \u03c1 measures rank correlation. Both are reported only where at least three conditions were matched.</li>
+ <li>A potential replicate outlier is one more than ${VC.outMin} percentage points and more than ${VC.outK} scaled median absolute deviations from its group median. Outliers are never removed automatically.</li>
+ <li>A measurement outside ${VC.viaMin}% to ${VC.viaMax}% is flagged for review, not treated as invalid: normalised readouts can legitimately exceed 100%.</li>
+ <li>Conditions with fewer than ${VC.minRep} replicates are flagged; their statistics carry greater uncertainty.</li></ul>
+ <h3>Scientific limitations</h3><ul>
+ <li>This report describes agreement between two supplied datasets. It does not establish that the model predicts toxicity, drug safety or any clinical outcome.</li>
+ <li>Correlation alone does not demonstrate predictive accuracy; MAE, RMSE, MBE and the residual plot should be read together.</li>
+ <li>Statistics are computed only from records that passed validation and researcher approval; excluded records are listed above.</li>
+ <li>BioBridge AI is research software for evaluation. It is not a validated clinical system and carries no FDA, GxP, SOC 2, ISO or 21 CFR Part 11 compliance claim.</li>
+ ${D.sample?'<li>All data in this report is a synthetic demonstration dataset. No real compound, donor or experiment is represented.</li>':''}</ul>
+ <h3>Source files and checksums</h3>
+ <p class="mono sm" style="overflow-wrap:anywhere">${esc(D.name)} \u00b7 ${D.rows.length} records \u00b7 ingested ${esc(D.at)}<br>SHA-256 ${D.hash}
+ ${P?`<br><br>${esc(P.name)} \u00b7 ${P.rows.length} records \u00b7 ingested ${esc(P.at)}<br>SHA-256 ${P.hash}`:''}</p>
+ <h3>Researcher observations</h3>
+ <textarea id="obs" rows="4" placeholder="Your interpretation, caveats and next steps" aria-label="Researcher observations">${esc(D.obs||'')}</textarea>
+ <p class="sm mut" style="margin-top:14px">Report version ${D.ver}.0 \u00b7 generated ${now()} \u00b7 BioBridge AI demonstration build</p></div>`};
+
+VIEW.lineage=(A)=>{const st=[
+ ['Source file',esc(D.name),`${D.rows.length} records \u00b7 ${(D.bytes/1024).toFixed(1)} KB \u00b7 ingested ${esc(D.at)}`,`SHA-256 ${D.hash.slice(0,32)}\u2026`],
+ ['Ingested dataset',`${D.head.length} source columns`,`${FIELDS.filter(f=>D.map[f.k]>=0).length} mapped to scientific fields`,''],
+ ['Standardised dataset',`${D.log.filter(l=>l.d!=='Undone').length} transformations`,'Units converted to \u00b5M and hours; identifiers reconciled','Originals preserved on every record'],
+ ['Validated dataset',`${A.ready.length} analysis-ready`,`${A.live.filter(q=>q.out).length} excluded \u00b7 ${A.live.filter(q=>q.wait&&!q.out).length} pending`,''],
+ ['Scientific analysis',P?'Predicted against observed':'Descriptive statistics',P?esc(P.name):'No prediction set loaded',''],
+ ['Research report',`Version ${D.ver}.0`,'Generated on demand','']];
+ return `<h2>Data Lineage &amp; Traceability</h2><p class="lead">Every record keeps its original value. This chain shows how the source file became the analysed dataset, and what was changed on the way.</p>
+ <div class="note i">This is an application-level provenance record for research use. It is not a certified regulatory audit trail: anyone with access to this browser can clear it.</div>
+ <div class="lin">${st.map(([h,a,b,c])=>`<div><h4>${h}</h4><p>${a}</p><p>${b}</p>${c?`<span class="mono mut">${c}</span>`:''}</div>`).join('')}</div>
+ <div class="sec"><h3>Transformation history</h3>
+ ${D.log.length?`<div class="scroll"><table><thead><tr><th>Time</th><th>Finding</th><th>Decision</th><th class="n">Records</th><th>Version</th></tr></thead><tbody>
+  ${D.log.map((l,i)=>`<tr><td class="mono sm">${esc(l.t)}</td><td>${esc(l.w)}</td><td>${esc(l.d)}</td><td class="n">${l.n}</td><td class="mono sm">${D.ver}.${i+1}</td></tr>`).join('')}</tbody></table></div>`
+  :'<p class="mut sm" style="margin-top:8px">No transformations recorded yet.</p>'}</div>
+ <div class="sec"><h3>Original and standardised values</h3><p class="mut sm">A record-level comparison of what the file supplied against what the analysis uses.</p>
+ <div class="scroll"><table><thead><tr><th class="n">Row</th><th>Sample ID</th><th>Compound as supplied</th><th>Compound used</th><th>Concentration as supplied</th><th class="n">Standardised (\u00b5M)</th><th>Duration as supplied</th><th class="n">Standardised (h)</th><th>Status</th></tr></thead><tbody>
+ ${A.Q.slice(0,80).map(q=>{const raw=D.rows[q.i],g=k=>D.map[k]>=0?String(raw[D.map[k]]).trim():'';
+  const stat=q.gone?'Duplicate removed':q.ctrl?q.ctrl:q.out?'Excluded':q.wait?'Pending decision':'Analysis-ready';
+  return `<tr><td class="n">${q.i+2}</td><td>${esc(q.sample||'\u2014')}</td><td>${esc(g('compound')||'\u2014')}</td><td>${esc(q.compound||'\u2014')}</td>
+  <td class="mono sm">${esc(q.cRaw||g('conc')||'\u2014')}</td><td class="n">${q.c==null?'\u2014':fc(q.c)}</td>
+  <td class="mono sm">${esc(q.tRaw||g('time')||'\u2014')}</td><td class="n">${q.t==null?'\u2014':fc(q.t)}</td><td class="sm">${esc(stat)}</td></tr>`}).join('')}
+ </tbody></table></div>${A.Q.length>80?`<p class="sm mut">Showing the first 80 of ${A.Q.length} records.</p>`:''}</div>`};
+
+VIEW.projects=()=>{const pr=store.get('projects',[]),fl=store.get('flows',[]),tp=store.get('maps',[]);
+ return `<h2>Projects &amp; Workflows</h2><p class="lead">Save the current dataset, mapping, validation settings and approved decisions as a project you can reopen, or as a reusable workflow you can run against the next file.</p>
+ <div class="note">Projects are stored in this browser only, using local storage. They are not uploaded, not backed up and not shared between devices or browsers, and clearing your browsing data removes them. Export anything you need to keep. Enterprise-grade storage is not implemented in this demonstration build.</div>
+ <div class="card sec"><h3>Save the current state</h3>
+ <div class="row" style="margin-top:10px"><label style="flex:1;min-width:220px">Project name<input id="pname" value="${esc(projName)}" placeholder="e.g. Hepatotoxicity screen, run 4"></label></div>
+ <div class="row"><button class="b p" data-a="saveproj">Save project</button><button class="b" data-a="saveflow">Save as reusable workflow</button></div>
+ <p class="mut sm" style="margin-top:10px">A workflow stores the field mapping, validation thresholds and the standardisation decisions you approved, so the same processing can be replayed on a new file. It does not store the data.</p></div>
+ <div class="sec"><h3>Saved projects</h3>
+ ${pr.length?`<div class="scroll"><table><thead><tr><th>Project</th><th>Dataset</th><th class="n">Records</th><th>Saved</th><th class="n">Actions</th></tr></thead><tbody>
+  ${pr.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td class="sm">${esc(p.dname)}${p.pname?'<br><span class="mut">+ '+esc(p.pname)+'</span>':''}</td><td class="n">${p.rows}</td><td class="sm">${esc(p.at)}</td>
+   <td class="n"><button class="b sm" data-open="${i}">Open</button> <button class="b sm" data-expp="${i}">Export</button> <button class="b sm" data-delp="${i}">Delete</button></td></tr>`).join('')}
+  </tbody></table></div>`:'<p class="mut sm" style="margin-top:8px">No projects saved yet.</p>'}</div>
+ <div class="sec"><h3>Reusable workflows</h3>
+ ${fl.length?`<div class="scroll"><table><thead><tr><th>Workflow</th><th>Steps</th><th class="n">Runs</th><th>Last run</th><th class="n">Actions</th></tr></thead><tbody>
+  ${fl.map((f,i)=>`<tr><td><b>${esc(f.name)}</b></td><td class="sm">${esc(f.steps.join(' \u2192 '))}</td><td class="n">${f.runs||0}</td><td class="sm">${esc(f.last||'\u2014')}</td>
+   <td class="n"><button class="b sm" data-run="${i}">Run on current dataset</button> <button class="b sm" data-dupf="${i}">Duplicate</button> <button class="b sm" data-delf="${i}">Delete</button></td></tr>`).join('')}
+  </tbody></table></div>`:`<p class="mut sm" style="margin-top:8px">No workflows saved yet. A typical one is: Ingest dataset \u2192 Map fields \u2192 Standardise units \u2192 Validate \u2192 Review issues \u2192 Evaluate predictions \u2192 Generate report.</p>`}</div>
+ <div class="sec"><h3>Mapping templates</h3>
+ ${tp.length?`<div class="scroll"><table><thead><tr><th>Template</th><th class="n">Fields</th><th class="n">Actions</th></tr></thead><tbody>
+  ${tp.map((t,i)=>`<tr><td>${esc(t.name)}</td><td class="n">${Object.keys(t.byName).length}</td><td class="n"><button class="b sm" data-applymap="${i}">Apply</button> <button class="b sm" data-delmap="${i}">Delete</button></td></tr>`).join('')}
+  </tbody></table></div>`:'<p class="mut sm" style="margin-top:8px">No mapping templates saved. Create one in Data Ingestion.</p>'}</div>
+ <div class="row"><button class="b" data-a="wipe">Delete all locally stored data</button></div>`};
+
+VIEW.settings=()=>`<h2>Validation Settings</h2><p class="lead">Scientific thresholds differ between assays and laboratories. These settings apply to every dataset processed in this browser and are recorded in the report.</p>
+ <div class="grid g2" style="margin-top:18px">
+ <div class="card"><h3>Plausible measurement range</h3><p class="mut sm" style="margin-top:6px">Values outside this range are flagged for review, never treated as invalid. Normalised readouts above 100% are common and legitimate.</p>
+  <div class="maps"><label>Lower bound (%)<input type="number" data-vc="viaMin" value="${VC.viaMin}" step="any"></label><label>Upper bound (%)<input type="number" data-vc="viaMax" value="${VC.viaMax}" step="any"></label></div></div>
+ <div class="card"><h3>Replicate expectations</h3><p class="mut sm" style="margin-top:6px">Conditions below the minimum are flagged so the extra uncertainty is visible.</p>
+  <div class="maps"><label>Minimum replicates per condition<input type="number" data-vc="minRep" value="${VC.minRep}" min="1" step="1"></label></div>
+  <label class="chk"><input type="checkbox" data-vc="strictRep" ${VC.strictRep?'checked':''}><span>Require approval before pooling technical and biological replicates</span></label></div>
+ <div class="card"><h3>Outlier detection</h3><p class="mut sm" style="margin-top:6px">A replicate is flagged when it exceeds both thresholds, measured against its group median. Flagged values are never removed automatically.</p>
+  <div class="maps"><label>Scaled MAD multiplier<input type="number" data-vc="outK" value="${VC.outK}" step="0.1" min="1"></label><label>Minimum deviation (pp)<input type="number" data-vc="outMin" value="${VC.outMin}" step="any" min="0"></label></div></div>
+ <div class="card"><h3>Structural checks</h3>
+  <label class="chk"><input type="checkbox" data-vc="strictNorm" ${VC.strictNorm?'checked':''}><span>Block averaging across different normalisation methods</span></label>
+  <label class="chk"><input type="checkbox" data-vc="needCtrl" ${VC.needCtrl?'checked':''}><span>Require a vehicle, negative or untreated control for each organ or tissue model</span></label>
+  <label class="chk"><input type="checkbox" data-vc="dupSample" ${VC.dupSample?'checked':''}><span>Flag duplicate sample identifiers carrying different measurements</span></label></div></div>
+ <div class="row"><button class="b" data-a="vcreset">Restore defaults</button><button class="b p" data-go="quality">Re-run validation</button></div>`;
+
+VIEW.discovery=()=>{const opts=['Custom scientific workflows','Laboratory instrument integrations','Additional file formats','Specialised assay support','Automated reporting','Private or on-premises deployment','New software capabilities','A paid pilot consultation'];
+ return `<h2>What Is Slowing Down Your Research?</h2><p class="lead">This build is an early demonstration. Tell us which part of your data work costs the most time and we will say honestly whether software would help.</p>
+ <div class="card sec"><div id="dform">
+ <fieldset><legend>What would be most useful</legend>${opts.map((o,i)=>`<label class="chk"><input type="checkbox" data-need="${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</fieldset>
+ <div class="maps" style="margin-top:14px"><label>Your name<input id="dn" autocomplete="name"></label><label>Organisation<input id="do" autocomplete="organization"></label><label>Email<input id="de" type="email" autocomplete="email"></label></div>
+ <label style="margin-top:12px">What slows your team down today?<textarea id="dm" placeholder="For example: four instruments export different formats and every report is rebuilt by hand."></textarea></label>
+ <div class="row"><button class="b p" data-a="need">Open this in my email app</button><button class="b" data-a="needcopy">Copy to clipboard</button></div>
+ <p class="mut sm" style="margin-top:12px">Nothing is transmitted from this page. The button prepares a message in your own email application, and it is only sent when you press send there. You can also write to <a href="mailto:nextwavewebdesignsac@gmail.com">nextwavewebdesignsac@gmail.com</a> or call (916) 822-6075.</p>
+ <p class="mut sm" id="dout" role="status"></p></div></div>`};
+
+/* ---------- rendering ---------- */
+function navHTML(A){return NAV.map(([sec,items])=>`<div class="navsec">${sec}</div>`+items.map(([k,l,p])=>{
+ const c=k==='quality'&&A?A.open:0;
+ return `<button data-go="${k}" ${view===k?'aria-current="page"':''} title="${esc(l)}">
+ <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span class="navtxt">${esc(l)}</span>${c?`<span class="cnt hot">${c}</span>`:''}</button>`}).join('')).join('')}
+
+function draw(){const A=analyze(D),C=evaluate(A);
+ $('#nav').innerHTML=navHTML(A);
+ $('#synth').innerHTML=D.sample
+  ? 'Synthetic demonstration dataset. Every compound, donor and measurement below is invented for demonstration; no real experiment is represented.'
+  : `Working dataset: <b>${esc(D.name)}</b> \u00b7 ${D.rows.length} records \u00b7 processed entirely in this browser.`;
+ $('#proj').textContent=projName||'No project';
+ document.title=TITLE[view]+' | BioBridge AI';
+ $('#main').innerHTML=VIEW[view](A,C);
+ plot(C);
+ return{A,C}}
+function plot(C){if(!C||!C.rows.length)return;
+ if($('#s1'))scatterCh($('#s1'),C);if($('#s2'))residCh($('#s2'),C);if($('#s3'))crCh($('#s3'),C,selCR)}
+const go=v=>{view=v;document.body.classList.remove('navopen');draw();scrollTo(0,0)};
+function logDec(i,x){D.log.push({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),
+ w:i.title+(i.mw?` (MW ${D.mw[i.mw]||'not supplied'} g/mol)`:''),d:x==='yes'?i.yes:x==='no'?i.no:'Undone',n:i.rows.length})}
+const decide=(i,x)=>{D.dec[i.id]=x;logDec(i,x)};
+
+/* ---------- file handling ---------- */
+async function load(file,kind){try{
+ if(file.size>2e7)throw Error('This demonstration reads files up to 20 MB.');
+ const d=await readTable(file.name,await file.arrayBuffer());
+ if(kind==='pred'){P=d;view='evaluate'}else{D=d;P=null;projName='';view='ingest';allRows=false}
+ draw();$('#synth').textContent=`Ingested ${file.name}: ${d.rows.length} records, ${d.head.length} columns.`}
+catch(e){draw();$('#synth').textContent=`Could not read ${file.name}. ${e.message}`;scrollTo(0,0)}}
+const csvq=c=>{c=String(c??'');if(/^[=+@\t]|^-(?![\d.])/.test(c))c="'"+c;return /[",\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
+const toCSV=rows=>rows.map(r=>r.map(csvq).join(',')).join('\r\n');
+function save(name,text,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:type||'text/csv;charset=utf-8'}));
+ a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* ---------- storage actions ---------- */
+const snapshot=()=>({name:projName||'Untitled project',dname:D.name,pname:P?.name||'',rows:D.rows.length,at:now(),
+ state:{D:{...D,rows:D.rows.slice(0,4000)},P:P?{...P,rows:P.rows.slice(0,4000)}:null,VC,MATCH,projName}});
+function saveProject(){projName=($('#pname')?.value||'').trim()||projName||'Untitled project';
+ const pr=store.get('projects',[]),snap=snapshot();
+ const i=pr.findIndex(p=>p.name===snap.name);if(i>=0)pr[i]=snap;else pr.push(snap);
+ if(!store.set('projects',pr))return alert('This browser refused to store the project. It may be out of local storage space, or storage may be disabled.');
+ draw()}
+function saveFlow(){const name=($('#pname')?.value||'').trim()||'Workflow '+(store.get('flows',[]).length+1);
+ const fl=store.get('flows',[]);
+ fl.push({name,byName:mapByName(D),vc:{...VC},match:{...MATCH},dec:Object.keys(D.dec).filter(k=>D.dec[k]==='yes'&&/^(name|conc|time|mass|frac|dup)/.test(k)),mw:{...D.mw},
+  steps:['Ingest dataset','Map experimental fields','Standardise units','Validate','Review issues','Evaluate predictions','Generate report'],runs:0,last:''});
+ store.set('flows',fl);draw()}
+function runFlow(i){const fl=store.get('flows',[]),f=fl[i];if(!f)return;
+ applyMapByName(D,f.byName);VC={...VC,...f.vc};saveVC();MATCH={...MATCH,...f.match};D.mw={...f.mw,...D.mw};
+ const A=analyze(D);let n=0;
+ A.I.forEach(x=>{if(x.yes&&!D.dec[x.id]&&x.routine&&(!x.mw||x.ok)){decide(x,'yes');n++}});
+ D.ver++;f.runs=(f.runs||0)+1;f.last=now();fl[i]=f;store.set('flows',fl);
+ view='quality';draw();
+ $('#synth').textContent=`Workflow "${f.name}" applied: mapping and thresholds restored, ${pl(n,'routine standardisation')} approved. Remaining decisions need your judgment.`}
+
+/* ---------- guided demonstration ---------- */
+const TOUR=[
+ {v:'ingest',sel:'.raw',h:'1. Ingest a synthetic laboratory dataset',p:'The source file is shown exactly as supplied, with every data quality issue shaded in place. Nothing in the original is altered.'},
+ {v:'ingest',sel:'fieldset',h:'2. Confirm the experimental field mapping',p:'Study, compound, biological model, assay, replicate, control and measurement fields are detected from the headings. Save the mapping as a template for the next file from the same source.'},
+ {v:'quality',sel:'.iss',h:'3. Review the data quality issues identified',p:'Unit conversions, inconsistent identifiers, duplicates, replicate structure and normalisation are each explained in plain language, with the arithmetic shown.'},
+ {v:'quality',sel:'[data-a=routine]',h:'4. Approve only the routine standardisations',p:'One action clears unit conversions, identifier spelling and exact duplicates. Potential outliers, unexpected measurements and replicate pooling always stay with the researcher.'},
+ {v:'evaluate',sel:'.grid.g3',h:'5. Evaluate predictions against measurements',p:'MAE, RMSE, MBE, Pearson r and Spearman rho are computed only from conditions that match on compound, model, endpoint, normalisation, concentration and duration.'},
+ {v:'evaluate',sel:'#s2',h:'6. Identify scientific discrepancies',p:'The residual plot shows whether the error depends on the measurement. Hover any point for the underlying condition and replicate count.'},
+ {v:'lineage',sel:'.lin',h:'7. Trace every value back to the source',p:'Source file and checksum, standardised dataset, validated dataset, analysis and report, with the original and converted value kept side by side for every record.'},
+ {v:'report',sel:'#rep',h:'8. Generate a traceable report',p:'Methodology, metadata, quality findings, excluded records with reasons, the transformation log, statistical methods, limitations and checksums. Print it or save it as a PDF.'},
+ {v:'projects',sel:'.card',h:'9. Save the work as a reusable workflow',p:'Store the mapping, thresholds and approved standardisations, then replay them on the next file. Projects and workflows stay in this browser.'},
+];
+let tstep=-1;
+function tour(n){const T=$('#tour');$$('.hl').forEach(e=>e.classList.remove('hl'));
+ if(n<0||n>=TOUR.length){tstep=-1;T.classList.remove('on');draw();return}
+ tstep=n;const s=TOUR[n];
+ if(view!==s.v){view=s.v;draw()}
+ T.classList.add('on');$('#tourh').textContent=s.h;$('#tourp').textContent=s.p;
+ $('#tstep').textContent=`${n+1} of ${TOUR.length}`;$('#tback').disabled=n===0;
+ $('#tnext').textContent=n===TOUR.length-1?'Finish':'Next';
+ const el=$(s.sel);const box=$('#tourbox');
+ if(el){el.classList.add('hl');el.scrollIntoView({block:'center',behavior:'auto'});
+  const r=el.getBoundingClientRect(),bw=Math.min(330,innerWidth-24);
+  let top=r.bottom+14;if(top+230>innerHeight)top=Math.max(12,r.top-220);
+  box.style.transform='none';box.style.left=Math.max(12,Math.min(r.left,innerWidth-bw-12))+'px';box.style.top=top+'px'}
+ else{box.style.left='50%';box.style.top='30%';box.style.transform='translate(-50%,0)'}
+ $('#tnext').focus()}
+
+/* ---------- global search ---------- */
+function searchNow(t){const box=$('#qres');qTerm=t.trim().toLowerCase();
+ if(qTerm.length<2){box.hidden=true;box.innerHTML='';return}
+ const A=analyze(D),hit=[];
+ A.I.forEach(i=>{if((i.title+' '+i.text).toLowerCase().includes(qTerm))hit.push(['quality','Data quality issue',i.title])});
+ [...new Set(D.rows.map(r=>D.map.compound>=0?r[D.map.compound]:'').filter(Boolean))]
+  .filter(c=>c.toLowerCase().includes(qTerm)).slice(0,5).forEach(c=>hit.push(['ingest','Compound in the dataset',c]));
+ FIELDS.filter(f=>f.l.toLowerCase().includes(qTerm)).slice(0,5)
+  .forEach(f=>hit.push(['ingest','Experimental field',f.l+(D.map[f.k]>=0?' \u2014 mapped to "'+D.head[D.map[f.k]]+'"':' \u2014 not supplied')]));
+ store.get('projects',[]).filter(p=>p.name.toLowerCase().includes(qTerm)).forEach(p=>hit.push(['projects','Saved project',p.name]));
+ NAV.flatMap(s=>s[1]).filter(n=>n[1].toLowerCase().includes(qTerm)).forEach(n=>hit.push([n[0],'Workspace',n[1]]));
+ box.innerHTML=hit.length?hit.slice(0,12).map(([v,k,l])=>`<button data-go="${v}"><b>${esc(l)}</b><small>${esc(k)}</small></button>`).join('')
+  :'<button disabled style="color:var(--mut)">No match in the loaded data</button>';
+ box.hidden=false}
+
+/* ---------- exports ---------- */
+function standardCSV(A){const g=(i,k)=>D.map[k]>=0?D.rows[i][D.map[k]]:'';
+ const head=['Source row','Study ID','Experiment ID','Sample ID','Compound ID','Compound (standardised)','Compound (as supplied)',
+  'Organ / tissue model','Assay type','Assay endpoint','Cell line','Donor ID','Batch ID','Chip ID','Replicate ID','Replicate type',
+  'Concentration (uM, standardised)','Concentration (as supplied)','Exposure (h, standardised)','Exposure (as supplied)',
+  'Viability % (standardised)','Viability (as supplied)','Normalisation method','Measurement method'];
+ return toCSV([head,...A.ready.map(q=>[q.i+2,q.study,q.exp,q.sample,q.cid,q.compound,g(q.i,'compound'),q.organ,q.assay,q.endpoint,
+  q.cellline,q.donor,q.batch,q.chip,q.rep,q.reptype,fc(q.c),q.cRaw||g(q.i,'conc'),q.t==null?'':fc(q.t),q.tRaw||g(q.i,'time'),
+  f1(q.v),q.vRaw,q.norm,q.method])])}
+function evalCSV(C){return toCSV([['Compound','Organ / tissue model','Assay endpoint','Normalisation','Concentration (uM)','Exposure (h)',
+ 'Replicates (n)','Observed mean (%)','Observed SD','Predicted (%)','Residual (pp)','Absolute residual (pp)'],
+ ...C.rows.map(r=>[r.compound,r.organ,r.endpoint,r.norm,fc(r.c),r.t==null?'':fc(r.t),r.n,f1(r.m),r.s==null?'':f1(r.s),f1(r.p),f1(r.e),f1(Math.abs(r.e))]),
+ [],['Summary statistic','Value','Unit'],['Matched conditions',C.rows.length,'count'],['MAE',f2(C.mae),'percentage points'],
+ ['RMSE',f2(C.rmse),'percentage points'],['MBE',f2(C.mbe),'percentage points'],
+ ['Pearson r',C.r==null?'n/a':f2(C.r),'coefficient'],['Spearman rho',C.rho==null?'n/a':f2(C.rho),'coefficient'],
+ ['SD of residuals',C.sdres==null?'n/a':f2(C.sdres),'percentage points'],
+ [],['Model name',C.model.name||'Not supplied',''],['Model version',C.model.version||'Not supplied',''],
+ ['Prediction date',C.model.date||'Not supplied',''],['Source file',C.model.source||'',''],
+ ['Observed source',D.name,''],['Observed SHA-256',D.hash,''],['Prediction SHA-256',P?P.hash:'','']])}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,label.b');if(!b)return;const s=b.dataset;
+ if(!D&&!s.go)return;
+ const A=D?analyze(D):null,find=id=>A.I.find(i=>i.id===id);
+ if(s.go!==undefined){$('#qres').hidden=true;$('#q').value='';return go(s.go)}
+ if(s.y)return decide(find(s.y),'yes'),draw();
+ if(s.n)return decide(find(s.n),'no'),draw();
+ if(s.u){const i=find(s.u);delete D.dec[s.u];logDec(i,'undo');return draw()}
+ if(s.open!==undefined){const p=store.get('projects',[])[+s.open];if(!p)return;
+  D=p.state.D;P=p.state.P;VC={...VCDEF,...p.state.VC};MATCH={...MATCH,...p.state.MATCH};projName=p.name;saveVC();view='mission';return draw()}
+ if(s.delp!==undefined){const pr=store.get('projects',[]);if(!confirm(`Delete the project "${pr[+s.delp]?.name}"? This cannot be undone.`))return;
+  pr.splice(+s.delp,1);store.set('projects',pr);return draw()}
+ if(s.expp!==undefined){const p=store.get('projects',[])[+s.expp];if(p)save(p.name.replace(/[^\w .-]+/g,'_')+'.json',JSON.stringify(p,null,1),'application/json');return}
+ if(s.run!==undefined)return runFlow(+s.run);
+ if(s.dupf!==undefined){const fl=store.get('flows',[]),f=fl[+s.dupf];if(!f)return;
+  fl.push({...f,name:f.name+' (copy)',runs:0,last:''});store.set('flows',fl);return draw()}
+ if(s.delf!==undefined){const fl=store.get('flows',[]);fl.splice(+s.delf,1);store.set('flows',fl);return draw()}
+ if(s.applymap!==undefined){const t=store.get('maps',[])[+s.applymap];if(!t)return;
+  applyMapByName(D,t.byName);D.dec={};D.log=[];D.ver++;view='ingest';return draw()}
+ if(s.delmap!==undefined){const tp=store.get('maps',[]);tp.splice(+s.delmap,1);store.set('maps',tp);return draw()}
+ switch(s.a){
+  case'all':allRows=!allRows;return draw();
+  case'reset':return sample();
+  case'print':return print();
+  case'routine':{let n=0;A.I.forEach(i=>{if(i.yes&&!D.dec[i.id]&&i.routine&&(!i.mw||i.ok)){decide(i,'yes');n++}});return draw()}
+  case'export':return save('biobridge_standardised_dataset.csv',standardCSV(A));
+  case'exportxl':{const C=evaluate(A);if(C)save('biobridge_model_evaluation.csv',evalCSV(C));return}
+  case'dl-obs':return save('synthetic_lab_results.csv',SAMPLE_OBS);
+  case'dl-pred':return save('synthetic_model_predictions.csv',SAMPLE_PRED);
+  case'savemap':{const name=prompt('Name this mapping template','Mapping for '+D.name);if(!name)return;
+   const tp=store.get('maps',[]);tp.push({name,byName:mapByName(D)});store.set('maps',tp);return draw()}
+  case'saveproj':return saveProject();
+  case'saveflow':return saveFlow();
+  case'vcreset':VC={...VCDEF};saveVC();return draw();
+  case'wipe':if(confirm('Delete every project, workflow, mapping template and validation setting stored in this browser? This cannot be undone.')){
+    ['projects','flows','maps','vc','repmeta'].forEach(store.del);VC={...VCDEF};projName='';return draw()}return;
+  case'need':case'needcopy':{
+   const picked=$$('[data-need]:checked').map(x=>x.value);
+   const body=`Name: ${$('#dn').value}\nOrganisation: ${$('#do').value}\nEmail: ${$('#de').value}\n\nMost useful:\n${picked.map(p=>'- '+p).join('\n')||'- (none selected)'}\n\nWhat slows the team down:\n${$('#dm').value}\n\nSent from the BioBridge AI demonstration build.`;
+   if(s.a==='needcopy'){navigator.clipboard?.writeText(body).then(()=>{$('#dout').textContent='Copied. Paste it into an email to nextwavewebdesignsac@gmail.com.'},
+     ()=>{$('#dout').textContent='This browser blocked the clipboard. Select the text in the boxes above and copy it by hand.'});return}
+   location.href=`mailto:nextwavewebdesignsac@gmail.com?subject=${encodeURIComponent('BioBridge AI: research needs')}&body=${encodeURIComponent(body)}`;
+   $('#dout').textContent='Your email application should now be open with the message ready. Nothing has been sent from this page: it is sent only when you press send there.';
+   return}}
+ if(b.id==='tnext')return tour(tstep+1);
+ if(b.id==='tback')return tour(tstep-1);
+ if(b.id==='tend')return tour(-1);
+ if(b.id==='tourbtn'){view='ingest';return tour(0)}
+ if(b.id==='navbtn'){if(innerWidth<=900)document.body.classList.toggle('navopen');else document.body.classList.toggle('narrow');return}
+ if(b.id==='theme'){const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';b.textContent=dark?'Light':'Dark';store.set('theme',dark?'dark':'light');return plot(evaluate(analyze(D)))}
+});
+document.addEventListener('change',e=>{const t=e.target,s=t.dataset;
+ if(s.in)return t.files[0]&&load(t.files[0],s.in==='pred'?'pred':'obs');
+ if(s.map!==undefined){D.map[s.map]=+t.value;D.dec={};D.log=[];D.ver++;return draw()}
+ if(s.match!==undefined){MATCH[s.match]=t.checked;return draw()}
+ if(s.vc!==undefined){VC[s.vc]=t.type==='checkbox'?t.checked:(+t.value||0);saveVC();return draw()}
+ if(t.id==='usemap'&&t.value!==''){const tp=store.get('maps',[])[+t.value];if(tp){applyMapByName(D,tp.byName);D.dec={};D.log=[];D.ver++;draw()}return}
+ if(t.id==='crsel'){selCR=t.value;return plot(evaluate(analyze(D)))}
+});
+document.addEventListener('input',e=>{const t=e.target,s=t.dataset;
+ if(t.id==='obs')return void(D.obs=t.value);
+ if(t.id==='pname')return void(projName=t.value);
+ if(t.id==='q')return searchNow(t.value);
+ if(s.mw!==undefined){const v=+t.value;if(v>0){D.mw[s.mw]=v;const id=t.closest('.acts')?.querySelector('[data-y]')?.dataset.y;
+   draw();const el=$$('[data-y]').find(x=>x.dataset.y===id);if(el){el.disabled=false;el.focus()}}return}
+ if(s.model!==undefined&&P){P.meta={...(P.meta||{}),[s.model]:t.value};return}
+ if(s.rep!==undefined){const r=store.get('repmeta',{});r[s.rep]=t.value;store.set('repmeta',r)}
+});
+for(const n of['dragover','dragleave','drop'])document.addEventListener(n,e=>{e.preventDefault();
+ const z=e.target.closest?.('[data-drop]');$$('.drop').forEach(d=>d.classList.toggle('on',n==='dragover'&&d===z));
+ if(n==='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0],(z?.dataset.drop==='pred')?'pred':'obs')});
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]'),p=$('#tip');
+ if(!t){p.style.display='none';return}p.textContent=t.dataset.t;p.style.display='block';
+ p.style.left=Math.max(6,Math.min(e.clientX+14,innerWidth-p.offsetWidth-8))+'px';
+ p.style.top=Math.max(6,e.clientY-p.offsetHeight-12)+'px'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(tstep>=0)tour(-1);$('#qres').hidden=true}});
+document.addEventListener('focusout',e=>{if(e.target.id==='q')setTimeout(()=>{$('#qres').hidden=true},180)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(D)plot(evaluate(analyze(D)))},140)});
+
+/* ---------- synthetic demonstration dataset (invented; no real compound, donor or experiment) ---------- */
+let seed=20261227;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hill=(c,k)=>100/(1+c/k);
+const[SAMPLE_OBS,SAMPLE_PRED]=(()=>{
+ const H=['Study_ID','Experiment_ID','Sample_ID','Compound_ID','Compound','Molecular_Weight','Organ','Cell_Source','Cell_Line','Donor_ID',
+  'Batch','Chip_ID','Assay','Endpoint','Replicate_ID','Replicate_Type','Control_Type','Conc','Conc_Unit','Exposure','Viability_%','LDH release (U/L)','Normalization','Measurement_Method'];
+ const L=[],PR=[['Model','Model_Version','Prediction_Date','Compound','Organ','Endpoint','Normalization','Conc (uM)','Exposure (h)','Predicted_Viability','Confidence']];
+ const MODEL=['ToxPredict-H','3.2.1','2026-11-14'];
+ const SET=[
+  {c:'BB-101',id:'NWD-0101',mw:'286.3',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-014',k:350,pk:300},
+  {c:'BB-102',id:'NWD-0102',mw:'331.4',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-014',k:55,pk:62},
+  {c:'BB-103',id:'NWD-0103',mw:'198.2',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-021',k:60,pk:470,unit:'nM'},
+  {c:'BB-104',id:'NWD-0104',mw:'',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-021',k:900,pk:820,mass:412.5},
+  {c:'BB-101',id:'NWD-0101',mw:'286.3',o:'Kidney-on-a-Chip',cl:'RPTEC-TERT1',src:'Immortalised',dn:'DNR-007',k:600,pk:520,time:'1440 min'},
+  {c:'BB-102',id:'NWD-0102',mw:'331.4',o:'Kidney-on-a-Chip',cl:'RPTEC-TERT1',src:'Immortalised',dn:'DNR-007',k:70,pk:80},
+ ];
+ let n=1;const sid=()=>'S-'+String(n++).padStart(3,'0');
+ const row=(s,x,r,over)=>{const v=hill(x,s.k)+rnd()*6-3;
+  const o={Study_ID:'STU-2026-04',Experiment_ID:'EXP-'+(s.o[0]==='L'?'LIV':'KID')+'-'+s.c.slice(-3),Sample_ID:sid(),
+   Compound_ID:s.id,Compound:s.c,Molecular_Weight:s.mw,Organ:s.o,Cell_Source:s.src,Cell_Line:s.cl,Donor_ID:s.dn,
+   Batch:'B-'+(1200+(x%7)),Chip_ID:'CHP-'+s.o[0]+String(100+r),Assay:'Microphysiological viability assay',
+   Endpoint:'Cell viability',Replicate_ID:'R'+r,Replicate_Type:'Biological',Control_Type:'Treatment',
+   Conc:String(s.unit==='nM'?x*1000:s.mass?+(x*s.mass).toFixed(1):x),Conc_Unit:s.unit||(s.mass?'ng/mL':'uM'),
+   Exposure:s.time||'24 h','Viability_%':f1(v),'LDH release (U/L)':f1(40+(100-v)*1.4),
+   Normalization:'Vehicle control',Measurement_Method:'CellTiter-Glo 3D',...over};
+  return o};
+ SET.forEach(s=>{[1,10,100].forEach(x=>{
+  PR.push([...MODEL,s.c,s.o,'Cell viability','Vehicle control',x,24,f1(hill(x,s.pk)),f2(.72+rnd()*.24)]);
+  const reps=(s.c==='BB-102'&&s.o[0]==='K'&&x===100)?2:3;
+  for(let r=1;r<=reps;r++){const over={};
+   if(s.c==='BB-102'&&s.o[0]==='L'){over.Exposure='1 d';if(r===2)over.Compound='bb102';if(r===3&&x===10)over.Replicate_Type='Technical'}
+   if(s.c==='BB-101'&&s.o[0]==='K'&&r===1)over.Compound='BB 101';
+   if(s.c==='BB-101'&&s.o[0]==='L'&&x===10&&r===3)over.Normalization='Untreated';
+   if(s.c==='BB-101'&&s.o[0]==='L'&&x===1&&r===2)over['Viability_%']='986.0';
+   if(s.c==='BB-102'&&s.o[0]==='K'&&x===1&&r===1)over['Viability_%']='n/a';
+   if(s.c==='BB-104'&&x===10&&r===3)over['Viability_%']='';
+   L.push(row(s,x,r,over))}})});
+ /* vehicle controls for the liver model only: the kidney model is deliberately left without one */
+ for(let r=1;r<=3;r++)L.push(row({c:'Vehicle (0.1% DMSO)',id:'NWD-CTRL',mw:'',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-014',k:1e9},0.001,r,
+  {Control_Type:'Vehicle',Compound:'Vehicle (0.1% DMSO)','Viability_%':f1(99+rnd()*2),Conc:'0',Conc_Unit:'uM'}));
+ for(let r=1;r<=2;r++)L.push(row({c:'Staurosporine',id:'NWD-POS',mw:'466.5',o:'Liver-on-a-Chip',cl:'Primary human hepatocytes',src:'Primary',dn:'DNR-014',k:.01},1,r,
+  {Control_Type:'Positive',Compound:'Staurosporine','Viability_%':f1(6+rnd()*3)}));
+ /* predictions with no observed counterpart, and one incompatible endpoint */
+ PR.push([...MODEL,'BB-105','Liver-on-a-Chip','Cell viability','Vehicle control',10,24,'88.0','0.81']);
+ PR.push([...MODEL,'BB-103','Liver-on-a-Chip','Cell viability','Vehicle control',10,48,'95.1','0.66']);
+ PR.push([...MODEL,'BB-101','Gut-on-a-Chip','Barrier integrity','Vehicle control',10,24,'91.4','0.58']);
+ /* shuffle, then plant an exact duplicate record and a clashing sample identifier */
+ for(let i=L.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
+ L.splice(5,0,{...L[2]});
+ L.push({...L[18],Sample_ID:L[9].Sample_ID,'Viability_%':f1(+L[18]['Viability_%']+14)});
+ const cells=o=>H.map(h=>o[h]??'');
+ return[toCSV([H,...L.map(cells)]),toCSV(PR)]})();
+
+/* ---------- boot ---------- */
+async function sample(){const E=new TextEncoder();
+ D=await readTable('synthetic_lab_results.csv',E.encode(SAMPLE_OBS).buffer);
+ P=await readTable('synthetic_model_predictions.csv',E.encode(SAMPLE_PRED).buffer);
+ D.sample=true;P.sample=true;projName='';view='mission';allRows=false;selCR='';draw()}
+const th=store.get('theme','');
+if(th==='dark'){document.documentElement.dataset.theme='dark';$('#theme').textContent='Light'}
+if(innerWidth>900&&innerWidth<1180)document.body.classList.add('narrow');
+sample();
+}
+</script>
+</body></html>
