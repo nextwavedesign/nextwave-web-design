@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import SoftwarePage from '../components/SoftwarePage.astro';
+import { BYSLUG } from '../data/software';
+import { BIZ } from '../config';
+const p = BYSLUG['scientific-software-development'];
+const url = `${BIZ.URL}/scientific-software-development/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: p.kw, serviceType: p.nav, url, description: p.desc,
+      provider: { '@id': `${BIZ.URL}/#business` },
+      areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'City', name: 'Sacramento, CA' }],
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: p.nav,
+        itemListElement: p.solutions.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) } },
+    { '@type': 'FAQPage', mainEntity: p.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Services', `${BIZ.URL}/services/`], ['Software development', `${BIZ.URL}/software-development/`], [p.nav, url]]
+      .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+---
+<Base title={p.title} description={p.desc} extraSchema={schema}>
+  <SoftwarePage page={p} />
+</Base>

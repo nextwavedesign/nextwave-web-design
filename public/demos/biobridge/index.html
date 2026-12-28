@@ -1,9 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BioBridge AI | Scientific data platform demo</title>
-<meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="/favicon.svg">
+<meta name="description" content="A working demo of scientific data software: standardise lab files, review quality findings, compare predictions with measurements, export a report.">
+<link rel="canonical" href="https://nextwavedigitaldesign.com/demos/biobridge/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BioBridge AI — scientific data platform demonstration">
+<meta property="og:description" content="Ingest messy laboratory data, standardise it with researcher approval, evaluate predictions against measurements and export a traceable report. Runs in your browser; files are never uploaded.">
+<meta property="og:url" content="https://nextwavedigitaldesign.com/demos/biobridge/">
+<meta property="og:site_name" content="NextWave Web Design">
+<meta property="og:image" content="https://nextwavedigitaldesign.com/images/biobridge-compare.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap">
 <style>
 :root{--navy:#0b1f33;--navy2:#13304d;--ink:#0b1f33;--mut:#53687e;--line:#d7e0e8;--soft:#f1f5f9;--bg:#fff;--panel:#fff;--teal:#0d7a72;--teal2:#0f8f86;--cyan:#0e7490;--red:#a4262c;--redbg:#fdecea;--amb:#8a5a00;--ambbg:#fff6e0;--inf:#0b5c7a;--infbg:#e4f3f9;--ok:#1b6b3a;--okbg:#e6f4ea;--pred:#b3471b;--focus:#22d3ee}
@@ -128,6 +136,19 @@ footer{border-top:1px solid var(--line);padding:16px 18px;font-size:12.5px;color
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
+<h1 class="vh">BioBridge AI: scientific data standardisation, model evaluation and reporting, by NextWave Web Design</h1>
+<noscript><div style="max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem;font:16px/1.6 system-ui,sans-serif">
+<h2 style="font-size:1.6rem;margin:0 0 .7rem">BioBridge AI needs JavaScript to run</h2>
+<p style="margin:0 0 1rem">BioBridge AI is a demonstration of custom scientific software built by NextWave Web Design in Sacramento, California. It reads laboratory data files inside your own browser, so nothing is uploaded. It detects study, compound, biological model, assay, replicate and control fields from your column headings; converts concentrations and exposure durations to common units; and flags data quality issues such as duplicate records, inconsistent compound identifiers, mismatched normalisation methods, missing controls and potential replicate outliers. Nothing is corrected, excluded or imputed until a researcher approves it.</p>
+<p style="margin:0 0 1rem">It then compares computational predictions against laboratory measurements, matching only records that share a compound, organ or tissue model, assay endpoint, normalisation method and exposure conditions, and reports mean absolute error, root mean squared error, mean bias error, Pearson and Spearman correlation alongside a residual plot. The report it produces carries the methods, the excluded records and their reasons, the full transformation log, the scientific limitations and the source file checksums.</p>
+<p style="margin:0 0 1rem">Turn on JavaScript to use the demonstration, or read more about how we build this kind of software:</p>
+<ul><li><a href="/software-development/">Custom software development</a></li>
+<li><a href="/biotechnology-software-development/">Biotechnology software development</a></li>
+<li><a href="/laboratory-software-development/">Laboratory software development and workflow automation</a></li>
+<li><a href="/pharmaceutical-software-development/">Pharmaceutical software development</a></li>
+<li><a href="/contact-us/">Request a consultation</a></li></ul>
+<p style="margin:1.2rem 0 0;color:#555">Research software for evaluation only. Not validated for regulated, GxP or clinical use, and no FDA, SOC 2, ISO or 21 CFR Part 11 compliance is claimed.</p>
+</div></noscript>
 <div class="shell">
 <aside id="side"><div class="brand"><span class="logo" aria-hidden="true">BB</span><b>BioBridge AI<span>NextWave Web Design</span></b></div>
 <nav id="nav" aria-label="Main"></nav>

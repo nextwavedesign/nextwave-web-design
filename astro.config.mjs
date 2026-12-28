@@ -8,6 +8,6 @@ export default defineConfig({
   site: BIZ.URL,
   integrations: [
     // real change dates only (see UPDATED in config.ts)
-    sitemap({ serialize: (item) => { const d = UPDATED[new URL(item.url).pathname]; return d ? { ...item, lastmod: d } : item; } }),
+    sitemap({ customPages: [BIZ.URL + '/demos/biobridge/'], serialize: (item) => { const d = UPDATED[new URL(item.url).pathname]; return d ? { ...item, lastmod: d } : item; } }),
   ],
 });

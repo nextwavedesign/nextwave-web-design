@@ -32,7 +32,12 @@ export const GET = () => {
     `- [Pricing](${BIZ.URL}/pricing/)`,
     `- [What a small business website costs in Sacramento](${BIZ.URL}/website-cost-sacramento/)`,
     `- [Try our AI chatbot](${BIZ.URL}/ai-chatbot/)`,
-    `- [Software development, with a live demo](${BIZ.URL}/software-development/)`,
+    `- [Custom software development, with a live demo](${BIZ.URL}/software-development/)`,
+    `- [Biotechnology software development](${BIZ.URL}/biotechnology-software-development/)`,
+    `- [Scientific software development](${BIZ.URL}/scientific-software-development/)`,
+    `- [Laboratory software development and workflow automation](${BIZ.URL}/laboratory-software-development/)`,
+    `- [Pharmaceutical software development](${BIZ.URL}/pharmaceutical-software-development/)`,
+    `- [AI software development](${BIZ.URL}/ai-software-development/)`,
     `- [Get a free estimate](${BIZ.URL}/get-free-estimate/)`,
     '',
   ];

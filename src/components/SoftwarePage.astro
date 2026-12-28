@@ -1,0 +1,149 @@
+---
+import { BIZ } from '../config';
+import type { SwPage } from '../data/software';
+interface Props { page: SwPage }
+const { page: p } = Astro.props;
+const demo = '/demos/biobridge/';
+---
+<div class="sw">
+  <section class="hd">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <a href="/software-development/">Software development</a></p>
+      <p class="eb">{p.eyebrow}</p>
+      <h1>{p.h1}</h1>
+      <p class="sub">{p.intro}</p>
+      <div class="btns">
+        <a class="bt go" href="/contact-us/">Request a consultation</a>
+        {p.demo && <a class="bt gh" href={demo}>Explore BioBridge AI</a>}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eb dk">The problem</p>
+      <h2>What usually goes wrong</h2>
+      <div class="two">{p.problems.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="bd">
+    <div class="wrap">
+      <p class="eb dk">What we build</p>
+      <h2>Custom software for the part that is costing you time</h2>
+      <div class="two">{p.solutions.map(([h, t]) => <div class="sol"><h3>{h}</h3><p>{t}</p></div>)}</div>
+    </div>
+  </section>
+
+  {p.demo && (
+  <section>
+    <div class="wrap">
+      <p class="eb dk">Working example</p>
+      <h2>BioBridge AI, a demonstration you can use now</h2>
+      <p class="lead">BioBridge AI shows how we develop scientific data processing, laboratory workflow automation, research analytics and reporting. It runs in your browser, reads your own files without uploading them, and is honest about what it does not yet do.</p>
+      <a class="win" href={demo} aria-label="Open the BioBridge AI demo">
+        <span class="bar"><i></i><i></i><i></i><em>biobridge — predictive model evaluation</em></span>
+        <img src="/images/biobridge-compare.webp" width="1280" height="900" loading="lazy" alt={`BioBridge AI comparing predicted against observed laboratory measurements, an example of ${p.eyebrow.toLowerCase()} by NextWave`} />
+      </a>
+      <div class="btns"><a class="bt go" href={demo}>Open the live demo</a><a class="bt out" href="/software-development/">How we build software</a></div>
+    </div>
+  </section>)}
+
+  <section class={p.demo ? 'bd' : ''}>
+    <div class="wrap">
+      <div class="two wide">
+        <div>
+          <p class="eb dk">Capabilities</p>
+          <h2>Technology we use</h2>
+          <ul class="tick">{p.stack.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div>
+          <p class="eb dk">Applications</p>
+          <h2>Example projects</h2>
+          <ul class="tick num">{p.examples.map((s) => <li>{s}</li>)}</ul>
+          <p class="note">Example applications, not completed client projects. We do not publish case studies or testimonials we do not have.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class={p.demo ? '' : 'bd'}>
+    <div class="wrap">
+      <p class="eb dk">Questions</p>
+      <h2>Common questions</h2>
+      <div class="faq">{p.qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <p class="eb dk" style="margin-top:2.4rem">Related</p>
+      <ul class="rel">{p.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="cx">
+    <div class="wrap">
+      <h2>Tell us what is slowing the work down</h2>
+      <p>We will say honestly whether software would help, what it would take to build, and what it would cost. Based in {BIZ.CITY}, working with teams nationwide.</p>
+      <div class="btns">
+        <a class="bt go" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a>
+        <a class="bt gh" href="/contact-us/">Request a consultation</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .sw{--nv:#0b1f33;--nv2:#13304d;--tl:#0d7a72;--tl2:#0f8f86;--cy:#22d3ee;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:global(:root:not([data-theme="light"])) .sw{--tl:#2bb3a3;--tl2:#35c7b6}}
+  :global(:root[data-theme="dark"]) .sw{--tl:#2bb3a3;--tl2:#35c7b6}
+  .sw section{padding:3.2rem 0}
+  .sw h2{font-size:clamp(1.55rem,3.1vw,2.2rem);letter-spacing:-.02em;margin:0}
+  .sw h3{font-size:1.02rem;margin:0 0 .4rem}
+  .sw p{margin:0}
+  .eb{font:700 .72rem/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--cy);margin:0 0 .8rem}
+  .eb.dk{color:var(--tl)}
+  .lead{max-width:64ch;color:var(--muted);margin-top:.9rem}
+  .bd{background:var(--surface)}
+  .hd{background:linear-gradient(135deg,var(--nv) 45%,var(--nv2));color:#fff;padding:2.6rem 0 3.2rem}
+  .hd h1{font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.025em;margin:0 0 1rem;max-width:20ch}
+  .hd .sub{max-width:62ch;font-size:1.06rem;color:#c3d4e4}
+  .breadcrumb{font-size:.82rem;color:#8ba3bb;margin:0 0 1.2rem}
+  .breadcrumb a{color:#b9cde0;text-decoration:none}
+  .breadcrumb a:hover{color:#fff;text-decoration:underline}
+  .btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+  .bt{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1.3rem;border-radius:8px;border:1px solid transparent;
+    font:700 .76rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .bt.go{background:var(--tl);color:#fff}
+  .bt.go:hover{background:var(--tl2)}
+  .bt.gh{border-color:rgba(255,255,255,.45);color:#fff}
+  .bt.gh:hover{border-color:#fff}
+  .bt.out{border-color:var(--line);color:var(--ink)}
+  .bt.out:hover{border-color:var(--tl);color:var(--tl)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.6rem 2rem;margin-top:1.7rem}
+  .two>div{border-top:3px solid var(--line);padding-top:.9rem}
+  .two .sol{border-top-color:var(--tl)}
+  .two p{color:var(--muted);font-size:.95rem}
+  .two.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2.6rem}
+  .two.wide>div{border-top:0;padding-top:0}
+  .tick{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.55rem}
+  .tick li{position:relative;padding-left:1.6rem;color:var(--muted);font-size:.95rem}
+  .tick li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:2px;background:var(--tl)}
+  .tick.num{counter-reset:e}
+  .tick.num li{counter-increment:e;padding-left:2.1rem}
+  .tick.num li::before{content:counter(e,decimal-leading-zero);background:none;font:700 .74rem/1 var(--mono);color:var(--tl);width:auto;height:auto;top:.3em}
+  .note{margin-top:1.1rem;font-size:.84rem;color:var(--muted);border-left:3px solid var(--line);padding-left:.9rem}
+  .win{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 18px 44px rgba(11,31,51,.17);background:var(--nv);margin-top:1.6rem;max-width:860px}
+  .win .bar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
+  .win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+  .win .bar em{font:500 .68rem/1 var(--mono);letter-spacing:.06em;color:#9db2c6;font-style:normal;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .win img{display:block;width:100%;height:auto}
+  .faq{margin-top:1.3rem;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line);padding:.9rem 0}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{color:var(--muted);margin-top:.5rem;max-width:68ch;font-size:.95rem}
+  .rel{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:.9rem 0 0}
+  .rel a{display:block;padding:.5rem 1rem;border:1px solid var(--line);border-radius:7px;text-decoration:none;font-weight:600;font-size:.9rem}
+  .rel a:hover{border-color:var(--tl);color:var(--tl)}
+  .cx{background:var(--nv);color:#fff;text-align:center}
+  .cx p{max-width:40rem;margin:.9rem auto 0;color:#c3d4e4}
+  .cx .btns{justify-content:center}
+  @media (max-width:860px){.sw section{padding:2.4rem 0}}
+</style>
