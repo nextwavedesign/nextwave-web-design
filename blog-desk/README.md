@@ -15,7 +15,7 @@ This folder is never published. It holds the plan, the checks and the workflow.
 It goes live on its `published` date. If that date is in the future, the site has to be rebuilt on or after that day
 (any push does it), because these are plain pages with nothing running in the background.
 
-The Blog link in the menu, the category pages, the RSS feed and the sitemap entries all appear by themselves once the
+The Blog link in the About menu and footer, the category pages, the RSS feed and the sitemap entries all appear by themselves once the
 first article is live. Until then the public site has no blog pages at all.
 
 ## Other jobs
