@@ -223,7 +223,7 @@ const faq = {
         a.addEventListener('focus', show);
       });
       // fade-in on scroll
-      const els = document.querySelectorAll('.card, .feat > div, .strip, .frame, details');
+      const els = document.querySelectorAll('.card, .feat > div, .strip, .frame, details:not(.pj-more)');
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { threshold: 0.12 });
         els.forEach((e) => { e.classList.add('rise'); io.observe(e); });
@@ -235,6 +235,9 @@ const faq = {
         const city = form.elements.namedItem('city') as HTMLInputElement | null;
         if (svc && q.get('service')) svc.value = q.get('service')!;
         if (city && q.get('city')) city.value = q.get('city')!;
+        const msg = form.elements.namedItem('msg') as HTMLTextAreaElement | null;
+        const like = q.get('like'); // from "Get a website like this" on the portfolio
+        if (msg && like && !msg.value) msg.value = `I would like a website like ${like.slice(0, 60)}.`;
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const f = new FormData(form);

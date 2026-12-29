@@ -1,147 +1,324 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Cta from '../components/Cta.astro';
-import { BIZ } from '../config';
+import EstimateForm from '../components/EstimateForm.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { BIZ, REVIEWS } from '../config';
+import { PROJECTS, RANKED, FEATURED, FILTERS } from '../data/portfolio';
 
-/* One entry per site.
-   n = name, k = the kind of website (keyword line and photo alt text), d = description,
-   ind = [link text, page] for the matching service or industry page. */
-const REAL = [
-  { n: 'Rogue Junk Removal', img: 'rogue', url: 'https://roguejunkremoval.com', tag: 'Our own business', k: 'Junk removal website',
-    d: 'A junk removal website for our own Sacramento hauling company. It has a page for each service, from furniture removal and estate cleanouts to demolition and dumpster rental, plus service area pages for Roseville, Elk Grove, Folsom and more. Clear pricing, a before-and-after gallery and tap-to-call buttons help local customers get an estimate fast.',
-    ind: ['How we built it', '/portfolio/rogue-junk-removal/'] },
-  { n: 'NextWave Leads', img: 'leads', url: 'https://nextwavenewleads.com', tag: 'Our own product', k: 'Online product website',
-    d: 'A website for our own online product: lists of newly licensed local businesses with phone numbers, for sales teams. It has a sample table, a city list, pricing, a video, common questions and customer sign-in to a click-to-call desk.',
-    ind: ['Website design and local SEO', '/services/website-design/'] },
-  { n: 'Diamond Hands Cleaning', img: 'diamond', url: 'https://diamond-hands-cleaning.roguejunk916.workers.dev', tag: 'Local business site', k: 'Cleaning company website',
-    d: 'A house cleaning and office cleaning website for a Sacramento area company. It covers deep cleaning, move-in and move-out cleaning, commercial cleaning and recurring service, with local service areas, a gallery and free estimate requests by phone, text or online.',
-    ind: ['How we built it', '/portfolio/diamond-hands-cleaning/'] },
-  { n: 'Gianna Photography', img: 'gianna', url: 'https://giannas-photos.roguejunk916.workers.dev', tag: 'Client site', k: 'Photography portfolio website',
-    d: 'A photography portfolio website that puts the pictures first. It has recent work on the home page, a full photo gallery, an about page and a simple way to book a session.',
-    ind: ['Photography website design', '/web-design/photographers/'] },
-];
+const featured = new Set(FEATURED.map((p) => p.id));
+const inSection = (s: string) => RANKED.filter((p) => p.section === s && !featured.has(p.id));
+const software = inSection('software');
+const immersive = [...inSection('web'), ...inSection('immersive')];
+const real = inSection('real');
+const industry = inSection('industry');
+const count = (f: string) => f === 'all' ? PROJECTS.length : f === 'featured' ? FEATURED.length : PROJECTS.filter((p) => p.filters.includes(f)).length;
 
-const SAMPLES = [
-  { n: 'NEXOBIO SYSTEMS', img: 'nexobio', url: 'https://nexobio-systems.roguejunk916.workers.dev', tag: 'Sample design', k: 'Biotech and AI company website',
-    d: 'A biotech website design with interactive 3D science. Visitors can take a lab chip apart layer by layer, scroll from a server room into living tissue, and turn a 3D human body to study each organ. It has a working data dashboard with simulated results, a cost calculator that exports a PDF, a product catalog and a six-step study request form across 11 pages. The company is made up.',
-    ind: ['Interactive 3D website design', '/services/interactive-3d-website-design/'] },
-  { n: 'Smash District', img: 'smash', url: 'https://smash-district.roguejunk916.workers.dev', tag: 'Sample design', k: 'Burger restaurant website',
-    d: 'A burger restaurant website design with online ordering. Scrolling takes a burger apart layer by layer and puts it back together. It has a full menu with prices and allergens, a build-your-own burger that stacks up as you choose, a working cart and checkout, a page for each location and a catering estimate. The restaurant is made up.',
-    ind: ['Restaurant website design', '/web-design/restaurants/'] },
-  { n: 'Tarnwick Air', img: 'tarnwick', url: 'https://tarnwick-air.roguejunk916.workers.dev', tag: 'Sample design', k: 'Heating and cooling company website',
-    d: 'An HVAC website design for heating and air conditioning companies. An animated cutaway follows cold air through a house, a scan draws the ductwork in 3D, and a thermostat switches the page between heating and cooling. It has a savings calculator, a service area map, a page for each of 12 services and a booking form. The company is made up.',
-    ind: ['HVAC website design', '/web-design/hvac/'] },
-  { n: 'Ostermere Floors', img: 'ostermere', url: 'https://ostermere-floors.roguejunk916.workers.dev', tag: 'Sample design', k: 'Flooring company website',
-    d: 'A luxury flooring installation website design with a live room visualizer. Visitors pick from eight rooms, then change the flooring, color, wood grain, plank width, pattern and finish and see it right away. It also has a cost calculator, before-and-after sliders, a page for each of 16 floors and 15 services, and an estimate and sample request form. The company is made up.',
-    ind: ['Flooring company website design', '/web-design/flooring/'] },
-  { n: 'Solvane Optometry', img: 'solvane', url: 'https://solvane-optometry.roguejunk916.workers.dev', tag: 'Sample design', k: 'Optometry website',
-    d: 'A luxury optometry website design for eye doctors and eyewear boutiques. Visitors can turn 3D frames, try them on, see how different vision conditions look, tour the clinic and walk through a booking form. It has a page for each of 13 services, including eye exams, contact lenses, dry eye and children’s eye care. The practice is made up.',
-    ind: ['Health care website design', '/web-design/healthcare/'] },
-  { n: 'Crownhold Tree Co.', img: 'crownhold', url: 'https://crownhold-tree.roguejunk916.workers.dev', tag: 'Sample design', k: 'Tree service website',
-    d: 'A tree service website design for arborists and tree removal companies. It has a price calculator with a tree drawn to scale, before-and-after sliders, a page for each of 13 services, step-by-step emergency help, a service area map and an estimate form with photo upload. The company is made up.',
-    ind: ['Landscaping and tree website design', '/web-design/landscapers/'] },
-  { n: 'Arcelle Dental', img: 'arcelle', url: 'https://arcelle-dental.roguejunk916.workers.dev', tag: 'Sample design', k: 'Cosmetic dentist website',
-    d: 'A luxury dental website design for cosmetic and family dentists. It explains 15 treatments, including veneers, dental implants, teeth whitening and Invisalign, with a before-and-after slider, a tooth shade guide and an appointment request form. The practice is made up.',
-    ind: ['Dental website design', '/web-design/dentists/'] },
-  { n: 'Tavelin Dental Studio', img: 'dental', url: '/samples/dental/', tag: 'Sample design', k: 'Dental practice website',
-    d: 'A dental practice website design with smooth scrolling effects. It has pages for general dentistry, cosmetic dentistry and teeth straightening, along with the team, fees, a gallery and online booking. The practice is made up.',
-    ind: ['Dental website design', '/web-design/dentists/'] },
-  { n: 'Blackstone & Vale', img: 'blackstone', url: 'https://blackstone-vale.roguejunk916.workers.dev', tag: 'Sample design', k: 'Law firm website',
-    d: 'A luxury law firm website design with a film opening. Eight practice areas, including business law, real estate law, employment law and estate planning, sit like books on a shelf, next to attorney profiles, common questions and a consultation request form. The firm is made up.',
-    ind: ['Law firm website design', '/web-design/law-firms/'] },
-  { n: 'Kinarc Physical Therapy', img: 'kinarc', url: 'https://kinarc-pt.roguejunk916.workers.dev', tag: 'Sample design', k: 'Physical therapy website',
-    d: 'A physical therapy website design with a turning 3D body map, moving exercise demonstrations and a working appointment form. It covers sixteen services, sports rehab, therapist profiles, a clinic tour, insurance and common questions. A good fit for physical therapists, sports medicine and rehab clinics. The clinic is made up.',
-    ind: ['Website design by industry', '/web-design/'] },
-  { n: 'Aurelle Estates', img: 'aurelle', url: 'https://aurelle-estates.roguejunk916.workers.dev', tag: 'Sample design', k: 'Luxury real estate website',
-    d: 'A luxury real estate website design built around a drone fly-through. Visitors scroll or tap to fly from the pool court to the lounge, terrace, kitchen and bedroom at their own pace, then browse listings with galleries, floor plans and a viewing request form. We can build yours with your own drone footage. The company is made up. Drone footage: Charles Marlow, CC BY.',
-    ind: ['Real estate website design', '/web-design/real-estate-agents/'] },
-  { n: 'Hotel Averline', img: 'hotel', url: 'https://hotel-averline.roguejunk916.workers.dev', tag: 'Sample design', k: 'Luxury hotel website',
-    d: 'A luxury hotel website design that opens with a lobby film. Room pages and a booking form let guests see the property and ask for a stay directly, without a travel site in between. A good fit for boutique hotels, inns and resorts. The hotel is made up.',
-    ind: ['Hotel website design', '/web-design/hotels/'] },
-  { n: 'Ondelle', img: 'ondelle', url: 'https://ondelle.roguejunk916.workers.dev', tag: 'Sample design', k: 'Fashion ecommerce website',
-    d: 'A fashion ecommerce website design for clothing brands and boutiques. Shoppers can swap colors and add pieces to a working bag, while a scroll-driven model and a moving fabric film show off the collection. The brand is made up.',
-    ind: ['Ecommerce website design', '/web-design/ecommerce/'] },
-  { n: 'Caldrey Fine Watches', img: 'caldrey', url: 'https://caldrey-watches.roguejunk916.workers.dev', tag: 'Sample design', k: 'Luxury watch store website',
-    d: 'A luxury watch website design for jewelers, watch dealers and high-end retail. A film plays as you scroll, a 3D carousel turns through the watches, and the lettering comes together pixel by pixel. The shop is made up.',
-    ind: ['Ecommerce website design', '/web-design/ecommerce/'] },
-  { n: 'Blorp Boba', img: 'boba', url: 'https://blorp-boba.roguejunk916.workers.dev', tag: 'Sample design', k: 'Boba tea shop website',
-    d: 'A boba tea shop website design with 3D drinks, a build-your-own cup and a working cart. It shows how a restaurant, cafe or drink shop can let customers explore the menu and put together an order on a phone. The shop is made up.',
-    ind: ['Restaurant website design', '/web-design/restaurants/'] },
-  { n: 'Sunday Spoon Ice Cream', img: 'ice-cream', url: '/samples/ice-cream/', tag: 'Sample design', k: 'Ice cream shop website',
-    d: 'An animated ice cream shop website design with a liquid mouse effect. It has a flavor list, take-home tubs and a calendar of upcoming scoops, and would suit gelato, frozen yogurt and dessert shops too. The shop is made up.',
-    ind: ['Ice cream shop website design', '/web-design/ice-cream-shops/'] },
-  { n: 'Ember Lane Studio', img: 'ember-lane', url: 'https://ember-lane-photo.roguejunk916.workers.dev', tag: 'Sample design', k: 'Photo and video studio website',
-    d: 'A photography and videography website design with live video transitions and a 3D carousel. It presents portraits, fashion, events and property films, with work that opens full size and a button to book a shoot. The studio is made up.',
-    ind: ['Videography website design', '/web-design/videographers/'] },
-  { n: 'City of Willowmere', img: 'willowmere', url: '/samples/willowmere/', tag: 'Sample design', k: 'City government website',
-    d: 'A city government website design for towns, cities and special districts. Residents can find departments, a staff directory, online forms, agendas and documents, news and an event calendar, in English or Spanish. The city is made up.',
-    ind: ['Website design in all 50 states', '/service-areas/nationwide/'] },
-  { n: 'Inside Your Brain', img: 'brain', url: '/samples/brain/', tag: 'Interactive project', k: 'Interactive 3D website',
-    d: 'An interactive 3D website with a brain you can turn and explore, plus a guided tour of 22 things it does without asking. It shows how 3D web design can explain a hard subject for schools, health care or product pages.',
-    ind: ['Interactive 3D website design', '/services/interactive-3d-website-design/'] },
+/* Real Google reviews. Only the sentence shown is quoted; the full text is on /reviews/. */
+const QUOTES: [string, string][] = [
+  ['Dennis Rodriguez', 'They understand the importance of SEO, customer experience, lead generation, and having a website that works across all devices.'],
+  ['Gianna M', 'They understand what it takes to build a modern, professional website that makes a great first impression and helps businesses attract more customers.'],
+  ['xxjennevaxx', 'They understand the importance of building a strong online presence and creating a website that not only looks great but is designed to attract customers and generate leads.'],
 ];
-
-const GROUPS = [
-  { h: 'Websites for real businesses', p: 'These sites belong to our own companies, local businesses and clients.', items: REAL },
-  { h: 'Sample website designs by industry', p: 'We designed these to show what is possible. The businesses are made up, but every site opens and works, so you can try it before you ask for your own.', items: SAMPLES },
-];
+const quotes = QUOTES.filter(([name, q]) => REVIEWS.some(([n, t]) => n === name && t.includes(q)));
 
 const url = `${BIZ.URL}/portfolio/`;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'CollectionPage', name: `Website design portfolio by ${BIZ.NAME}`, url,
-      mainEntity: { '@type': 'ItemList', itemListElement: [...REAL, ...SAMPLES].map((w, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'WebSite', name: w.n, url: new URL(w.url, BIZ.URL).href, description: w.d, image: `${BIZ.URL}/images/portfolio/${w.img}.jpg`, creator: { '@type': 'Organization', name: BIZ.NAME, url: BIZ.URL } } })) } },
+      mainEntity: { '@type': 'ItemList', numberOfItems: RANKED.length, itemListElement: RANKED.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.type === 'demo' ? 'WebApplication' : 'WebSite', name: p.name, url: new URL(p.url, BIZ.URL).href, description: p.short, image: `${BIZ.URL}/images/portfolio/shots/${p.id}-d.webp` } })) } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Portfolio', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ],
 };
+const hero = FEATURED.slice(0, 3);
 ---
-<Base title="Website Design Portfolio and Examples" description="Website design examples for dentists, law firms, hotels, restaurants, online stores and local businesses, by NextWave Web Design in Sacramento, CA." extraSchema={schema}>
-  <PageHead eyebrow="Portfolio" title="Website design portfolio" text="Sites we have built. Click any one to open it and try it." crumbs={[['Portfolio', '/portfolio/']]} />
-  <section><div class="wrap">
-    <p class="pf-in">{BIZ.NAME} is a <a href="/">Sacramento web design company</a> that builds small business websites across the United States. Below are website design examples for home services, dentists, eye doctors, law firms, real estate, hotels, restaurants, online stores, photographers and local government. Each one is built to work on phones, load quickly and make it easy for customers to get in touch.</p>
-    {GROUPS.map((g) => (
-      <div class="pf-g">
-        <h2>{g.h}</h2>
-        <p class="muted pf-in">{g.p}</p>
-        <div class="pf">
-          {g.items.map((w) => (
-            <article class="card">
-              <img src={`/images/portfolio/${w.img}.webp`} alt={`${w.n}: ${w.k.charAt(0).toLowerCase() + w.k.slice(1)} design shown on a laptop and a phone`} width="1200" height="765" loading="lazy" />
-              <div class="pf-t">
-                <small>{w.tag}</small>
-                <h3><a class="pf-l" href={w.url} target="_blank" rel="noopener">{w.n}</a></h3>
-                <strong>{w.k}</strong>
-                <p>{w.d}</p>
-                <div class="pf-b"><b aria-hidden="true">View site →</b><a href={w.ind[1]}>{w.ind[0]}</a></div>
-              </div>
-            </article>
-          ))}
-        </div>
+<Base title="Web Design Portfolio and Website Examples" description="Website design examples from a Sacramento web design company: luxury, 3D and e-commerce sites, client projects and software demos you can try." extraSchema={schema} ogImage="/images/portfolio/share-portfolio.jpg">
+<div class="pf">
+
+  <header class="pf-hero">
+    <div class="pf-w pf-hg">
+      <div>
+        <p class="breadcrumb"><a href="/">Home</a> / <a href="/portfolio/">Portfolio</a></p>
+        <p class="pf-k">Sacramento web design company</p>
+        <h1>Website design portfolio <em>you can actually try</em></h1>
+        <p class="pf-lead">Every picture here is a real screen from a working site. Open one, scroll it, tap it on your phone. Then tell us which one you want yours to feel like.</p>
+        <p class="pf-cta">
+          <a class="btn" href="/get-free-estimate/">Free estimate</a>
+          <a class="btn alt" href="#featured">See the work</a>
+        </p>
+        <p class="pf-call">Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a> <span aria-hidden="true">·</span> <a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener"><span class="pf-star" aria-hidden="true">★★★★★</span> 5.0 on Google</a></p>
       </div>
-    ))}
-    <div class="pf-g">
-      <h2>Need a website for your business?</h2>
-      <p class="pf-in">If you do not see your line of work here, look through <a href="/web-design/">web design by industry</a>. We also build websites for roofers, plumbers, HVAC companies, electricians, med spas, gyms, real estate agents and many more. See <a href="/pricing/">website packages and pricing</a>, or <a href="/get-free-estimate/">get a free estimate</a>.</p>
+      <div class="pf-stack" aria-hidden="true">
+        {hero.map((p, i) => <img class={`s${i}`} src={`/images/portfolio/shots/${p.id}-d-sm.webp`} width="640" height="307" alt="" loading="lazy" />)}
+      </div>
     </div>
-  </div></section>
-  <Cta />
+  </header>
+
+  <nav class="pf-fil" aria-label="Filter projects">
+    <div class="pf-w">
+      {FILTERS.filter(([f]) => count(f) > 0).map(([f, label]) => <button type="button" data-f={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{label} <small>{count(f)}</small></button>)}
+    </div>
+    <p class="sr" role="status" id="pf-status"></p>
+  </nav>
+
+  <section class="pf-sec" id="featured" aria-labelledby="h-feat">
+    <div class="pf-w">
+      <h2 id="h-feat">Featured website designs</h2>
+      <p class="pf-p">Our six strongest, ranked on design, originality, interaction, phone layout, speed and how well each one sells.</p>
+      <div class="pf-feat">
+        {FEATURED.map((p, i) => <ProjectCard p={p} eager={i === 0} sizes="(max-width: 760px) 92vw, 760px" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2" aria-labelledby="h-imm">
+    <div class="pf-w">
+      <h2 id="h-imm">Immersive and interactive websites</h2>
+      <p class="pf-p"><a href="/services/interactive-3d-website-design/">Interactive website development and 3D website design</a> that lets visitors turn, scroll and explore instead of only reading.</p>
+      <div class="pf-two">{immersive.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="pf-sec" aria-labelledby="h-soft">
+    <div class="pf-w">
+      <h2 id="h-soft">Custom software and AI applications</h2>
+      <p class="pf-p">NextWave builds more than websites. We do <a href="/software-development/">custom software development</a> and <a href="/ai-software-development/">AI software development</a>: dashboards, data tools, chatbots and automation. These demos run in your browser.</p>
+      <div class="pf-two">{software.map((p) => <ProjectCard p={p} />)}</div>
+      <p class="pf-cta"><a class="btn" href="/software-development/">Explore software development</a></p>
+      <ul class="pf-links">
+        <li><a href="/biotechnology-software-development/">Biotechnology software</a></li>
+        <li><a href="/laboratory-software-development/">Laboratory software</a></li>
+        <li><a href="/pharmaceutical-software-development/">Pharmaceutical software</a></li>
+        <li><a href="/scientific-software-development/">Scientific software</a></li>
+        <li><a href="/services/ai-business-automation/">AI business automation</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2" aria-labelledby="h-real">
+    <div class="pf-w">
+      <h2 id="h-real">Real businesses and client projects</h2>
+      <p class="pf-p">These belong to real companies: our own, a client, and a local business whose site is still in preview. Read how we built <a href="/portfolio/rogue-junk-removal/">Rogue Junk Removal</a> and <a href="/portfolio/diamond-hands-cleaning/">Diamond Hands Cleaning</a>.</p>
+      <div class="pf-two">{real.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="pf-sec" aria-labelledby="h-ind">
+    <div class="pf-w">
+      <h2 id="h-ind">Website designs by industry</h2>
+      <p class="pf-p">Demo concepts for professional business websites. The businesses are made up, but every site opens and works.</p>
+      <div class="pf-three">{industry.map((p) => <ProjectCard p={p} sizes="(max-width: 760px) 92vw, 370px" />)}</div>
+      <p class="pf-p">Do not see your line of work? Browse <a href="/web-design/">web design by industry</a>. We also build websites for roofers, plumbers, HVAC companies, electricians, med spas, gyms, real estate agents and many more.</p>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2 pf-rv" aria-labelledby="h-rev">
+    <div class="pf-w">
+      <h2 id="h-rev">Customer reviews</h2>
+      <p class="pf-p"><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">5.0 stars on Google</a>. Real reviews, quoted word for word. <a href="/reviews/">Read them in full</a>.</p>
+      <div class="pf-three">
+        {quotes.map(([name, q]) => (
+          <figure>
+            <div class="pf-star" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{q}”</blockquote>
+            <figcaption><b>{name}</b> Google review</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-sec pf-end" id="contact" aria-labelledby="h-con">
+    <div class="pf-w pf-cg">
+      <div>
+        <h2 id="h-con">Get a free estimate</h2>
+        <p class="pf-p">Tell us about your business and which design you liked. We will get back to you with a quote.</p>
+        <p class="pf-cta">
+          <a class="btn" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a>
+          <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
+        </p>
+        <p><a href="/pricing/">Website packages and pricing</a> <span aria-hidden="true">·</span> <a href="/services/">All services</a> <span aria-hidden="true">·</span> <a href="/">Sacramento web design</a></p>
+      </div>
+      <div class="pf-form"><EstimateForm /></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.pf')!;
+  const buttons = [...page.querySelectorAll<HTMLButtonElement>('.pf-fil button')];
+  const cards = [...page.querySelectorAll<HTMLElement>('.pj')];
+  const sections = [...page.querySelectorAll<HTMLElement>('.pf-sec')].filter((s) => s.querySelector('.pj'));
+  const status = document.getElementById('pf-status')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // filtering: every card stays in the page (for search engines); this only shows and hides
+  function apply(f: string, announce = true) {
+    if (!buttons.some((b) => b.dataset.f === f)) f = 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    page.classList.toggle('filtering', f !== 'all');
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = f === 'all' || (f === 'featured' ? !!c.closest('#featured') : c.dataset.cats!.split(' ').includes(f));
+      c.hidden = !ok; if (ok) { shown++; c.classList.remove('wait'); }
+    });
+    sections.forEach((s) => { s.hidden = !s.querySelector('.pj:not([hidden])'); });
+    page.querySelector<HTMLElement>('.pf-rv')!.hidden = f !== 'all';
+    if (announce) status.textContent = `${shown} projects shown`;
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    const run = () => apply(f);
+    const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (d.startViewTransition && !still) d.startViewTransition(run); else run();
+    history.replaceState(null, '', f === 'all' ? location.pathname + location.search : `#show=${f}`);
+  }));
+  if (location.hash.startsWith('#show=')) apply(location.hash.slice(6), false);
+
+  // cards slide in as you reach them (only those that start below the screen)
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    cards.forEach((c) => { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('wait'); io.observe(c); } });
+  }
+
+  // mouse only: a second screen fades in, and the preview tilts a little toward the pointer
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cards.forEach((c) => {
+      const v = c.querySelector<HTMLElement>('.pj-v')!;
+      const two = v.querySelector<HTMLImageElement>('.pj-2');
+      v.addEventListener('pointerenter', () => {
+        if (two && !two.src) { two.onload = () => two.classList.add('ok'); two.src = two.dataset.src!; }
+      });
+      if (still) return;
+      v.addEventListener('pointermove', (e) => {
+        const r = v.getBoundingClientRect();
+        v.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 5}deg`);
+        v.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
+      });
+      v.addEventListener('pointerleave', () => { v.style.removeProperty('--rx'); v.style.removeProperty('--ry'); });
+    });
+  }
+</script>
 </Base>
 
-<style>
-  .pf-in { max-width: 46rem; }
-  .pf-g { margin-top: 2.8rem; }
-  .pf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 1.4rem; }
-  .pf .card { position: relative; }
-  .pf img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-  .pf-t { display: flex; flex-direction: column; flex: 1; gap: .35rem; padding: 1.1rem 1.3rem 1.3rem; }
-  .pf-t small { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-  .pf-t h3 { font-size: 1.4rem; margin: 0; }
-  .pf-l { color: inherit; text-decoration: none; }
-  .pf-l::after { content: ''; position: absolute; inset: 0; } /* the whole card opens the site */
-  .pf-b { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .6rem; }
-  .pf-b b { color: var(--brand); }
-  .pf-b a { position: relative; z-index: 1; color: var(--muted); font-size: .95rem; }
-  @media (max-width: 760px) { .pf { grid-template-columns: 1fr; } }
+<style is:global>
+  .pf { --bg: #0b1b2e; --surface: #10243c; --ink: #eef5fb; --muted: #a9bfd2; --line: #24405c; --brand: #4cc9e4; --brand-ink: #06202c; --accent: #8ae234;
+    background: #06111f; color: var(--ink); }
+  .pf a { color: var(--brand); }
+  .pf .btn { background: var(--accent); border-color: var(--accent); color: #06202c; }
+  .pf .btn.alt { background: transparent; border: 2px solid #4a6a8a; color: #fff; }
+  .pf-w { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+  .pf h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+  .pf-p { max-width: 44rem; color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+  .pf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .pf-hero { padding: 2.6rem 0 3.4rem; overflow: hidden; background: radial-gradient(90% 70% at 80% 10%, #10365a, transparent 70%), #06111f; }
+  .pf-hg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem; align-items: center; }
+  .pf-k { color: var(--accent); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; margin: 1.4rem 0 .8rem; }
+  .pf h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 1rem; }
+  .pf h1 em { font-style: normal; color: var(--brand); }
+  .pf-lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+  .pf-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.4rem 0 1rem; }
+  .pf-cta .btn { margin: 0; }
+  .pf-call a { font-weight: 700; }
+  .pf .pf-star, .pf-star { color: #ffc53d; letter-spacing: .08em; }
+  .pf-stack { position: relative; aspect-ratio: 1 / .72; perspective: 1400px; }
+  .pf-stack img { position: absolute; width: 82%; height: auto; border-radius: 10px; border: 1px solid #34577a; box-shadow: 0 30px 60px #0009; transform: rotateY(-16deg) rotateX(6deg); }
+  .pf-stack .s0 { left: 2%; top: 30%; z-index: 3; }
+  .pf-stack .s1 { left: 16%; top: 2%; z-index: 2; }
+  .pf-stack .s2 { left: 18%; top: 60%; z-index: 1; }
+
+  .pf-fil { padding: 1rem 0; border-block: 1px solid var(--line); background: var(--bg); }
+  .pf-fil .pf-w { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pf-fil button { font: 600 .9rem Figtree, system-ui, sans-serif; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; min-height: 40px; }
+  .pf-fil button:hover { border-color: var(--brand); }
+  .pf-fil button small { color: var(--muted); }
+  .pf-fil button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .pf-fil button[aria-pressed="true"] small { color: inherit; }
+
+  .pf .pf-sec { padding: 4rem 0; scroll-margin-top: 1rem; }
+  .pf .pf-sec.alt2 { background: var(--bg); }
+  .pf [hidden] { display: none !important; }
+
+  .pj { display: flex; flex-direction: column; min-width: 0; transition: opacity .6s, transform .6s; }
+  .pj.wait { opacity: 0; transform: translateY(32px); }
+  .pf a.pj-v { --rx: 0deg; --ry: 0deg; display: block; position: relative; padding-bottom: 7%; transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s; }
+  .pj-bar { display: flex; gap: 5px; padding: 8px 11px; background: #18314d; border: 1px solid #2b4c6d; border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .pj-bar i { width: 7px; height: 7px; border-radius: 50%; background: #54779a; }
+  .pj-scr { display: block; position: relative; aspect-ratio: 1280 / 613; overflow: hidden; border: 1px solid #2b4c6d; border-radius: 0 0 8px 8px; box-shadow: 0 24px 50px #0007; }
+  .pj-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s, opacity .5s; }
+  .pj-scr .pj-2 { opacity: 0; }
+  .pj-v:hover .pj-scr img { transform: scale(1.04); }
+  .pj-v:hover .pj-scr .pj-2.ok { opacity: 1; }
+  .pj-ph { position: absolute; right: 3%; bottom: 0; width: 17%; height: auto; aspect-ratio: 330 / 742; object-fit: cover; object-position: top; border: 3px solid #0d1f33; outline: 1px solid #54779a; border-radius: 12px; box-shadow: 0 18px 36px #000a; transition: transform .4s; }
+  .pj-v:hover .pj-ph { transform: translateY(-8px); }
+
+  .pj-t { display: flex; flex-direction: column; flex: 1; gap: .55rem; padding-top: 1rem; }
+  .pj-t p { margin: 0; }
+  .pj-m { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; color: var(--muted); font-size: .85rem; }
+  .pj-cl { font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid #4a6a8a; border-radius: 999px; padding: .2rem .6rem; color: #d6e6f5; }
+  .pj-cl.own, .pj-cl.client, .pj-cl.preview { border-color: var(--accent); color: var(--accent); }
+  .pf .pj h3 { font-size: 1.6rem; margin: 0; letter-spacing: -.01em; }
+  .pj-s { color: var(--muted); }
+  .pj-f { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .pj-f li { font-size: .8rem; background: #14304d; border-radius: 6px; padding: .25rem .6rem; color: #cfe3f4; }
+  .pj-cr { font-size: .8rem; color: var(--muted); }
+  .pj-more summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: .3rem 0; }
+  .pj-more p { font-size: .95rem; color: var(--muted); padding: .4rem 0; }
+  .pj-b { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .4rem; }
+  .pj-b a { font-weight: 700; font-size: .9rem; border-radius: 8px; padding: .65rem 1rem; text-decoration: none; }
+  .pf .pj-go { background: var(--brand); color: var(--brand-ink); }
+  .pf .pj-like { border: 1px solid #4a6a8a; color: #fff; }
+  .pf .pj-like:hover { border-color: var(--accent); color: var(--accent); }
+  .pj-l { font-size: .88rem; align-self: flex-start; padding: .3rem 0; }
+
+  .pf-two, .pf-three, .pf-feat { display: grid; gap: 3.2rem 2.4rem; margin-top: 2rem; align-items: start; }
+  .pf-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.6rem; }
+  /* featured: an editorial layout with large and small previews */
+  .pf-feat { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .pf-feat .pj { grid-column: span 5; }
+  .pf-feat .pj:nth-child(2), .pf-feat .pj:nth-child(5) { grid-column: span 7; }
+  .pf-feat .pj:nth-child(3) { margin-top: 3.5rem; }
+  .pf-feat .pj:nth-child(4) { margin-top: -1rem; }
+  .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.4rem; align-items: center; }
+  .pf-feat .pj:nth-child(6) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .pf-feat .pj:nth-child(6) .pj-v { order: 2; }
+  .pf-feat .pj:nth-child(1) .pj-b, .pf-feat .pj:nth-child(6) .pj-b { margin-top: .6rem; }
+  .filtering .pf-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filtering .pf-feat .pj:nth-child(n) { grid-column: auto; margin-top: 0; display: flex; align-items: stretch; }
+  .filtering .pf-feat .pj:nth-child(6) .pj-v { order: 0; }
+  .pf-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0; }
+
+  .pf-rv figure { margin: 0; padding: 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .pf-rv blockquote { margin: .6rem 0 1rem; font-size: 1.05rem; }
+  .pf-rv figcaption { color: var(--muted); font-size: .9rem; }
+  .pf-rv figcaption b { display: block; color: var(--ink); }
+  .pf-cg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .pf-form { color-scheme: light; background: #fff; color: #0e2a47; border-radius: 16px; padding: 1.5rem; --bg: #fff; --surface: #eef5f9; --ink: #0e2a47; --muted: #4d6275; --line: #b9cfdd; --brand: #0a6c82; --brand-ink: #fff; }
+  .pf .pf-form .btn { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pf .pf-form .btn.alt { background: #fff; color: var(--brand); border-color: var(--brand); }
+  .pf .pf-form a:not(.btn) { color: var(--brand); }
+
+  @media (max-width: 1000px) {
+    .pf-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-feat .pj:nth-child(n) { grid-column: auto; margin-top: 0; }
+    .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: 1 / -1; display: flex; align-items: stretch; }
+    .pf-feat .pj:nth-child(6) .pj-v { order: 0; }
+  }
+  @media (max-width: 760px) {
+    .pf-hg, .pf-cg { grid-template-columns: minmax(0, 1fr); }
+    .pf-hero { padding: 1.6rem 0 2rem; }
+    .pf-stack { display: none; }
+    .pf .pf-sec { padding: 2.8rem 0; }
+    .pf-two, .pf-three, .pf-feat, .filtering .pf-feat { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; }
+    .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: auto; }
+    .pf-fil .pf-w { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; }
+    .pf-fil button { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pj, .pf a.pj-v, .pj-scr img, .pj-ph { transition: none; }
+    .pj-v:hover .pj-scr img, .pj-v:hover .pj-ph { transform: none; }
+  }
 </style>

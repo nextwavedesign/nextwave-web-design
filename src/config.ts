@@ -52,6 +52,7 @@ export const UPDATED: Record<string, string> = {
   '/contact-us/': '2026-12-26',
   '/faqs/': '2026-12-26',
   '/pricing/': '2026-12-26',
+  '/portfolio/': '2026-12-28',
   '/software-development/': '2026-12-27',
   '/biotechnology-software-development/': '2026-12-27',
   '/scientific-software-development/': '2026-12-27',

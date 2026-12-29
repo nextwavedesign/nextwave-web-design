@@ -5,7 +5,7 @@
 @font-face{font-family:Ca;src:url(fonts/caveat-brush-latin-400-normal.woff2)}
 :root{--cream:#fbf6ee;--ink:#2b1522;--dark:#2b1522;--black:#170b12;--pink:#ff4f86;--teal:#14c4af;--sun:#ffc62b;--e:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip}
+html,body{overflow-x:clip}
 body{font:400 15px/1.6 Ar,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}

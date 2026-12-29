@@ -217,7 +217,7 @@ body{padding-bottom:4.5rem}}
 #hdr .l:hover,#hdr li:hover>.l,#hdr .l.on,#hdr .l[aria-current]{color:var(--cy)}
 #hdr .l::after{content:"";position:absolute;left:0;right:0;bottom:.2rem;height:3px;border-radius:3px;background:var(--cy);box-shadow:0 0 10px rgba(34,230,250,.55);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
 #hdr .l:hover::after,#hdr li:hover>.l::after,#hdr .l.on::after,#hdr .l[aria-current]::after{transform:none}
-#hdr .sub{background:none;border:0;color:inherit;cursor:pointer;padding:.7rem .15rem .7rem .55rem;line-height:0;border-radius:6px;transition:color .2s}
+#hdr .sub{min-width:24px;background:none;border:0;color:inherit;cursor:pointer;padding:.7rem .15rem .7rem .55rem;line-height:0;border-radius:6px;transition:color .2s}
 #hdr svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 #hdr .dd a{display:block;text-decoration:none;font-size:1rem;line-height:1.35;transition:background .18s,color .18s,box-shadow .18s}
 #hdr .dd a:hover,#hdr .dd a:focus-visible,#hdr .dd a[aria-current]{color:var(--cy);background:rgba(34,230,250,.1);box-shadow:inset 3px 0 var(--cy)}

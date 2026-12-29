@@ -60,9 +60,21 @@ a{color:inherit}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #load{font-size:14px;color:var(--dim);margin-top:8px}
 @media(max-width:760px){.cue{display:none}}
+.kick{display:none}
+/* phones: smaller text, and a shade behind it, so the brain stays above the words */
+@media(max-width:760px){
+.hero{padding:0 20px 92px;background:linear-gradient(transparent 36%,rgba(4,4,10,.82) 56%,rgba(4,4,10,.94))}
+.hero .kick{display:block;margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero h1{font-size:clamp(28px,8vw,40px);max-width:15ch}
+.hero p:not(.kick){font-size:15px;line-height:1.45;margin:10px 0 16px}
+.hero .btn{padding:11px 16px;font-size:14px}
+.hero .hint{display:none}
+}
+@media(max-width:760px) and (max-height:700px){.hero p:not(.kick){display:none}.hero h1{margin-bottom:14px}}
 </style>
 <main id="track">
 <section class="slide hero" id="top" data-j="0">
+  <p class="kick">Inside your brain</p>
   <h1>Twenty-two things your brain does without asking</h1>
   <p>Eighty-six billion neurons, about three pounds, and roughly twenty watts of power. Press play for a guided tour through the dark side of what it gets up to, then the bright side.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" data-play><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play the story</button><a class="btn" href="#dark" data-go="1">Scroll at my own pace</a><button class="btn" data-ex>Explore the regions</button></div>
@@ -504,6 +516,7 @@ function build(){
   const wide=(p,c,w=0,ox=0,oy=0)=>({pos:new T.Vector3(...p).multiplyScalar(far),look:new T.Vector3(0,mob?-.1:0,0),cc:new T.Color(c),hv:new T.Vector3(),w,ox:mob?0:ox,oy:mob&&ox?.16:oy,fr:-1,dm:0});
   K=[];
   K[0]=wide([.5,.3,4.1],COL.cold,0,-.2);
+  if(mob){K[0].oy=.25;K[0].pos.multiplyScalar(1.12)}
   K[1]=wide([-3.3,1.4,3.4],COL.red);
   K[JB]=wide([3.4,1.2,3.3],COL.green,2.4);
   K[N-1]=wide([0,.5,7.4],COL.cold,2.4,0,.34);
