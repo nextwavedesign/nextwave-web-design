@@ -13,7 +13,8 @@ const qa: [string, string][] = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: 'Nationwide web design for small businesses', serviceType: 'Website design and local SEO', url, areaServed: { '@type': 'Country', name: 'United States' }, provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'Service', name: 'Nationwide web design for small businesses', serviceType: 'Website design and local SEO', url, areaServed: { '@type': 'Country', name: 'United States' }, provider: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Service Areas', `${BIZ.URL}/service-areas/`], ['Nationwide', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };

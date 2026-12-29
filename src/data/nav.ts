@@ -15,7 +15,7 @@ export const MENUS: Menu[] = [
     ['AI and automation', [['AI software and agents', '/ai-software-development/'], ['AI workforce management', '/software-development/ai-headquarters/'], ['AI chatbot and review replies', '/services/ai-business-automation/'], ['Try our AI chatbot', '/ai-chatbot/']]],
   ] },
   { label: 'SEO', href: '/services/local-seo/', id: 'seo', also: ['/services/local-seo', '/service-areas'], cols: [
-    ['SEO and marketing', [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Sacramento service areas', '/service-areas/'], ['Nationwide', '/service-areas/nationwide/']]],
+    ['SEO and marketing', [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Sacramento area cities', '/service-areas/'], ['Nationwide', '/service-areas/nationwide/']]],
   ] },
   { label: 'Portfolio', href: '/portfolio/' },
   { label: 'Pricing', href: '/pricing/' },
@@ -27,6 +27,6 @@ export const MENUS: Menu[] = [
 export const FOOTER: [string, L[]][] = [
   ['Web design', [['Small business website design', '/services/website-design/'], ['Interactive 3D websites', '/services/interactive-3d-website-design/'], ['Online stores', '/web-design/ecommerce/'], ['Web design by industry', '/web-design/'], ['Website cost guide', '/website-cost-sacramento/'], ['Pricing', '/pricing/'], ['Portfolio', '/portfolio/']]],
   ['Software and AI', [['Custom software development', '/software-development/'], ['AI software development', '/ai-software-development/'], ['AI workforce management software', '/software-development/ai-headquarters/'], ['AI chatbot and review replies', '/services/ai-business-automation/'], ['Biotechnology software development', '/biotechnology-software-development/'], ['Scientific software development', '/scientific-software-development/'], ['Laboratory software development', '/laboratory-software-development/'], ['Pharmaceutical software development', '/pharmaceutical-software-development/']]],
-  ['SEO and areas', [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Sacramento web design', '/service-areas/sacramento/'], ['Roseville', '/service-areas/roseville/'], ['Elk Grove', '/service-areas/elk-grove/'], ['Folsom', '/service-areas/folsom/'], ['All service areas', '/service-areas/'], ['Nationwide', '/service-areas/nationwide/']]],
+  ['SEO and areas', [['Local SEO and Google Business Profile', '/services/local-seo/'], ['Sacramento web design', '/'], ['Sacramento neighborhoods', '/service-areas/sacramento/'], ['Roseville', '/service-areas/roseville/'], ['Elk Grove', '/service-areas/elk-grove/'], ['Folsom', '/service-areas/folsom/'], ['All service areas', '/service-areas/'], ['Nationwide', '/service-areas/nationwide/']]],
   ['Company', [['Home', '/'], ['About us', '/about-us/'], ['All services', '/services/'], ['Reviews', '/reviews/'], ['FAQs', '/faqs/'], ['Contact us', '/contact-us/'], ['Free estimate', '/get-free-estimate/'], ['Privacy policy', '/privacy/']]],
 ];

@@ -226,7 +226,7 @@ const faq = {
         const q = new URLSearchParams(location.search);
         const svc = form.elements.namedItem('svc') as HTMLSelectElement | null;
         const city = form.elements.namedItem('city') as HTMLInputElement | null;
-        if (svc && q.get('service')) svc.value = q.get('service')!;
+        if (svc && [...svc.options].some((o) => o.value === q.get('service'))) svc.value = q.get('service')!;
         if (city && q.get('city')) city.value = q.get('city')!;
         const msg = form.elements.namedItem('msg') as HTMLTextAreaElement | null;
         const like = q.get('like'); // from "Get a website like this" on the portfolio
@@ -254,7 +254,7 @@ const faq = {
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(Object.fromEntries(f.entries())),
           }).then((r) => {
-            if (r.ok) (window as any).gtag?.('event', 'generate_lead', { service: f.get('svc') });
+            if (r.ok) (window as any).gtag?.('event', 'generate_lead', { service: f.get('svc'), city: String(f.get('city') || '').slice(0, 60) });
             return r.ok;
           }).catch(() => false);
           if (phone) {

@@ -22,7 +22,7 @@ const more = TRADES.filter((x) => (x.g || 'trades') === (t.g || 'trades') && x.i
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: title, serviceType: `${t.kw} website design`, description: t.intro || t.note, url, audience: { '@type': 'BusinessAudience', name: who }, areaServed: [{ '@type': 'City', name: `${BIZ.CITY}, ${BIZ.ST}` }, { '@type': 'Country', name: 'United States' }], provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'Service', name: title, serviceType: `${t.kw} website design`, description: t.intro || t.note, url, audience: { '@type': 'BusinessAudience', name: who }, areaServed: [{ '@type': 'City', name: `${BIZ.CITY}, ${BIZ.ST}` }, { '@type': 'Country', name: 'United States' }], provider: { '@id': `${BIZ.URL}/#business` } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Who we serve', `${BIZ.URL}/web-design/`], [t.n, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     ...(t.qa ? [{ '@type': 'FAQPage', mainEntity: t.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],

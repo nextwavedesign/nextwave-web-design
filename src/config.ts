@@ -64,6 +64,18 @@ export const UPDATED: Record<string, string> = {
   '/pharmaceutical-software-development/': '2026-12-27',
   '/ai-software-development/': '2026-12-28',
   '/website-cost-sacramento/': '2026-12-26',
+  '/service-areas/': '2026-12-28',
+  '/service-areas/sacramento/': '2026-12-28',
+  '/service-areas/north-highlands/': '2026-12-28',
+  '/service-areas/roseville/': '2026-12-28',
+  '/service-areas/rocklin/': '2026-12-28',
+  '/service-areas/elk-grove/': '2026-12-28',
+  '/service-areas/citrus-heights/': '2026-12-28',
+  '/service-areas/folsom/': '2026-12-28',
+  '/service-areas/rancho-cordova/': '2026-12-28',
+  '/service-areas/carmichael/': '2026-12-28',
+  '/service-areas/west-sacramento/': '2026-12-28',
+  '/service-areas/auburn/': '2026-12-28',
 };
 
 export const CITYST = `${BIZ.CITY}, ${BIZ.ST}`;

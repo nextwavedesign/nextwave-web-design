@@ -1,78 +1,217 @@
 ---
+/* Service areas hub. Its job is "where do you work, and what do you do there".
+   "Sacramento web design" belongs to the home page, and each city belongs to its own page, so this page points to them
+   and does not try to replace them. Places, services and industries come from data/areas.ts. */
+import '../../styles/home.css';
+import '../../styles/areas.css';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Cta from '../../components/Cta.astro';
-import { BIZ, CITIES, CITY_INFO, slug } from '../../config';
+import Photo from '../../components/Photo.astro';
+import Shot from '../../components/Shot.astro';
+import RegionMap from '../../components/areas/RegionMap.astro';
+import { BIZ, REVIEWS, PACKAGES, slug } from '../../config';
+import { AREAS, COUNTIES, OFFERS, GROUP_TABS, INDUSTRIES } from '../../data/areas';
+import { PROJECTS } from '../../data/portfolio';
+import { CASES } from '../../data/cases';
+import { CITY_COPY } from '../../data/cities';
+import { CITY_MORE } from '../../data/city-more';
 
-/* One short, true sentence per county. Cities are pulled in from config.ts. */
-const COUNTIES: [string, string][] = [
-  ['Sacramento County', 'Our home county, from downtown Sacramento out to Folsom in the east and Galt in the south.'],
-  ['Placer County', 'Roseville, Rocklin and the foothill towns along Interstate 80 up to Auburn.'],
-  ['El Dorado County', 'The Highway 50 communities east of Folsom, up into the Gold Country.'],
-  ['Yolo County', 'Just across the river from downtown, including the college town of Davis and the county seat, Woodland.'],
-];
-const qa: [string, string][] = [
-  ['My town is not on the list. Can you still help?', 'Yes. These are the places we work in most, but we take on businesses anywhere in the region and in all 50 states.'],
-  ['I travel to my customers. Can I still show up on Google?', 'Yes. A Google Business Profile can list the areas you serve and keep your street address hidden. That suits contractors, cleaners, movers and anyone who works from home. We help you set it up.'],
-  ['How long does local SEO take?', 'It varies. Google has to find your new pages first, and busy searches take longer than quiet ones. Nobody can honestly promise a ranking, but clear pages, a complete profile and real reviews all help.'],
-  ['Do prices change from city to city?', 'No. The packages on our pricing page are the same everywhere.'],
-];
 const url = `${BIZ.URL}/service-areas/`;
+const tel = `tel:${BIZ.TEL}`, sms = `sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`;
+const S = '/images/portfolio/shots/';
+const proj = (id?: string) => PROJECTS.find((p) => p.id === id);
+/* what the search box looks through: the name, the county, our one line, and the kinds of business on that city's page */
+const words = (n: string, c: string, l: string) => [n, c, l, ...(CITY_COPY[n]?.ideas ?? []).map(([h]) => h), ...(CITY_MORE[n]?.trades ?? []).map(([t]) => t)].join(' ').toLowerCase();
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+/* Exact words from the Google reviews in config.ts. If a review is removed there, its quote disappears here. */
+const quotes = ([['Dennis Rodriguez', 'Great local option for Sacramento businesses looking to grow online!'], ['Jo Li', 'Communication is clear, the process is efficient, and the results help us serve customers better without adding extra workload.']] as [string, string][])
+  .filter(([n, q]) => REVIEWS.some(([a, t]) => a === n && t.includes(q)));
+const qa: [string, string][] = [
+  ['My town is not on the list. Can you still help?', 'Yes. These are the places we work in most, but we take on businesses anywhere in Northern California and in all 50 states. Everything can be done by phone, text and email.'],
+  ['Do you have an office in every city listed here?', 'No. We are based in Sacramento. The other cities are places we serve, and we say so on each page.'],
+  ['Do prices change from city to city?', 'No. The website packages on our pricing page are the same everywhere. Custom software and AI projects are quoted in writing, one project at a time.'],
+  ['I travel to my customers. Can I still show up on Google?', 'Yes. A Google Business Profile can list the areas you serve and keep your street address hidden. That suits contractors, cleaners, movers and anyone who works from home. We help you set it up.'],
+  ['Do you build software for local companies, or only websites?', 'Both. We build custom software, dashboards, AI agents and chatbots as well as websites. You can run our BioBridge AI demo in your browser, talk to our chatbot, or ask for a demonstration of NextWave AI Headquarters.'],
+  ['How long does local SEO take?', 'It varies. Google has to find your new pages first, and busy searches take longer than quiet ones. Nobody can honestly promise a ranking, but clear pages, a complete profile and real reviews all help.'],
+];
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: 'Web design and local SEO in the Sacramento area', serviceType: 'Website design and local SEO', url, areaServed: COUNTIES.map(([name]) => ({ '@type': 'AdministrativeArea', name: `${name}, ${BIZ.ST}` })), provider: { '@type': BIZ.SCHEMA_TYPE, name: BIZ.NAME, url: BIZ.URL, telephone: BIZ.TEL } },
+    { '@type': 'Service', '@id': `${url}#service`, name: 'Web design, software development, AI and local SEO in the Sacramento area', serviceType: ['Website design', 'Custom software development', 'AI and business automation', 'Local SEO'], url, areaServed: COUNTIES.map(([name]) => ({ '@type': 'AdministrativeArea', name: `${name}, ${BIZ.ST}` })), provider: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'ItemList', '@id': `${url}#cities`, name: 'Sacramento area cities with their own page', itemListElement: AREAS.filter((a) => a.page !== false).map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.n}, ${BIZ.ST}`, url: `${url}${slug(a.n)}/` })) },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Service Areas', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
 ---
-<Base title="Sacramento Web Design Service Areas" description={`Web design and local SEO for small businesses in Sacramento, Placer, El Dorado and Yolo counties. Find your city or call ${BIZ.PHONE}.`} extraSchema={schema}>
-  <PageHead eyebrow="Service areas" title="Web design and local SEO in the Sacramento area" text="Websites for local businesses in Sacramento, Placer, El Dorado and Yolo counties." crumbs={[['Service Areas', '/service-areas/']]} />
-  <section>
-    <div class="wrap">
-      <p class="sa-in">NextWave is based in Sacramento, and we build websites for small businesses in the city and the towns around it. When someone nearby needs a roofer, a dentist or a place to eat, they usually check their phone first. We set up your site so they can see what you do, where you work and how to reach you.</p>
-      <h2 style="margin-top:2.5rem">Find your city</h2>
-      <div class="sa">
-        {COUNTIES.map(([county, text]) => (
-          <div class="sa-c">
-            <h3>{county}</h3>
-            <p class="muted">{text}</p>
-            <ul class="chips">{CITIES.filter((c) => CITY_INFO[c].county === county).map((c) => <li><a href={`/service-areas/${slug(c)}/`}>{c}</a></li>)}</ul>
+<Base title="Sacramento Web Design, Software & AI Service Areas" description="Web design, custom software development, AI automation and local SEO throughout Sacramento, Roseville, Elk Grove, Folsom and surrounding communities." extraSchema={schema}>
+<div class="hm ar">
+
+  <section class="ah">
+    <div class="w ah-g">
+      <div class="ah-t">
+        <p class="ah-b"><a href="/">Home</a> / Service areas</p>
+        <h1>Web design, software development &amp; AI solutions across Sacramento</h1>
+        <p class="ah-p">NextWave is based in Sacramento and works with businesses in Sacramento, Placer, El Dorado and Yolo counties. Pick your city to see what we would build there.</p>
+        <p class="acts"><a class="b1" href="/get-free-estimate/" data-ev="estimate_request" data-label="Service areas: top">Get a free estimate</a><a class="b2" href="#cities">Find your city</a></p>
+        <p class="hx-c"><a href={tel}>Call</a> or <a href={sms}>text</a> <a class="num" href={tel}>{BIZ.PHONE}</a></p>
+        <p class="ah-r"><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</a> from {BIZ.GOOGLE_REVIEW_COUNT} reviews. Locally owned.</p>
+      </div>
+      <RegionMap />
+    </div>
+  </section>
+
+  <section id="cities">
+    <div class="w">
+      <div class="hd">
+        <h2>Find your city</h2>
+        <p>Each city page covers the local businesses we have in mind, what we would put on their website, and where software or AI could save time.</p>
+      </div>
+      <form class="fd" role="search" data-find hidden>
+        <label for="fd-q">Search by city, county or type of business</label>
+        <input id="fd-q" type="search" autocomplete="off" placeholder="Try Folsom, or restaurants" />
+        <p class="fd-n" role="status"></p>
+      </form>
+      <div class="dir" data-dir>
+        {COUNTIES.map(([c, id, text]) => (
+          <div class="co" id={id}>
+            <h3>{c}</h3>
+            <p class="co-p">{text}</p>
+            <ul>{AREAS.filter((a) => a.county === c).map((a) => (
+              <li data-n={a.n.toLowerCase()} data-t={words(a.n, c, a.line)}>
+                {a.page === false ? <strong>{a.n}</strong> : <a href={`/service-areas/${slug(a.n)}/`}>{a.n}</a>}
+                <span>{a.line}{a.page === false && <> Closest page: <a href={`/service-areas/${slug(a.see!)}/`}>{a.see}</a>.</>}</span>
+              </li>
+            ))}</ul>
           </div>
         ))}
+        <p class="fd-0" hidden>No match in the list, but we can still help. We work across Northern California and <a class="tl" href="/service-areas/nationwide/">nationwide</a>. <a class="tl" href={tel}>Call {BIZ.PHONE}</a>.</p>
       </div>
     </div>
   </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>How we help nearby customers find you</h2>
-      <div class="feat f2">
-        <div><h3>Pages for the work you do</h3><p>If you repair roofs in Roseville and Rocklin, your website should say so. We write pages for your services and the places you really serve.</p></div>
-        <div><h3>Your Google Business Profile</h3><p>This is the listing people see on Google Maps. We help set up your category, hours and service area so they match your website.</p></div>
-        <div><h3>Easy to call from a phone</h3><p>Call and text buttons stay in reach, and a short form handles quote requests after hours.</p></div>
-        <div><h3>Answers when you are busy</h3><p>An <a href="/services/ai-business-automation/">AI chatbot</a> can answer common questions and take down a customer's details while you are on a job.</p></div>
-      </div>
-      <p class="sa-in" style="margin-top:1.8rem">Want to see one working? Our own hauling company, <a href="https://roguejunkremoval.com" target="_blank" rel="noopener">Rogue Junk Removal</a>, uses the same setup across the Sacramento area. You can open more sites in <a href="/portfolio/">our portfolio</a> or look through <a href="/web-design/">web design by industry</a>.</p>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <h2>Common questions</h2>
-      <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
-      <p class="muted" style="margin-top:1rem">See <a href="/pricing/">website packages and pricing</a>.</p>
-      <h2 style="margin-top:2.5rem">Not near Sacramento?</h2>
-      <p class="muted sa-in">We build websites for businesses in all 50 states and handle everything by phone, text and email.</p>
-      <a class="btn" href="/service-areas/nationwide/">See nationwide web design</a>
-    </div>
-  </section>
-  <Cta />
-</Base>
 
-<style>
-  .sa-in { max-width: 46rem; }
-  .sa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2rem 2.5rem; margin-top: 1.2rem; }
-  .sa-c h3 { font-size: 1.35rem; }
-  .sa-c p { margin: 0 0 .9rem; }
-  @media (max-width: 760px) { .sa { grid-template-columns: 1fr; } }
-</style>
+  <section class="tone" id="services">
+    <div class="w">
+      <div class="hd">
+        <h2>What we do in every one of them</h2>
+        <p>The same four kinds of work, wherever you are. Each one links to a page that explains it.</p>
+      </div>
+      <div class="tabs2" role="group" aria-label="Filter services" data-tabs hidden>
+        <button type="button" aria-pressed="true" data-g="">All services</button>
+        {GROUP_TABS.map(([g, t]) => <button type="button" aria-pressed="false" data-g={g}>{t}</button>)}
+      </div>
+      <ul class="of" data-offers>{OFFERS.map(([g, t, d, h]) => <li class={`g-${g}`} data-g={g}><a href={h}>{t}</a><span>{d}</span></li>)}</ul>
+      <p class="acts"><a class="b2" href="/services/">Compare all services</a><a class="tl" href="/pricing/">Website packages from {PACKAGES[0].setup}</a></p>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="w">
+      <div class="hd">
+        <h2>Local businesses we build for</h2>
+        <p>Open a demo while you read. Rogue Junk Removal and Diamond Hands Cleaning are Sacramento area companies. The others are made-up companies with websites you can use.</p>
+      </div>
+      <div class="in">
+        <div class="in-v" aria-hidden="true" data-prev>
+          <img src={`${S}rogue-d-sm.webp`} width="640" height="307" alt="" loading="lazy" decoding="async" />
+          <p>{proj('rogue')!.name}</p>
+        </div>
+        <ul class="in-l">{INDUSTRIES.map(([n, h, d, id]) => { const p = proj(id); return (
+          <li data-shot={p ? `${S}${p.id}-d-sm.webp` : undefined} data-name={p?.name}>
+            <h3><a href={h}>{n}</a></h3>
+            <p>{d} {p && <a class="tl" href={p.url} {...ext(p.url)} data-ev="view_demo" data-label={p.name}>Open {p.name}</a>}</p>
+          </li>
+        ); })}</ul>
+      </div>
+      <p class="acts more"><a class="b2" href="/portfolio/">See the full portfolio</a></p>
+    </div>
+  </section>
+
+  <section class="sw">
+    <div class="w">
+      <div class="hd">
+        <h2>Software you can see working</h2>
+        <p>We build applications and AI tools here in Sacramento, for companies here and across the country.</p>
+      </div>
+      <div class="sw-g">
+        <article>
+          <a href="/software-development/ai-headquarters/" tabindex="-1" aria-hidden="true"><Shot src="/images/software/hq-office" alt="" sizes="(max-width:800px) 92vw, 600px" /></a>
+          <h3>NextWave AI Headquarters</h3>
+          <p>A Windows app where AI agents have job titles, share a task board and wait for a person to approve their work. Shown by appointment.</p>
+          <p><a class="tl" href="/software-development/ai-headquarters/">See AI Headquarters</a></p>
+        </article>
+        <article>
+          <a href="/demos/biobridge/" tabindex="-1" aria-hidden="true" data-ev="view_demo" data-label="BioBridge AI"><Shot src="/images/software/bb-review" alt="" sizes="(max-width:800px) 92vw, 600px" /></a>
+          <h3>BioBridge AI</h3>
+          <p>An early build that checks messy lab files and lets a researcher approve every change. It uses sample data and is not for clinical use.</p>
+          <p><a class="tl" href="/demos/biobridge/" data-ev="view_demo" data-label="BioBridge AI">Run it in your browser</a></p>
+        </article>
+      </div>
+      <p class="acts"><a class="b1" href="/software-development/">Custom software development</a><a class="b2" href="/ai-software-development/">AI software and agents</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w lo">
+      <div class="lo-p"><Photo k="m" /></div>
+      <div>
+        <h2>Local, and easy to reach</h2>
+        <p class="lede">NextWave is locally owned. You talk to {BIZ.OWNER}, who also owns a Sacramento hauling company, so he knows what a missed call costs.</p>
+        {quotes.map(([n, q]) => <figure class="qt"><blockquote><p>“{q}”</p></blockquote><figcaption>{n}, on Google</figcaption></figure>)}
+        <p class="acts"><a class="b1" href={tel}>Call {BIZ.OWNER}</a><a class="b2" href={sms}>Text us</a><a class="tl" href="/reviews/">Read all reviews</a></p>
+        <ul class="csl">{CASES.map((c) => <li><a class="tl" href={`/portfolio/${c.id}/`}>How we built {c.n}</a><span>{c.short}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="nw">
+    <div class="w nw-g">
+      <h2>Based in Sacramento. Serving businesses nationwide.</h2>
+      <div><p>Outside the region? We work with companies across Northern California and in every state, at the same prices, by phone, video, text and email.</p><p class="acts"><a class="b1" href="/service-areas/nationwide/">Nationwide web design</a></p></div>
+    </div>
+  </section>
+
+  <section class="tone">
+    <div class="w ar-q">
+      <h2>Questions about where we work</h2>
+      <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="ar-end">
+    <div class="w">
+      <h2>Tell us your city and what you need</h2>
+      <p class="acts"><a class="b1" href="/get-free-estimate/" data-ev="estimate_request" data-label="Service areas: end">Get a free estimate</a><a class="b2" href="/contact-us/" data-ev="consultation_request" data-label="Service areas: end">Schedule a free consultation</a></p>
+      <p class="big"><a href={tel}>{BIZ.PHONE}</a></p>
+    </div>
+  </section>
+</div>
+<script>
+  // Search, filters and the preview picture. The page reads the same without any of them.
+  const find = document.querySelector<HTMLFormElement>('[data-find]')!, dir = document.querySelector<HTMLElement>('[data-dir]')!;
+  const q = find.querySelector('input')!, note = find.querySelector<HTMLElement>('.fd-n')!, none = dir.querySelector<HTMLElement>('.fd-0')!;
+  const items = [...dir.querySelectorAll<HTMLElement>('li')];
+  const run = () => {
+    const words = q.value.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter((w) => w && !['ca', 'in', 'the', 'and', 'near', 'or', 'office', 'offices', 'company', 'companies', 'business', 'businesses', 'service', 'services', 'practice', 'practices'].includes(w)).map((w) => (w.length > 4 ? w.replace(/(ies|es|s|y)$/, '') : w));
+    const full = q.value.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/ ca *$/, '').trim();
+    const named = items.filter((li) => full && ` ${li.dataset.n!.replace(/-/g, ' ')} `.includes(` ${full} `)); // a place name beats a mention of it
+    let n = 0;
+    items.forEach((li) => { const t = li.dataset.t!.replace(/[^a-z0-9 ]+/g, ' '); const ok = named.length ? named.includes(li) : words.every((w) => t.includes(w)); li.hidden = !ok; if (ok) n++; });
+    dir.querySelectorAll<HTMLElement>('.co').forEach((c) => { c.hidden = !c.querySelector('li:not([hidden])'); });
+    none.hidden = n > 0;
+    note.textContent = words.length ? `${n} ${n === 1 ? 'place' : 'places'} found` : '';
+  };
+  q.addEventListener('input', run);
+  find.addEventListener('submit', (e) => { e.preventDefault(); const hit = items.filter((li) => !li.hidden); if (q.value && hit.length === 1) hit[0].querySelector('a')?.click(); });
+  find.hidden = false;
+
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]')!, offers = document.querySelectorAll<HTMLElement>('[data-offers] li');
+  tabs.querySelectorAll('button').forEach((b, _, all) => b.addEventListener('click', () => { all.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); offers.forEach((o) => { o.hidden = !!b.dataset.g && o.dataset.g !== b.dataset.g; }); }));
+  tabs.hidden = false;
+
+  const prev = document.querySelector<HTMLElement>('[data-prev]')!, pic = prev.querySelector('img')!, cap = prev.querySelector('p')!;
+  if (matchMedia('(min-width:901px)').matches) document.querySelectorAll<HTMLElement>('.in-l li[data-shot]').forEach((li) => {
+    const show = () => { pic.src = li.dataset.shot!; cap.textContent = li.dataset.name!; };
+    li.addEventListener('mouseenter', show); li.addEventListener('focusin', show);
+  });
+</script>
+</Base>

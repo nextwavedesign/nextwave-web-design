@@ -1,13 +1,16 @@
 ---
-import { BIZ, CITIES, SERVICES, PACKAGES } from '../config';
+import { BIZ, SERVICES, PACKAGES } from '../config';
+import { AREAS } from '../data/areas';
+/* Work that is quoted by the project, so it is not in SERVICES or PACKAGES. */
+const MORE = ['Website redesign', 'Online store', 'Custom software', 'AI agents or automation', 'Not sure yet'];
 ---
 <div>
   <form class="qf" data-tel={BIZ.TEL}>
     <label>Your name<input name="name" required autocomplete="name" /></label>
     <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
     <label>City and state<input name="city" list="city-list" required maxlength="60" placeholder="Start typing your city" autocomplete="address-level2" /></label>
-    <datalist id="city-list">{CITIES.map((c) => <option value={`${c}, ${BIZ.ST}`} />)}</datalist>
-    <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}{PACKAGES.map((k) => <option>{k.name}</option>)}</select></label>
+    <datalist id="city-list">{AREAS.map((a) => <option value={`${a.n}, ${BIZ.ST}`} />)}</datalist>
+    <label>Service<select name="svc">{SERVICES.map((s) => <option>{s.v}</option>)}{MORE.map((m) => <option>{m}</option>)}{PACKAGES.map((k) => <option>{k.name}</option>)}</select></label>
     <label>Details<textarea name="msg" rows="3" placeholder="Tell us about your project and preferred day"></textarea></label>
     <input class="hp" name="nw_trap" id="nw_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" />
     <button class="btn" type="submit">Send my request</button>
