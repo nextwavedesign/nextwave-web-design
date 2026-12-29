@@ -75,13 +75,14 @@ export default {
     // one visitor can send a few requests a minute, not dozens
     if (tooMany('lead ' + (request.headers.get('CF-Connecting-IP') || 'none'), 5)) return Response.json({ ok: false, error: 'slow' }, { status: 429 });
 
-    const project = d.kind === 'project';   // sent by the software project builder
+    const planner = d.kind === 'inquiry';   // sent by the project planner on the home page
+    const project = d.kind === 'project' || planner;   // or by the software project builder
     const name = clean(d.name, 80);
     const email = clean(d.email, 120);
     const emailOk = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email);
     const phone = clean(d.phone, 40);
     const city = clean(d.city, 60);
-    const svc = clean(d.svc, 80);
+    const svc = clean(d.svc, 120);
     const msg = String(d.msg ?? '').replace(/\r/g, '').trim().slice(0, project ? 6000 : 2000);
     // the project builder accepts an email or a phone number; the other forms need a phone number
     if (!name || (phone.replace(/\D/g, '').length < 7 && !(project && emailOk))) {
@@ -89,7 +90,7 @@ export default {
     }
 
     const body = [
-      project ? 'New software project from nextwavedigitaldesign.com' : 'New request from nextwavedigitaldesign.com',
+      planner ? 'New project from the home page planner' : project ? 'New software project from nextwavedigitaldesign.com' : 'New request from nextwavedigitaldesign.com',
       '',
       `Name: ${name}`,
       `Phone: ${phone || '(none given)'}`,
@@ -107,7 +108,7 @@ export default {
     const raw = [
       `From: NextWave Website <${FROM}>`,
       `To: ${TO}`,
-      `Subject: ${project ? 'Software project' : 'New lead'}: ${name} (${svc})`,
+      `Subject: ${planner ? 'New project' : project ? 'Software project' : 'New lead'}: ${name} (${svc})`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@nextwavedigitaldesign.com>`,
       'MIME-Version: 1.0',

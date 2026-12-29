@@ -1,0 +1,34 @@
+---
+/* The six strongest websites. Which six, and in what order, comes from the scores in data/portfolio.ts. */
+import { FEATURED, TYPE_LABEL, HOVER, NO_PHONE } from '../../data/portfolio';
+const S = '/images/portfolio/shots/';
+const sizes = ['(max-width:900px) 94vw, 1240px', '(max-width:900px) 94vw, 720px', '(max-width:900px) 94vw, 510px', '(max-width:900px) 94vw, 510px', '(max-width:900px) 94vw, 720px', '(max-width:900px) 94vw, 820px'];
+const list = FEATURED.map((p) => ({ ...p, quote: `/get-free-estimate/?service=${encodeURIComponent(p.filters.includes('3d') ? 'Interactive 3D website' : 'Website design')}&like=${encodeURIComponent(p.name)}` }));
+---
+<div class="wks">
+  {list.map((p, i) => (
+    <article class={`wk k${i}`}>
+      <a class="wk-v" href={p.url} target="_blank" rel="noopener" tabindex="-1" data-ev="view_demo" data-label={p.name}>
+        <span class="wk-d">
+          <img src={`${S}${p.id}-d-sm.webp`} srcset={`${S}${p.id}-d-sm.webp 640w, ${S}${p.id}-d.webp 1280w`} sizes={sizes[i]} width="1280" height="613" loading="lazy" decoding="async" alt={`${p.name} home page: ${p.short}`} />
+          {HOVER.has(p.id) && <img class="wk-2" data-src={`${S}${p.id}-s.webp`} width="775" height="370" alt="" />}
+        </span>
+        {[0, 1, 4].includes(i) && !NO_PHONE.has(p.id) && <img class="wk-m" src={`${S}${p.id}-m.webp`} width="330" height="742" loading="lazy" decoding="async" alt={`${p.name} on a phone`} />}
+      </a>
+      <div class="wk-t">
+        <h3>{p.name}</h3>
+        <p class="wk-k">{p.industry}. {TYPE_LABEL[p.type]}.</p>
+        <p>{p.short}</p>
+        <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+        <p class="wk-b"><a class="b1" href={p.url} target="_blank" rel="noopener" data-ev="view_demo" data-label={p.name}>View live demo<span class="vh">: {p.name}</span></a> <a class="tl" href={p.quote} data-ev="like_this" data-label={p.name}>Get a website like this<span class="vh">: {p.name}</span></a></p>
+      </div>
+    </article>
+  ))}
+</div>
+<script>
+  // a second screen appears when the pointer rests on a picture; it is only fetched at that moment
+  if (matchMedia('(hover:hover)').matches) document.querySelectorAll<HTMLElement>('.wk-v').forEach((v) => {
+    const im = v.querySelector<HTMLImageElement>('.wk-2'); if (!im) return;
+    v.addEventListener('pointerenter', () => { if (!im.src) { im.onload = () => v.classList.add('has2'); im.src = im.dataset.src!; } });
+  });
+</script>

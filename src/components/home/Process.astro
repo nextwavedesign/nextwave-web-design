@@ -1,0 +1,14 @@
+---
+import { STAGES } from '../../data/home';
+const types = ['Website', 'Software', 'AI project'];
+---
+<div class="proc" data-proc data-type="0">
+  <div class="seg" role="group" aria-label="Type of project" hidden>{types.map((t, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+  <ol>{STAGES.map(([h, ...v]) => <li><h3>{h}</h3>{v.map((t, i) => <p class={`t${i}`}><b>{types[i]}: </b>{t}</p>)}</li>)}</ol>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-proc]').forEach((r) => {
+    const seg = r.querySelector<HTMLElement>('.seg')!, b = [...seg.querySelectorAll('button')]; seg.hidden = false; r.classList.add('one');
+    b.forEach((x, i) => x.addEventListener('click', () => { r.dataset.type = String(i); b.forEach((y, j) => y.setAttribute('aria-pressed', String(i === j))); }));
+  });
+</script>

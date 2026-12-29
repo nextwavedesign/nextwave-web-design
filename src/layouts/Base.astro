@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, UPDATED, slug } from '../config';
+import { MENUS, FOOTER } from '../data/nav';
 
 interface Props {
   title: string; // page-specific title (the business name is added automatically)
@@ -20,9 +21,7 @@ const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 // header: a page that sits in a dropdown also marks the menu item above it
 const here = (p: string) => (path === p ? 'page' : undefined);
-const inAbout = ['/faqs', '/service-areas', '/reviews'].some(is);
-const SW = ['/biotechnology-software-development','/scientific-software-development','/laboratory-software-development','/pharmaceutical-software-development','/ai-software-development'];
-const inServices = is('/web-design') || is('/ai-chatbot') || is('/software-development') || SW.some(is);
+const within = (list: string[] = []) => list.some(is);
 
 const business = {
   '@context': 'https://schema.org',
@@ -32,13 +31,17 @@ const business = {
   telephone: BIZ.TEL,
   email: BIZ.EMAIL,
   url: BIZ.URL,
-  description: `${BIZ.NAME} provides ${BIZ.SERVICE} in ${CITYST} and across the United States.`,
+  description: `${BIZ.NAME} is a Sacramento web design company that also builds custom software and AI tools. It provides ${BIZ.SERVICE} in ${CITYST} and works with businesses across the United States.`,
   areaServed: [{ '@type': 'Country', name: 'United States' }, ...CITIES.map((c) => ({ '@type': 'City', name: `${c}, ${BIZ.ST}` }))],
   address: { '@type': 'PostalAddress', addressLocality: BIZ.CITY, addressRegion: BIZ.ST, addressCountry: 'US' },
   founder: { '@type': 'Person', name: BIZ.OWNER, jobTitle: 'Owner' },
   priceRange: BIZ.PRICE_RANGE,
-  knowsAbout: SERVICES.map((s) => s.n),
-  makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.n, description: s.s, url: `${BIZ.URL}/services/${s.id}/` } })),
+  knowsAbout: [...SERVICES.map((s) => s.n), 'Custom software development', 'AI software development'],
+  makesOffer: [
+    ...SERVICES.map((s) => [s.n, s.s, `/services/${s.id}/`]),
+    ['Custom software development', 'Desktop and web applications, dashboards, portals and integrations.', '/software-development/'],
+    ['AI software development', 'AI agents, assistants and workflow automation with human approval.', '/ai-software-development/'],
+  ].map(([name, description, url]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: BIZ.URL + url } })),
   ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   logo: `${BIZ.URL}/images/logo.png`,
   image: `${BIZ.URL}/images/logo.png`,
@@ -74,9 +77,9 @@ const faq = {
     <meta property="og:site_name" content={BIZ.NAME} />
     <meta property="og:image" content={new URL(ogImage, BIZ.URL).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#031423" />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     <script type="application/ld+json" set:html={JSON.stringify(webpage)} />
     {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
@@ -90,18 +93,21 @@ const faq = {
       // count calls, texts and emails
       document.addEventListener('click', (e) => {
         const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');
-        if (a) window.gtag('event', 'contact_click', { method: a.getAttribute('href').split(':')[0] });
+        if (a) return window.gtag('event', 'contact_click', { method: a.getAttribute('href').split(':')[0] });
+        // demo views, demo requests and estimate buttons carry a data-ev name; no personal details are sent
+        const d = e.target.closest && e.target.closest('[data-ev]');
+        if (d) window.gtag('event', d.dataset.ev, { label: d.dataset.label || document.title });
       });
     </script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="top">
+    <aside class="top" aria-label="Location and phone">
       <div class="wrap">
         <span>Based in {BIZ.CITY} · Building websites nationwide</span>
-        <span>{BIZ.HOURS_SHORT} · <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span>
+        <span>{BIZ.HOURS_SHORT}. Call or text <a class="tp" href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span>
       </div>
-    </div>
+    </aside>
     <header id="hdr">
       <div class="wrap bar">
         <a class="logo" href="/" aria-label={`${BIZ.NAME} home`}>
@@ -110,24 +116,17 @@ const faq = {
         <button class="mb" id="mb" aria-expanded="false" aria-controls="nav"><span class="vh">Menu</span><i aria-hidden="true"></i></button>
         <nav id="nav" aria-label="Main">
           <ul>
-            <li><a class="l" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
-            <li class="has nochev">
-              <a class:list={['l', { on: inAbout }]} href="/about-us/" aria-current={is('/about-us') ? 'page' : undefined}>About Us</a>
-              <button class="sub" type="button" aria-expanded="false" aria-controls="dd-about" aria-label="About Us menu"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
-              <div class="dd" id="dd-about"><div><a href="/faqs/" aria-current={here('/faqs/')}>FAQs</a><a href="/service-areas/" aria-current={here('/service-areas/')}>Service Areas</a><a href="/service-areas/nationwide/" aria-current={here('/service-areas/nationwide/')}>Nationwide</a><a href="/reviews/" aria-current={here('/reviews/')}>Reviews</a></div></div>
-            </li>
-            <li class="has">
-              <a class:list={['l', { on: inServices }]} href="/services/" aria-current={is('/services') ? 'page' : undefined}>Services</a>
-              <button class="sub" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Services menu"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
-              <div class="dd" id="dd-services"><div>{SERVICES.map((s) => <a href={`/services/${s.id}/`} aria-current={here(`/services/${s.id}/`)}>{s.n}</a>)}<a href="/software-development/" aria-current={here('/software-development/')}>Software development</a><a href="/software-development/ai-headquarters/" aria-current={here('/software-development/ai-headquarters/')}>NextWave AI Headquarters</a><a href="/biotechnology-software-development/" aria-current={here('/biotechnology-software-development/')}>Biotechnology software development</a><a href="/web-design/" aria-current={here('/web-design/')}>Web design by industry</a><a href="/ai-chatbot/" aria-current={here('/ai-chatbot/')}>Try our AI chatbot</a></div></div>
-            </li>
-            <li><a class="l" href="/pricing/" aria-current={is('/pricing') ? 'page' : undefined}>Pricing</a></li>
-            <li><a class="l" href="/portfolio/" aria-current={is('/portfolio') ? 'page' : undefined}>Portfolio</a></li>
-            <li><a class="l" href="/contact-us/" aria-current={is('/contact-us') ? 'page' : undefined}>Contact Us</a></li>
-            <li class="mcta"><a class="btn hbtn" href="/get-free-estimate/">Get a free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a></li>
+            {MENUS.map((m) => m.cols ? (
+              <li class:list={['has', { mega: m.cols.length > 1 }]}>
+                <a class:list={['l', { on: within(m.also) }]} href={m.href} aria-current={here(m.href)}>{m.label}</a>
+                <button class="sub" type="button" aria-expanded="false" aria-controls={`dd-${m.id}`} aria-label={`${m.label} menu`}><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
+                <div class="dd" id={`dd-${m.id}`}><div>{m.cols.map(([h, links]) => <div class="col"><p>{h}</p>{links.map(([t, u]) => <a href={u} aria-current={here(u)}>{t}</a>)}</div>)}</div></div>
+              </li>
+            ) : <li><a class="l" href={m.href} aria-current={is(m.href.slice(0, -1)) ? 'page' : undefined}>{m.label}</a></li>)}
+            <li class="mcta"><a class="btn hbtn" href="/get-free-estimate/">Free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a></li>
           </ul>
         </nav>
-        <a class="btn hbtn" href="/get-free-estimate/">Get a free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a>
+        <a class="btn hbtn" href="/get-free-estimate/">Free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a>
       </div>
     </header>
 
@@ -135,41 +134,17 @@ const faq = {
 
     <footer id="ftr">
       <div class="wrap fcols">
-        <div><strong style="color:#fff">{BIZ.NAME}</strong><p>{BIZ.TAGLINE}</p></div>
-        <div>
-          <h2 class="fh">Quick links</h2>
-          <ul>
-            <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service Areas</a></li><li><a href="/service-areas/nationwide/">Nationwide</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/website-cost-sacramento/">Website cost guide</a></li><li><a href="/web-design/">Who We Serve</a></li><li><a href="/software-development/">Software development</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/contact-us/">Contact Us</a></li>
-          </ul>
+        <div class="fb">
+          <a href="/" aria-label={`${BIZ.NAME} home`}><img src="/images/logo-header.webp" alt={BIZ.NAME} width="344" height="44" loading="lazy" /></a>
+          <p>A Sacramento web design company that also builds custom software and AI tools.</p>
+          <p><a class="fp" href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a><br /><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></p>
+          <p><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">Google profile</a> <a href="https://www.youtube.com/@NextWaveWebDesign" target="_blank" rel="noopener">YouTube</a></p>
         </div>
-        <div>
-          <h2 class="fh">Services</h2>
-          <ul>{SERVICES.map((s) => <li><a href={`/services/${s.id}/`}>{s.n}</a></li>)}</ul>
-        </div>
-        <div>
-          <h2 class="fh">Software development</h2>
-          <ul>
-            <li><a href="/software-development/">Custom software development</a></li>
-            <li><a href="/software-development/ai-headquarters/">AI workforce management software</a></li>
-            <li><a href="/biotechnology-software-development/">Biotechnology software development</a></li>
-            <li><a href="/scientific-software-development/">Scientific software development</a></li>
-            <li><a href="/laboratory-software-development/">Laboratory software development</a></li>
-            <li><a href="/pharmaceutical-software-development/">Pharmaceutical software development</a></li>
-            <li><a href="/ai-software-development/">AI software development</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="fh">Contact</h2>
-          <ul>
-            <li><a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></li>
-            <li><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></li>
-            <li>{CITYST}</li>
-          </ul>
-        </div>
+        {FOOTER.map(([h, links]) => <div><h2 class="fh">{h}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}
       </div>
-      <div class="wrap"><p style="margin-top:2rem;opacity:.7">© {new Date().getFullYear()} {BIZ.NAME}. Based in {CITYST}, serving businesses nationwide.</p></div>
+      <div class="wrap"><p class="fend">Sacramento, California. Serving businesses nationwide. © {new Date().getFullYear()} {BIZ.NAME}.</p></div>
     </footer>
-    <div class="sticky-call">
+    <div class="sticky-call" role="region" aria-label="Call or text us">
       <a class="btn" href={`tel:${BIZ.TEL}`}>Call</a>
       <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
     </div>

@@ -1,0 +1,22 @@
+---
+/* The hero picture. A still image loads first and is all that phones, slow connections and reduced-motion visitors get.
+   On computers the live version replaces it after the page has finished loading. */
+const I = '/images/home/';
+---
+<div class="wave" data-wave data-atlas={`${I}wave-atlas.avif`}>
+  <picture>
+    <source media="(max-width:760px)" type="image/avif" srcset={`${I}wave-900.avif`} width="900" height="810" />
+    <source media="(max-width:760px)" srcset={`${I}wave-900.webp`} width="900" height="810" />
+    <source type="image/avif" srcset={`${I}wave-1600.avif`} width="1600" height="800" />
+    <img src={`${I}wave-1600.webp`} width="1600" height="800" fetchpriority="high" decoding="async" alt="Screens from websites and software built by NextWave, laid side by side in the shape of a wave" />
+  </picture>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-wave]');
+  const net = (navigator as any).connection;
+  if (box && matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference) and (pointer:fine)').matches && !net?.saveData && !/2g|3g/.test(net?.effectiveType || '')) {
+    const go = () => import('../../scripts/wave').then((m) => m.run(box)).catch(() => {});
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 600));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  }
+</script>

@@ -1,0 +1,324 @@
+---
+import Base from '../layouts/Base.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { BIZ, REVIEWS } from '../config';
+import { PROJECTS, RANKED, FEATURED, FILTERS } from '../data/portfolio';
+
+const featured = new Set(FEATURED.map((p) => p.id));
+const inSection = (s: string) => RANKED.filter((p) => p.section === s && !featured.has(p.id));
+const software = inSection('software');
+const immersive = [...inSection('web'), ...inSection('immersive')];
+const real = inSection('real');
+const industry = inSection('industry');
+const count = (f: string) => f === 'all' ? PROJECTS.length : f === 'featured' ? FEATURED.length : PROJECTS.filter((p) => p.filters.includes(f)).length;
+
+/* Real Google reviews. Only the sentence shown is quoted; the full text is on /reviews/. */
+const QUOTES: [string, string][] = [
+  ['Dennis Rodriguez', 'They understand the importance of SEO, customer experience, lead generation, and having a website that works across all devices.'],
+  ['Gianna M', 'They understand what it takes to build a modern, professional website that makes a great first impression and helps businesses attract more customers.'],
+  ['xxjennevaxx', 'They understand the importance of building a strong online presence and creating a website that not only looks great but is designed to attract customers and generate leads.'],
+];
+const quotes = QUOTES.filter(([name, q]) => REVIEWS.some(([n, t]) => n === name && t.includes(q)));
+
+const url = `${BIZ.URL}/portfolio/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: `Website design portfolio by ${BIZ.NAME}`, url,
+      mainEntity: { '@type': 'ItemList', numberOfItems: RANKED.length, itemListElement: RANKED.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.type === 'demo' ? 'WebApplication' : 'WebSite', name: p.name, url: new URL(p.url, BIZ.URL).href, description: p.short, image: `${BIZ.URL}/images/portfolio/shots/${p.id}-d.webp` } })) } },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Portfolio', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+const hero = FEATURED.slice(0, 3);
+---
+<Base title="Web Design Portfolio and Website Examples" description="Website design examples from a Sacramento web design company: luxury, 3D and e-commerce sites, client projects and software demos you can try." extraSchema={schema} ogImage="/images/portfolio/share-portfolio.jpg">
+<div class="pf">
+
+  <header class="pf-hero">
+    <div class="pf-w pf-hg">
+      <div>
+        <p class="breadcrumb"><a href="/">Home</a> / <a href="/portfolio/">Portfolio</a></p>
+        <p class="pf-k">Sacramento web design company</p>
+        <h1>Website design portfolio <em>you can actually try</em></h1>
+        <p class="pf-lead">Every picture here is a real screen from a working site. Open one, scroll it, tap it on your phone. Then tell us which one you want yours to feel like.</p>
+        <p class="pf-cta">
+          <a class="btn" href="/get-free-estimate/">Free estimate</a>
+          <a class="btn alt" href="#featured">See the work</a>
+        </p>
+        <p class="pf-call">Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a> <span aria-hidden="true">·</span> <a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener"><span class="pf-star" aria-hidden="true">★★★★★</span> 5.0 on Google</a></p>
+      </div>
+      <div class="pf-stack" aria-hidden="true">
+        {hero.map((p, i) => <img class={`s${i}`} src={`/images/portfolio/shots/${p.id}-d-sm.webp`} width="640" height="307" alt="" loading="lazy" />)}
+      </div>
+    </div>
+  </header>
+
+  <nav class="pf-fil" aria-label="Filter projects">
+    <div class="pf-w">
+      {FILTERS.filter(([f]) => count(f) > 0).map(([f, label]) => <button type="button" data-f={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{label} <small>{count(f)}</small></button>)}
+    </div>
+    <p class="sr" role="status" id="pf-status"></p>
+  </nav>
+
+  <section class="pf-sec" id="featured" aria-labelledby="h-feat">
+    <div class="pf-w">
+      <h2 id="h-feat">Featured website designs</h2>
+      <p class="pf-p">Our six strongest, ranked on design, originality, interaction, phone layout, speed and how well each one sells.</p>
+      <div class="pf-feat">
+        {FEATURED.map((p, i) => <ProjectCard p={p} eager={i === 0} sizes="(max-width: 760px) 92vw, 760px" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2" aria-labelledby="h-imm">
+    <div class="pf-w">
+      <h2 id="h-imm">Immersive and interactive websites</h2>
+      <p class="pf-p"><a href="/services/interactive-3d-website-design/">Interactive website development and 3D website design</a> that lets visitors turn, scroll and explore instead of only reading.</p>
+      <div class="pf-two">{immersive.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="pf-sec" aria-labelledby="h-soft">
+    <div class="pf-w">
+      <h2 id="h-soft">Custom software and AI applications</h2>
+      <p class="pf-p">NextWave builds more than websites. We do <a href="/software-development/">custom software development</a> and <a href="/ai-software-development/">AI software development</a>: dashboards, data tools, chatbots and automation. These demos run in your browser.</p>
+      <div class="pf-two">{software.map((p) => <ProjectCard p={p} />)}</div>
+      <p class="pf-cta"><a class="btn" href="/software-development/">Explore software development</a></p>
+      <ul class="pf-links">
+        <li><a href="/biotechnology-software-development/">Biotechnology software</a></li>
+        <li><a href="/laboratory-software-development/">Laboratory software</a></li>
+        <li><a href="/pharmaceutical-software-development/">Pharmaceutical software</a></li>
+        <li><a href="/scientific-software-development/">Scientific software</a></li>
+        <li><a href="/services/ai-business-automation/">AI business automation</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2" aria-labelledby="h-real">
+    <div class="pf-w">
+      <h2 id="h-real">Real businesses and client projects</h2>
+      <p class="pf-p">These belong to real companies: our own, a client, and a local business whose site is still in preview. Read how we built <a href="/portfolio/rogue-junk-removal/">Rogue Junk Removal</a> and <a href="/portfolio/diamond-hands-cleaning/">Diamond Hands Cleaning</a>.</p>
+      <div class="pf-two">{real.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="pf-sec" aria-labelledby="h-ind">
+    <div class="pf-w">
+      <h2 id="h-ind">Website designs by industry</h2>
+      <p class="pf-p">Demo concepts for professional business websites. The businesses are made up, but every site opens and works.</p>
+      <div class="pf-three">{industry.map((p) => <ProjectCard p={p} sizes="(max-width: 760px) 92vw, 370px" />)}</div>
+      <p class="pf-p">Do not see your line of work? Browse <a href="/web-design/">web design by industry</a>. We also build websites for roofers, plumbers, HVAC companies, electricians, med spas, gyms, real estate agents and many more.</p>
+    </div>
+  </section>
+
+  <section class="pf-sec alt2 pf-rv" aria-labelledby="h-rev">
+    <div class="pf-w">
+      <h2 id="h-rev">Customer reviews</h2>
+      <p class="pf-p"><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">5.0 stars on Google</a>. Real reviews, quoted word for word. <a href="/reviews/">Read them in full</a>.</p>
+      <div class="pf-three">
+        {quotes.map(([name, q]) => (
+          <figure>
+            <div class="pf-star" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{q}”</blockquote>
+            <figcaption><b>{name}</b> Google review</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-sec pf-end" id="contact" aria-labelledby="h-con">
+    <div class="pf-w pf-cg">
+      <div>
+        <h2 id="h-con">Get a free estimate</h2>
+        <p class="pf-p">Tell us about your business and which design you liked. We will get back to you with a quote.</p>
+        <p class="pf-cta">
+          <a class="btn" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a>
+          <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
+        </p>
+        <p><a href="/pricing/">Website packages and pricing</a> <span aria-hidden="true">·</span> <a href="/services/">All services</a> <span aria-hidden="true">·</span> <a href="/">Sacramento web design</a></p>
+      </div>
+      <div class="pf-form"><EstimateForm /></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.pf')!;
+  const buttons = [...page.querySelectorAll<HTMLButtonElement>('.pf-fil button')];
+  const cards = [...page.querySelectorAll<HTMLElement>('.pj')];
+  const sections = [...page.querySelectorAll<HTMLElement>('.pf-sec')].filter((s) => s.querySelector('.pj'));
+  const status = document.getElementById('pf-status')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // filtering: every card stays in the page (for search engines); this only shows and hides
+  function apply(f: string, announce = true) {
+    if (!buttons.some((b) => b.dataset.f === f)) f = 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    page.classList.toggle('filtering', f !== 'all');
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = f === 'all' || (f === 'featured' ? !!c.closest('#featured') : c.dataset.cats!.split(' ').includes(f));
+      c.hidden = !ok; if (ok) { shown++; c.classList.remove('wait'); }
+    });
+    sections.forEach((s) => { s.hidden = !s.querySelector('.pj:not([hidden])'); });
+    page.querySelector<HTMLElement>('.pf-rv')!.hidden = f !== 'all';
+    if (announce) status.textContent = `${shown} projects shown`;
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f!;
+    const run = () => apply(f);
+    const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (d.startViewTransition && !still) d.startViewTransition(run); else run();
+    history.replaceState(null, '', f === 'all' ? location.pathname + location.search : `#show=${f}`);
+  }));
+  if (location.hash.startsWith('#show=')) apply(location.hash.slice(6), false);
+
+  // cards slide in as you reach them (only those that start below the screen)
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    cards.forEach((c) => { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('wait'); io.observe(c); } });
+  }
+
+  // mouse only: a second screen fades in, and the preview tilts a little toward the pointer
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cards.forEach((c) => {
+      const v = c.querySelector<HTMLElement>('.pj-v')!;
+      const two = v.querySelector<HTMLImageElement>('.pj-2');
+      v.addEventListener('pointerenter', () => {
+        if (two && !two.src) { two.onload = () => two.classList.add('ok'); two.src = two.dataset.src!; }
+      });
+      if (still) return;
+      v.addEventListener('pointermove', (e) => {
+        const r = v.getBoundingClientRect();
+        v.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 5}deg`);
+        v.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
+      });
+      v.addEventListener('pointerleave', () => { v.style.removeProperty('--rx'); v.style.removeProperty('--ry'); });
+    });
+  }
+</script>
+</Base>
+
+<style is:global>
+  .pf { --bg: #0b1b2e; --surface: #10243c; --ink: #eef5fb; --muted: #a9bfd2; --line: #24405c; --brand: #4cc9e4; --brand-ink: #06202c; --accent: #8ae234;
+    background: #06111f; color: var(--ink); }
+  .pf a { color: var(--brand); }
+  .pf .btn { background: var(--accent); border-color: var(--accent); color: #06202c; }
+  .pf .btn.alt { background: transparent; border: 2px solid #4a6a8a; color: #fff; }
+  .pf-w { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+  .pf h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+  .pf-p { max-width: 44rem; color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+  .pf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .pf-hero { padding: 2.6rem 0 3.4rem; overflow: hidden; background: radial-gradient(90% 70% at 80% 10%, #10365a, transparent 70%), #06111f; }
+  .pf-hg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem; align-items: center; }
+  .pf-k { color: var(--accent); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; margin: 1.4rem 0 .8rem; }
+  .pf h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 1rem; }
+  .pf h1 em { font-style: normal; color: var(--brand); }
+  .pf-lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+  .pf-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.4rem 0 1rem; }
+  .pf-cta .btn { margin: 0; }
+  .pf-call a { font-weight: 700; }
+  .pf .pf-star, .pf-star { color: #ffc53d; letter-spacing: .08em; }
+  .pf-stack { position: relative; aspect-ratio: 1 / .72; perspective: 1400px; }
+  .pf-stack img { position: absolute; width: 82%; height: auto; border-radius: 10px; border: 1px solid #34577a; box-shadow: 0 30px 60px #0009; transform: rotateY(-16deg) rotateX(6deg); }
+  .pf-stack .s0 { left: 2%; top: 30%; z-index: 3; }
+  .pf-stack .s1 { left: 16%; top: 2%; z-index: 2; }
+  .pf-stack .s2 { left: 18%; top: 60%; z-index: 1; }
+
+  .pf-fil { padding: 1rem 0; border-block: 1px solid var(--line); background: var(--bg); }
+  .pf-fil .pf-w { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pf-fil button { font: 600 .9rem Figtree, system-ui, sans-serif; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; min-height: 40px; }
+  .pf-fil button:hover { border-color: var(--brand); }
+  .pf-fil button small { color: var(--muted); }
+  .pf-fil button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .pf-fil button[aria-pressed="true"] small { color: inherit; }
+
+  .pf .pf-sec { padding: 4rem 0; scroll-margin-top: 1rem; }
+  .pf .pf-sec.alt2 { background: var(--bg); }
+  .pf [hidden] { display: none !important; }
+
+  .pj { display: flex; flex-direction: column; min-width: 0; transition: opacity .6s, transform .6s; }
+  .pj.wait { opacity: 0; transform: translateY(32px); }
+  .pf a.pj-v { --rx: 0deg; --ry: 0deg; display: block; position: relative; padding-bottom: 7%; transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s; }
+  .pj-bar { display: flex; gap: 5px; padding: 8px 11px; background: #18314d; border: 1px solid #2b4c6d; border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .pj-bar i { width: 7px; height: 7px; border-radius: 50%; background: #54779a; }
+  .pj-scr { display: block; position: relative; aspect-ratio: 1280 / 613; overflow: hidden; border: 1px solid #2b4c6d; border-radius: 0 0 8px 8px; box-shadow: 0 24px 50px #0007; }
+  .pj-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s, opacity .5s; }
+  .pj-scr .pj-2 { opacity: 0; }
+  .pj-v:hover .pj-scr img { transform: scale(1.04); }
+  .pj-v:hover .pj-scr .pj-2.ok { opacity: 1; }
+  .pj-ph { position: absolute; right: 3%; bottom: 0; width: 17%; height: auto; aspect-ratio: 330 / 742; object-fit: cover; object-position: top; border: 3px solid #0d1f33; outline: 1px solid #54779a; border-radius: 12px; box-shadow: 0 18px 36px #000a; transition: transform .4s; }
+  .pj-v:hover .pj-ph { transform: translateY(-8px); }
+
+  .pj-t { display: flex; flex-direction: column; flex: 1; gap: .55rem; padding-top: 1rem; }
+  .pj-t p { margin: 0; }
+  .pj-m { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; color: var(--muted); font-size: .85rem; }
+  .pj-cl { font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid #4a6a8a; border-radius: 999px; padding: .2rem .6rem; color: #d6e6f5; }
+  .pj-cl.own, .pj-cl.client, .pj-cl.preview { border-color: var(--accent); color: var(--accent); }
+  .pf .pj h3 { font-size: 1.6rem; margin: 0; letter-spacing: -.01em; }
+  .pj-s { color: var(--muted); }
+  .pj-f { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .pj-f li { font-size: .8rem; background: #14304d; border-radius: 6px; padding: .25rem .6rem; color: #cfe3f4; }
+  .pj-cr { font-size: .8rem; color: var(--muted); }
+  .pj-more summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: .3rem 0; }
+  .pj-more p { font-size: .95rem; color: var(--muted); padding: .4rem 0; }
+  .pj-b { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .4rem; }
+  .pj-b a { font-weight: 700; font-size: .9rem; border-radius: 8px; padding: .65rem 1rem; text-decoration: none; }
+  .pf .pj-go { background: var(--brand); color: var(--brand-ink); }
+  .pf .pj-like { border: 1px solid #4a6a8a; color: #fff; }
+  .pf .pj-like:hover { border-color: var(--accent); color: var(--accent); }
+  .pj-l { font-size: .88rem; align-self: flex-start; padding: .3rem 0; }
+
+  .pf-two, .pf-three, .pf-feat { display: grid; gap: 3.2rem 2.4rem; margin-top: 2rem; align-items: start; }
+  .pf-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.6rem; }
+  /* featured: an editorial layout with large and small previews */
+  .pf-feat { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .pf-feat .pj { grid-column: span 5; }
+  .pf-feat .pj:nth-child(2), .pf-feat .pj:nth-child(5) { grid-column: span 7; }
+  .pf-feat .pj:nth-child(3) { margin-top: 3.5rem; }
+  .pf-feat .pj:nth-child(4) { margin-top: -1rem; }
+  .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.4rem; align-items: center; }
+  .pf-feat .pj:nth-child(6) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .pf-feat .pj:nth-child(6) .pj-v { order: 2; }
+  .pf-feat .pj:nth-child(1) .pj-b, .pf-feat .pj:nth-child(6) .pj-b { margin-top: .6rem; }
+  .filtering .pf-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filtering .pf-feat .pj:nth-child(n) { grid-column: auto; margin-top: 0; display: flex; align-items: stretch; }
+  .filtering .pf-feat .pj:nth-child(6) .pj-v { order: 0; }
+  .pf-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0; }
+
+  .pf-rv figure { margin: 0; padding: 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .pf-rv blockquote { margin: .6rem 0 1rem; font-size: 1.05rem; }
+  .pf-rv figcaption { color: var(--muted); font-size: .9rem; }
+  .pf-rv figcaption b { display: block; color: var(--ink); }
+  .pf-cg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .pf-form { color-scheme: light; background: #fff; color: #0e2a47; border-radius: 16px; padding: 1.5rem; --bg: #fff; --surface: #eef5f9; --ink: #0e2a47; --muted: #4d6275; --line: #b9cfdd; --brand: #0a6c82; --brand-ink: #fff; }
+  .pf .pf-form .btn { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pf .pf-form .btn.alt { background: #fff; color: var(--brand); border-color: var(--brand); }
+  .pf .pf-form a:not(.btn) { color: var(--brand); }
+
+  @media (max-width: 1000px) {
+    .pf-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-feat .pj:nth-child(n) { grid-column: auto; margin-top: 0; }
+    .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: 1 / -1; display: flex; align-items: stretch; }
+    .pf-feat .pj:nth-child(6) .pj-v { order: 0; }
+  }
+  @media (max-width: 760px) {
+    .pf-hg, .pf-cg { grid-template-columns: minmax(0, 1fr); }
+    .pf-hero { padding: 1.6rem 0 2rem; }
+    .pf-stack { display: none; }
+    .pf .pf-sec { padding: 2.8rem 0; }
+    .pf-two, .pf-three, .pf-feat, .filtering .pf-feat { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; }
+    .pf-feat .pj:nth-child(1), .pf-feat .pj:nth-child(6) { grid-column: auto; }
+    .pf-fil .pf-w { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; }
+    .pf-fil button { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pj, .pf a.pj-v, .pj-scr img, .pj-ph { transition: none; }
+    .pj-v:hover .pj-scr img, .pj-v:hover .pj-ph { transform: none; }
+  }
+</style>

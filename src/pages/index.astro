@@ -1,12 +1,23 @@
 ---
-import PipelineBg from '../components/PipelineBg.astro';
+/* Home page. Primary keyword: Sacramento web design. Software and AI are introduced here and explained on their own pages,
+   which is what keeps the pages from competing with each other in Google. */
+import '../styles/software.css';
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import ServiceCards from '../components/ServiceCards.astro';
-import Faqs from '../components/Faqs.astro';
-import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, TABS, FEATURES, TRADES, GROUPS, REVIEWS } from '../config';
+import ScreenTour from '../components/ScreenTour.astro';
+import LiveStage from '../components/LiveStage.astro';
+import Wave from '../components/home/Wave.astro';
+import Work from '../components/home/Work.astro';
+import Divisions from '../components/home/Divisions.astro';
+import AreaMap from '../components/home/AreaMap.astro';
+import Process from '../components/home/Process.astro';
+import Planner from '../components/home/Planner.astro';
+import { BIZ, FEATURES, TRADES, GROUPS, REVIEWS, PACKAGES, PAGES, FAQS } from '../config';
 import { CASES } from '../data/cases';
+import { byId } from '../data/products';
+import { PROBLEMS, TRY } from '../data/home';
+
 const videoSchema = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
@@ -17,149 +28,206 @@ const videoSchema = {
   uploadDate: '2026-12-20',
   duration: 'PT33S',
 };
-const short = (t: string) => { const f = t.split('\n\n')[0]; return f.length > 230 ? f.slice(0, 227).replace(/\s+\S*$/, '') + '...' : f; };
-const desc = BIZ.HOME_DESC || `${BIZ.NAME} offers ${BIZ.SERVICE} in ${CITYST} and nearby cities. Call ${BIZ.PHONE} for a free estimate.`;
+const tel = `tel:${BIZ.TEL}`, sms = `sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`;
+const hq = byId('ai-headquarters'), bb = byId('biobridge-ai'), brain = byId('inside-your-brain');
+/* Exact sentences from the Google reviews in config.ts. If a review is removed there, its quote disappears here. */
+const QUOTES: [string, string][] = [
+  ['Dennis Rodriguez', 'They understand the importance of SEO, customer experience, lead generation, and having a website that works across all devices.'],
+  ['Jo Li', 'Communication is clear, the process is efficient, and the results help us serve customers better without adding extra workload.'],
+  ['Gianna M', 'They understand what it takes to build a modern, professional website that makes a great first impression and helps businesses attract more customers.'],
+];
+const quotes = QUOTES.filter(([n, q]) => REVIEWS.some(([a, t]) => a === n && t.includes(q)));
+const faqs = [1, 2, 0, 5, 6, 12].map((i) => FAQS[i]);
+const science: [string, string][] = [['Biotechnology software development', '/biotechnology-software-development/'], ['Laboratory software development', '/laboratory-software-development/'], ['Pharmaceutical software development', '/pharmaceutical-software-development/'], ['Scientific software development', '/scientific-software-development/'], ['City government website sample', '/samples/willowmere/']];
 ---
-<Base title="Home" description={desc} home extraSchema={videoSchema}>
-  <div class="hero">
-    <div class="slides">
-      <Photo k="a" class="slide" eager />
-      <Photo k="b" class="slide" />
-      <Photo k="c" class="slide" />
-    </div>
-    <div class="in">
-      <div>
-        <p class="eyebrow">{BIZ.EYEBROW}</p>
-        <h1>{BIZ.HEADLINE}</h1>
+<Base title="Home" description={BIZ.HOME_DESC} home extraSchema={videoSchema}>
+<div class="hm">
+
+  <section class="hx">
+    <div class="w hx-t">
+      <h1>{BIZ.HEADLINE}</h1>
+      <div class="hx-s">
         <p>{BIZ.SUB}</p>
-        <div class="cta">
-          <a class="btn" href="/get-free-estimate/">Get a free estimate</a>
-          <a class="btn alt" href={`tel:${BIZ.TEL}`}>Call us</a>
-          <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
+        <p class="acts"><a class="b1" href="#plan">Start your project</a><a class="b2" href="#work">Explore our work</a></p>
+        <p class="hx-c"><a href={tel}>Call</a> or <a href={sms}>text</a> <a class="num" href={tel}>{BIZ.PHONE}</a></p>
+        <p class="hx-r"><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google<span class="vh"> (opens our Google profile)</span></a> from {BIZ.GOOGLE_REVIEW_COUNT} reviews. Free consultation.</p>
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  <section id="work">
+    <div class="w">
+      <div class="hd">
+        <h2>Website design you can open and try</h2>
+        <p>These six companies are made up. The websites are real. Open one, use it on your phone, and tell us which one you want yours to feel like.</p>
+      </div>
+      <Work />
+      <p class="more"><a class="b2" href="/portfolio/">See the full website portfolio</a></p>
+    </div>
+  </section>
+
+  <Divisions />
+
+  <section class="local">
+    <div class="w">
+      <div class="lo">
+        <div class="lo-p"><Photo k="m" /></div>
+        <div>
+          <h2>A website designer in Sacramento you can call directly</h2>
+          <p class="lede">When you call, you talk to Mike. There is no call center and no ticket number. {BIZ.STD_P}</p>
+          <p class="acts"><a class="b1" href={tel}>Call or text Mike</a><a class="b2" href="/about-us/">About us</a></p>
         </div>
       </div>
-      <div class="stack">
-        <Photo k="m" eager />
-        <div class="fcard"><strong>Talk to Mike</strong><span>Call or text for a free quote.</span></div>
-      </div>
-    </div>
-    <div class="tabs" role="group" aria-label="Industries we build for">
-      {TABS.map(([label, text, href], i) => <a href={href} class={i === 0 ? 'on' : undefined} data-t={text} title={text}>{label}</a>)}
-      <p id="tabtxt"><span>{TABS[0][1]}</span> <a href={TABS[0][2]}>See websites for this industry</a></p>
-    </div>
-  </div>
+      <dl class="why">{FEATURES.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
 
-  <div class="wrap">
-    <div class="strip">
-      <div><strong>Free quotes</strong><span>No-obligation estimates</span></div>
-      <div><strong>Mobile-friendly</strong><span>Fast on every phone</span></div>
-      <div><strong>Local Sacramento team</strong><span>Owner-led and reliable</span></div>
-      <div><strong>Built for your industry</strong><span>Trades, health, food, hotels and more</span></div>
-    </div>
-  </div>
-
-  <section class="band">
-    <div class="wrap two">
-      <div>
-        <p class="eyebrow">The {BIZ.SHORT} standard</p>
-        <h2>{BIZ.STD_H}</h2>
-        <div class="frame"><Photo k="d" /></div>
-      </div>
-      <div>
-        <p>{BIZ.STD_P}</p>
-        <a class="btn alt" href="/about-us/">About us</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Why {BIZ.SHORT}</p>
-      <h2>A website designer in Sacramento you can call directly</h2>
-      <div class="feat">{FEATURES.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <p class="eyebrow">What we do</p>
-      <h2>What we offer</h2>
-      <ServiceCards />
-      <p style="margin-top:1.2rem"><a class="btn alt" href="/services/">See all web design and SEO services</a></p>
-      <p class="muted" style="margin-top:1.4rem;text-align:center">Already have a website? See <a href="/services/local-seo/">local SEO and Google Business Profile help</a>. Want something people remember? See <a href="/services/interactive-3d-website-design/">interactive 3D website design</a>.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Who we serve</p>
-      <h2>Web design by industry, in Sacramento and nationwide</h2>
-      {GROUPS.map(([g, label]) => (
-        <h3 class="gh">{label}</h3>
-        <ul class="chips">{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul>
-      ))}
-      <p class="muted" style="margin-top:1rem">We build for businesses in <a href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>, and <a href="/service-areas/nationwide/">nationwide in all 50 states</a>.</p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <p class="eyebrow">Our work</p>
-      <h2>Websites we have built for Sacramento businesses</h2>
-      <div class="cards">
+      <h2 class="mt">Websites we have built for Sacramento businesses</h2>
+      <div class="cs">
         {CASES.map((c) => (
-          <div class="card">
-            <img class="pic" src={`/images/portfolio/${c.img}.webp`} alt={`${c.n} website shown on a laptop and a phone`} width="1200" height="765" loading="lazy" decoding="async" />
-            <div class="b"><h3>{c.n}</h3><p>{c.short}</p><a class="btn" href={`/portfolio/${c.id}/`}>Read how we built it</a></div>
-          </div>
+          <a href={`/portfolio/${c.id}/`}>
+            <img src={`/images/portfolio/shots/${c.img}-d-sm.webp`} srcset={`/images/portfolio/shots/${c.img}-d-sm.webp 640w, /images/portfolio/shots/${c.img}-d.webp 1280w`} sizes="(max-width:760px) 94vw, 600px" alt={`${c.n} website`} width="1280" height="613" loading="lazy" decoding="async" />
+            <h3>{c.n}</h3><p><b>{c.who}.</b> {c.short}</p><span class="tl">Read how we built it</span>
+          </a>
         ))}
       </div>
-      <p class="muted" style="margin-top:1.4rem;text-align:center"><a href="/portfolio/">See the full website portfolio</a></p>
+
+      <AreaMap><h2>Web design for Sacramento and nearby cities</h2></AreaMap>
     </div>
   </section>
 
-  <section>
-    <div class="wrap two">
-      <div>
-        <p class="eyebrow">Common questions</p>
-        <h2>Frequently asked questions</h2>
-        <a class="btn alt" href="/faqs/">All FAQs</a>
-      </div>
-      <Faqs first={4} />
-    </div>
-  </section>
-
-  <section class="vidband">
-    <div class="wrap">
-      <p class="eyebrow">See it in 30 seconds</p>
-      <h2>What we do for local businesses</h2>
-      <div class="vidbox">
-        <video controls preload="none" playsinline poster="/video/nextwave-explainer-poster.jpg" aria-label="NextWave Web Design explainer video">
-          <source src="/video/nextwave-explainer.mp4" type="video/mp4" />
-          Your browser cannot play this video. Call or text {BIZ.PHONE} and we will walk you through it.
-        </video>
-      </div>
-      <p class="vidnote">Websites, local SEO and AI automation for Sacramento contractors, offices, restaurants and shops. <a href="/get-free-estimate/">Get a free estimate</a></p>
-    </div>
-  </section>
-  {REVIEWS.length > 0 && (
-    <section class="rvband rvhome">
-      <div class="wrap">
-        <h2>What people say about us</h2>
-        <div class="rvhead"><div class="big">5.0</div><div><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sub">{BIZ.GOOGLE_REVIEW_COUNT} Google reviews</div></div></div>
-        <div class="rvgrid">
-          {REVIEWS.slice(0, 3).map(([name, text], i) => (
-            <figure class={`rvcard r${i % 3}`}>
-              <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-              <blockquote><p>“{short(text)}”</p></blockquote>
-              <figcaption><span class="av">{name[0].toUpperCase()}</span><span><b>{name}</b><small>Google review</small></span></figcaption>
-            </figure>
-          ))}
+  {quotes.length > 0 && (
+    <section class="rev">
+      <div class="w">
+        <div class="rev-h">
+          <h2>What people say about us</h2>
+          <p><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> <b>5.0</b> from {BIZ.GOOGLE_REVIEW_COUNT} Google reviews. The written ones are about our website, SEO and chatbot work.</p>
+          <p class="acts"><a class="b2" href="/reviews/">Read all reviews</a><a class="tl" href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">See us on Google</a></p>
         </div>
-        <div class="more"><a class="btn" href="/reviews/">Read all reviews</a></div>
+        <div class="rev-q">{quotes.map(([n, q]) => <figure><blockquote><p>“{q}”</p></blockquote><figcaption>{n}, on Google</figcaption></figure>)}</div>
       </div>
     </section>
   )}
-  <Cta />
-  <PipelineBg />
+
+  <div class="sx">
+    <section class="night" id="ai-headquarters">
+      <div class="w">
+        <div class="head">
+          <h2>NextWave AI Headquarters, your intelligent digital workforce</h2>
+          <div><p class="lede">{hq.solution}</p><div class="acts"><a class="b1" href={hq.page}>Explore AI Headquarters</a><a class="b2" href={`/software-development/?product=${hq.id}#project`} data-ev="demo_request" data-label={hq.name}>Request a demo</a></div></div>
+        </div>
+        <ScreenTour />
+        <p class="fine" style="margin-top:1rem">A working Windows app that we show by appointment. It is not a public download. Want agents shaped around your own team? <a class="tl" href="/ai-software-development/">Build your AI workforce</a>.</p>
+      </div>
+    </section>
+
+    <section class="light tint" id="biobridge-ai">
+      <div class="w">
+        <div class="head">
+          <h2>BioBridge AI turns messy lab files into a report you can trace</h2>
+          <div><p class="lede">{bb.problem} {bb.name} reads them, explains each problem in plain words and lets a researcher decide.</p><div class="acts"><a class="b2" href={bb.page}>Biotechnology software development</a></div></div>
+        </div>
+        <LiveStage p={bb} />
+        <p class="fine" style="margin-top:1.4rem;max-width:80ch">For biotechnology, pharmaceutical, research and Organ-on-a-Chip teams. This is an early build with synthetic data. It has not been validated for regulated, GxP or clinical work, and makes no FDA, SOC 2, ISO or 21 CFR Part 11 claim.</p>
+      </div>
+    </section>
+
+    <section class="light" id="try">
+      <div class="w">
+        <div class="tryg">
+          <div>
+            <h2>Go ahead, play with it</h2>
+            <p class="lede">The best proof is something you can use. Run the 3D brain here, or open one of these.</p>
+            <ul class="tryl">{TRY.map(([t, n, h]) => <li><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} data-ev="view_demo" data-label={n}><b>{t}</b><span>{n}</span></a></li>)}</ul>
+          </div>
+          <LiveStage p={brain} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="tone">
+    <div class="w">
+      <h2>Business problems we solve</h2>
+      <ul class="prob">{PROBLEMS.map(([q, a, l, h]) => <li><h3>{q}</h3><p>{a} <a class="tl" href={h}>{l}</a></p></li>)}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Web design by industry, in Sacramento and nationwide</h2>
+      <div class="ind">
+        {GROUPS.map(([g, label]) => (
+          <details open class={`g-${g}`}><summary><h3>{label}</h3></summary><ul>{TRADES.filter((t) => (t.g || 'trades') === g).map((t) => <li><a href={`/web-design/${t.id}/`}>{t.kw} website design</a></li>)}</ul></details>
+        ))}
+        <details open><summary><h3>Science and government</h3></summary><ul>{science.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone" id="pricing">
+    <div class="w">
+      <div class="hd">
+        <h2>What a website costs</h2>
+        <p>A 1 to 4 page website starts at {PACKAGES[0].setup} to set up, then {PACKAGES[0].price} a month. That covers a custom, mobile-friendly design, call and quote buttons, hosting, domain setup, email support and up to 2 small edits a month.</p>
+      </div>
+      <table class="pr">
+        <thead><tr><th scope="col">Package</th><th scope="col">Pages</th><th scope="col">To set up, from</th><th scope="col">Each month</th></tr></thead>
+        <tbody>
+          {PACKAGES.map((p) => <tr><th scope="row">{p.name}<small>{p.blurb}</small></th><td data-l="Pages">{PAGES[p.name]}</td><td data-l="To set up, from">{p.setup}</td><td data-l="Each month">{p.price || 'Quoted'}</td></tr>)}
+          <tr><th scope="row">Custom software and AI<small>Every project is different, so we learn what it has to do first.</small></th><td colspan="3" class="q">Quoted in writing for each project</td></tr>
+        </tbody>
+      </table>
+      <p class="acts"><a class="b1" href="/get-free-estimate/" data-ev="estimate_request">Request a free estimate</a><a class="b2" href="/pricing/">Compare packages</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="hd"><h2>How a project runs</h2><p>Nine steps, and what you have in hand at the end of each one.</p></div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="tone">
+    <div class="w faq">
+      <div>
+        <h2>Frequently asked questions</h2>
+        <div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <p class="acts"><a class="b2" href="/faqs/">All FAQs</a></p>
+      </div>
+      <div>
+        <h2 class="sm">What we do for local businesses, in 30 seconds</h2>
+        <video controls preload="none" playsinline poster="/video/nextwave-explainer-poster.jpg" aria-label="NextWave Web Design explainer video" width="1280" height="720">
+          <source src="/video/nextwave-explainer.mp4" type="video/mp4" />
+          Your browser cannot play this video. Call or text {BIZ.PHONE} and we will walk you through it.
+        </video>
+        <p>Websites, local SEO and AI automation for Sacramento contractors, offices, restaurants and shops.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="w">
+      <div class="hd"><h2>Plan your project</h2><p>Seven short questions. Skip any you like. Prefer a short form? <a class="tl" href="/get-free-estimate/">Get a free estimate</a> instead.</p></div>
+      <Planner />
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="w">
+      <h2>Call or text Mike</h2>
+      <p class="big"><a href={tel}>{BIZ.PHONE}</a></p>
+      <p class="acts"><a class="b1" href={sms}>Text us</a><a class="b2" href={`mailto:${BIZ.EMAIL}`}>Email us</a><a class="b2" href="/contact-us/">Schedule a free consultation</a></p>
+      <p class="em">{BIZ.EMAIL}. Based in Sacramento, California, working with businesses nationwide.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+  // industry lists start closed on phones; on wide screens they are always open
+  const phone = matchMedia('(max-width:760px)');
+  const lists = document.querySelectorAll<HTMLDetailsElement>('.ind details');
+  const fit = () => lists.forEach((d) => { d.open = !phone.matches; d.querySelector('summary')!.tabIndex = phone.matches ? 0 : -1; });
+  fit(); phone.addEventListener('change', fit);
+</script>
 </Base>

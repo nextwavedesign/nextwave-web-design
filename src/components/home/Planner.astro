@@ -1,0 +1,108 @@
+---
+/* The project planner on the home page: seven short questions, a summary the visitor can check,
+   then the same /api/lead address the other forms use. */
+import { BIZ } from '../../config';
+import { NEEDS, FEATURES_BY, PLAN_INDUSTRIES, BUDGETS, TIMES } from '../../data/home';
+const pick = (name: string, list: string[], type = 'radio') => ({ name, list, type });
+const qs = [
+  { q: 'What do you need?', hint: 'Pick everything that fits.', f: pick('need', NEEDS.map(([n]) => n), 'checkbox') },
+  { q: 'What industry are you in?', hint: '', f: pick('industry', PLAN_INDUSTRIES) },
+  { q: 'What should it do?', hint: 'Pick any. You can change your mind later.', f: null },
+  { q: 'What is your approximate budget?', hint: 'It helps us suggest something that fits. It is not a commitment.', f: pick('budget', BUDGETS) },
+  { q: 'When would you like it?', hint: '', f: pick('timeline', TIMES) },
+];
+const all = [...new Set(Object.values(FEATURES_BY).flat())];
+---
+<div class="pl" data-pl data-map={JSON.stringify(Object.fromEntries(NEEDS))} data-feat={JSON.stringify(FEATURES_BY)} data-to={BIZ.EMAIL}>
+  <form novalidate aria-label="Project planner">
+    <p class="pl-n" data-count hidden></p>
+    {qs.map(({ q, hint, f }) => (
+      <fieldset data-step>
+        <legend>{q}</legend>
+        {hint && <p class="hint">{hint}</p>}
+        <div class="opts">{(f ? f.list : all).map((x) => <label><input type={f ? f.type : 'checkbox'} name={f ? f.name : 'features'} value={x} /><span>{x}</span></label>)}</div>
+      </fieldset>
+    ))}
+    <fieldset data-step>
+      <legend>Tell us about your project</legend>
+      <p class="hint" id="pl-about-h">A sentence or two is enough. Leave out passwords, health details and anything confidential.</p>
+      <textarea name="about" rows="5" maxlength="1500" aria-label="Tell us about your project" aria-describedby="pl-about-h"></textarea>
+    </fieldset>
+    <fieldset data-step>
+      <legend>How do we reach you?</legend>
+      <p class="hint">Your name, and a phone number or an email.</p>
+      <div class="g2">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
+        <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>City and state<input name="city" maxlength="60" autocomplete="address-level2" /></label>
+      </div>
+      <p class="hint">Your answers are emailed to {BIZ.NAME} and used only to answer you. This website does not keep a copy. See our <a class="tl" href="/privacy/">privacy policy</a>.</p>
+      <input class="hp" name="nw_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" />
+    </fieldset>
+    <p class="err" role="alert" hidden></p>
+    <div class="pl-b">
+      <button type="button" class="b2" data-back hidden>Back</button>
+      <button type="button" class="b1" data-fwd hidden>Continue</button>
+      <button type="submit" class="b1" data-send>Send my project</button>
+      <button type="button" class="tl" data-skip hidden>Skip to contact details</button>
+    </div>
+  </form>
+  <aside aria-label="Your project summary">
+    <h3>Your project summary</h3>
+    <p class="hint" data-none>Your answers appear here as you go.</p>
+    <dl data-sum></dl>
+    <p class="hint">This is a starting point, not a quote. You get a price in writing after we have talked.</p>
+    <p class="hint">Rather talk? <a class="tl" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a> or <a class="tl" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>text us</a>.</p>
+  </aside>
+  <div class="sent" hidden tabindex="-1">
+    <h3 data-h></h3><p data-p></p>
+    <p class="pl-b"><a class="b1" data-mail hidden>Email my project</a> <button type="button" class="b2" data-copy>Copy my summary</button> <a class="b2" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a></p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pl]').forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const form = $<HTMLFormElement>('form'), steps = [...form.querySelectorAll<HTMLElement>('[data-step]')], last = steps.length - 1;
+    const back = $<HTMLButtonElement>('[data-back]'), fwd = $<HTMLButtonElement>('[data-fwd]'), send = $<HTMLButtonElement>('[data-send]'), skip = $<HTMLButtonElement>('[data-skip]'), err = $('.err'), count = $('[data-count]'), sum = $('[data-sum]'), sent = $('.sent');
+    const map = JSON.parse(root.dataset.map!), feat = JSON.parse(root.dataset.feat!);
+    const LABELS: [string, string][] = [['need', 'Needs'], ['industry', 'Industry'], ['features', 'Features'], ['budget', 'Budget'], ['timeline', 'Timing'], ['about', 'Description']];
+    const answers = () => { const f = new FormData(form); return LABELS.map(([k, l]) => [l, f.getAll(k).map((v) => String(v).trim()).filter(Boolean).join(', ')]).filter(([, v]) => v) as [string, string][]; };
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    let at = 0, began = false;
+    const sift = () => { // show only the features that fit the first answer
+      const kinds = [...new Set([...form.querySelectorAll<HTMLInputElement>('[name=need]:checked')].map((x) => map[x.value]))]; const ok = new Set((kinds.length ? kinds : ['any']).flatMap((k) => feat[k]));
+      form.querySelectorAll<HTMLInputElement>('[name=features]').forEach((x) => { const y = ok.has(x.value); x.closest('label')!.hidden = !y; if (!y) x.checked = false; });
+    };
+    const draw = () => { const a = answers(); sum.textContent = ''; $('[data-none]').hidden = a.length > 0; for (const [l, v] of a) { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = l; d.textContent = v; sum.append(t, d); } };
+    const show = (n: number, focus = true) => {
+      at = n; steps.forEach((s, i) => { s.hidden = i !== n; }); count.textContent = `Question ${n + 1} of ${steps.length}`;
+      back.hidden = n === 0; fwd.hidden = n === last; send.hidden = n !== last; skip.hidden = n === last; err.hidden = true;
+      if (focus) { const l = steps[n].querySelector<HTMLElement>('legend')!; l.tabIndex = -1; l.focus({ preventScroll: true }); if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); }
+    };
+    count.hidden = false; sift(); show(0, false);
+    form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'need') sift(); if (!began) { began = true; (window as any).gtag?.('event', 'planner_start'); } draw(); });
+    form.addEventListener('input', (e) => { draw(); if ((e.target as HTMLElement).hasAttribute('aria-invalid')) { (e.target as HTMLElement).removeAttribute('aria-invalid'); err.hidden = true; } });
+    back.addEventListener('click', () => show(at - 1)); fwd.addEventListener('click', () => show(at + 1)); skip.addEventListener('click', () => show(last));
+    const fail = (m: string, n: string) => { err.textContent = m; err.hidden = false; form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); field(n).setAttribute('aria-invalid', 'true'); field(n).focus(); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); if (at < last) return show(at + 1);
+      const v = (n: string) => field(n).value.trim(), email = v('email'), phone = v('phone');
+      if (!v('name')) return fail('Please add your name.', 'name');
+      if (!email && !phone) return fail('Please add a phone number or an email so we can answer.', 'phone');
+      if (phone && phone.replace(/\D/g, '').length < 7) return fail('That phone number looks too short. Please check it.', 'phone');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('That email address looks incomplete. Please check it.', 'email');
+      err.hidden = true; send.disabled = true; send.textContent = 'Sending';
+      const a = answers(), msg = a.map(([l, x]) => `${l}: ${x}`).join('\n'), svc = a.find(([l]) => l === 'Needs')?.[1] || 'Not said';
+      const ok = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'inquiry', name: v('name'), email, phone, city: v('city'), svc, msg, nw_trap: v('nw_trap') }) }).then((r) => r.ok).catch(() => false);
+      send.disabled = false; send.textContent = 'Send my project';
+      if (ok) (window as any).gtag?.('event', 'generate_lead', { form: 'planner', service: svc });
+      const all = `Name: ${v('name')}\nPhone: ${phone}\nEmail: ${email}\nCity: ${v('city')}\n\n${msg}`, mail = $<HTMLAnchorElement>('[data-mail]'), copy = $<HTMLButtonElement>('[data-copy]');
+      $('[data-h]').textContent = ok ? 'Project sent' : 'Your project did not send';
+      $('[data-p]').textContent = ok ? 'We have your summary and will get back to you to talk it through.' : 'Your answers are still here. Email them to us with the button below, or copy the summary and text it.';
+      mail.hidden = ok; mail.href = `mailto:${root.dataset.to}?subject=${encodeURIComponent('Project from ' + v('name'))}&body=${encodeURIComponent(all)}`;
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(all); copy.textContent = 'Copied'; } catch { copy.textContent = 'Could not copy'; } };
+      if (ok) { form.hidden = true; } sent.hidden = false; sent.focus();
+    });
+  });
+</script>

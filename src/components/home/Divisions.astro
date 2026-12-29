@@ -1,0 +1,58 @@
+---
+/* The four divisions. On a computer the section stays in place and the screen changes from website to software to AI to search
+   as the visitor scrolls. Everywhere else the four simply follow each other. */
+import Shot from '../Shot.astro';
+import { DIVISIONS, SEARCHES } from '../../data/home';
+const S = '/images/portfolio/shots/';
+---
+<section class="dv" data-dv aria-labelledby="dv-h">
+  <div class="dv-pin" data-at="web">
+    <div class="w dv-top">
+      <h2 id="dv-h">One company for websites, software, AI and SEO</h2>
+      <div class="dv-nav" hidden>{DIVISIONS.map((d, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{d.tab}</button>)}</div>
+    </div>
+    <div class="dv-in">
+      {DIVISIONS.map((d, i) => (
+        <article class:list={[`d-${d.id}`, { on: i === 0 }]}>
+          <div class="w dv-g">
+            <div class="dv-t">
+              <h3>{d.h}</h3>
+              <p>{d.p}</p>
+              <ul>{d.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+              <a class="b1" href={d.cta[1]}>{d.cta[0]}</a>
+            </div>
+            <div class="dv-v">
+              {d.id === 'web' && <div class="v-web">
+                <img class="s" src={`${S}aurelle-d.webp`} width="1280" height="613" loading="lazy" decoding="async" alt="Aurelle Estates, a luxury real estate website design" />
+                <img class="p p1" src={`${S}boba-m.webp`} width="330" height="742" loading="lazy" decoding="async" alt="Blorp Boba, a boba shop website, on a phone" />
+                <img class="p p2" src={`${S}rogue-m.webp`} width="330" height="742" loading="lazy" decoding="async" alt="Rogue Junk Removal, our own junk removal website, on a phone" />
+              </div>}
+              {d.id === 'soft' && <div class="v-soft">
+                <div class="win"><Shot src="/images/software/bb-review" alt="BioBridge AI listing data problems for a researcher to approve or exclude" sizes="(max-width:1000px) 92vw, 700px" /></div>
+                <div class="win w2"><Shot src="/images/software/leads" alt="NextWave Leads, our own online product for sales teams" sizes="(max-width:1000px) 60vw, 380px" /></div>
+              </div>}
+              {d.id === 'ai' && <div class="v-ai"><Shot src="/images/software/hq-agents" alt="NextWave AI Headquarters showing AI agents, their current tasks and an emergency stop button" sizes="(max-width:1000px) 92vw, 760px" /></div>}
+              {d.id === 'seo' && <table class="v-seo">
+                <caption>What someone types, and the page that should answer it</caption>
+                <tbody>{SEARCHES.map(([q, a]) => <tr><th scope="row">{q}</th><td>{a}</td></tr>)}</tbody>
+              </table>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const dv = document.querySelector<HTMLElement>('[data-dv]')!, pin = dv.querySelector<HTMLElement>('.dv-pin')!, arts = [...dv.querySelectorAll<HTMLElement>('article')], btns = [...dv.querySelectorAll<HTMLButtonElement>('.dv-nav button')];
+  const pinned = matchMedia('(min-width:1000px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
+  const ids = ['web', 'soft', 'ai', 'seo'];
+  let at = 0;
+  const show = (n: number) => { if (n === at) return; at = n; pin.dataset.at = ids[n]; arts.forEach((a, i) => a.classList.toggle('on', i === n)); btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); };
+  const room = () => dv.offsetHeight - pin.offsetHeight;
+  const onScroll = () => { if (!pinned.matches) return; const top = parseFloat(getComputedStyle(pin).top) || 0, p = (top - dv.getBoundingClientRect().top) / room(); show(Math.max(0, Math.min(3, Math.floor(p * 4)))); };
+  const setup = () => { dv.classList.toggle('pinned', pinned.matches); dv.querySelector<HTMLElement>('.dv-nav')!.hidden = !pinned.matches; onScroll(); };
+  setup(); pinned.addEventListener('change', setup);
+  addEventListener('scroll', onScroll, { passive: true });
+  btns.forEach((b, i) => b.addEventListener('click', () => { const top = parseFloat(getComputedStyle(pin).top) || 0; scrollTo({ top: scrollY + dv.getBoundingClientRect().top - top + room() * (i + 0.5) / 4, behavior: 'instant' as ScrollBehavior }); show(i); }));
+</script>

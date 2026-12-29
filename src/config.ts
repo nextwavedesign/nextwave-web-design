@@ -20,11 +20,11 @@ export const BIZ = {
   SCHEMA_TYPE: 'ProfessionalService', // LocalBusiness, HouseCleaning, Plumber, HomeAndConstructionBusiness...
   SERVICE: 'Web Design and Local SEO', // used in page titles
   HOME_TITLE: 'Sacramento Web Design and SEO for Small Business | NextWave', // home page title (about 60 characters)
-  HOME_DESC: 'Web design and local SEO for contractors, dentists, restaurants, hotels and more, in Sacramento and nationwide. Call (916) 822-6075.',
+  HOME_DESC: 'Sacramento web design company building websites, local SEO, custom software and AI tools for local businesses and clients nationwide. (916) 822-6075.',
   TAGLINE: 'Modern websites. Powerful AI solutions. Business growth. Based in Sacramento, building websites nationwide.',
   EYEBROW: 'Websites, local SEO and AI tools',
-  HEADLINE: 'Sacramento web design that helps customers find you and call.',
-  SUB: 'NextWave is a Sacramento web design company. We build websites, local SEO and AI automation for contractors, health care and dental offices, restaurants, bars, hotels, online stores and every other kind of local business, so more customers find you and call.',
+  HEADLINE: 'Sacramento web design, software and AI that move businesses forward',
+  SUB: 'NextWave is a Sacramento web design company. We build websites, custom software and AI automation for contractors, dental and health care offices, restaurants, online stores and larger organizations, so more customers find you and more work gets done.',
   STD_H: 'Your business deserves to be seen',
   STD_P: 'Every site starts from a proven structure: clear services, a page for each city you serve, a tap-to-call button and a simple way to request a quote. We fill it with your details, your photos and your words.',
   ABOUT:
@@ -35,7 +35,7 @@ export const BIZ = {
   SCHEMA_HOURS: 'Mo-Su 00:00-23:59', // for Google; leave '' if not 24/7
   GOOGLE_REVIEW_URL: 'https://search.google.com/local/writereview?placeid=ChIJsdwLkftA7IARv-vnWHF-CKo', // opens the review box on Google
   GOOGLE_MAPS_URL: 'https://maps.google.com/maps?cid=12252181811549432767', // public profile on Google Maps
-  GOOGLE_REVIEW_COUNT: 5, // total on Google (checked Dec 25, 2026). Some have stars only, so this can be higher than the list below
+  GOOGLE_REVIEW_COUNT: 6, // total on Google (checked Dec 28, 2026). Some have stars only, so this can be higher than the list below
   OWNER: 'Mike', // the person customers talk to; also used in the site's hidden business info
   PRICE_RANGE: '$500 to $5,000+ setup', // keep in step with PACKAGES below
   GA4_ID: '', // Google Analytics 4 measurement ID, for example 'G-ABC123DEF4'. Leave '' for no Google Analytics
@@ -47,6 +47,9 @@ export const SAME_AS: string[] = ['https://maps.google.com/maps?cid=122521818115
 /* When a page's words last really changed. Used for the sitemap and the "Updated" line.
    Only change a date when you change the page. Pages not listed simply have no date. */
 export const UPDATED: Record<string, string> = {
+  '/': '2026-12-28',
+  '/reviews/': '2026-12-28',
+  '/privacy/': '2026-12-28',
   '/about-us/': '2026-12-26',
   '/ai-chatbot/': '2026-12-26',
   '/contact-us/': '2026-12-26',
@@ -238,7 +241,8 @@ export const FAQS: [string, string][] = [
 export const REVIEWS: [string, string][] = [
   ['Dennis Rodriguez', "If you're a small business owner looking to upgrade your website, NextWave Web Design is worth considering. Their approach focuses on more than just appearance. They understand the importance of SEO, customer experience, lead generation, and having a website that works across all devices. Great local option for Sacramento businesses looking to grow online!"],
   ['Gianna M', "As a local Sacramento business, we highly recommend NextWave Web Design to anyone looking for professional website design and AI-powered business solutions! They understand what it takes to build a modern, professional website that makes a great first impression and helps businesses attract more customers.\n\nTheir knowledge of website development, mobile-friendly design, SEO, and AI automation really stands out. They go beyond just building a website and understand how technology can help businesses save time, generate leads, and grow.\n\nIf you're a small business in Sacramento or the surrounding areas looking for affordable website design, local SEO, AI chatbots, business automation, or a complete website redesign, NextWave Web Design is worth checking out.\n\nProfessional, knowledgeable, and committed to helping local businesses succeed. Highly recommended!"],
-  ['xxjennevaxx', "As a local Sacramento business, we highly recommend this company to anyone looking for professional web design and digital marketing services! They understand the importance of building a strong online presence and creating a website that not only looks great but is designed to attract customers and generate leads.\n\nTheir knowledge of local SEO, Google Business Profile optimization, and digital marketing strategies really sets them apart. They understand how to help Sacramento businesses improve their online visibility, rank higher in local search results, and stand out from the competition.\n\nIf you're a small business in Sacramento or the surrounding areas looking for affordable, professional web design, website development, local SEO, or digital marketing services, this is the company to work with. Professional, knowledgeable, and genuinely invested in helping local businesses grow and succeed. Highly recommend!"],
+  ['Jo Li', "NextWave Web Design has been an excellent partner for our business. Their team delivers clean, professional websites while thoughtfully integrating AI tools like chatbots and automation that genuinely streamline day-to-day operations. Communication is clear, the process is efficient, and the results help us serve customers better without adding extra workload. Highly recommend this local team for anyone looking for modern, practical web solutions."],
+  ['Sarwary Suhrab', "Highly recommend NextWave Web Design to anyone looking for professional, modern, and affordable website design in Sacramento! Their focus on clean designs, mobile-friendly websites, SEO optimization, and AI-powered business solutions really sets them apart.\n\nThey understand the importance of building a website that not only looks amazing but also helps businesses attract customers, generate leads, and grow their online presence.\n\nIf you're looking for custom website development, local SEO, website redesign, or AI business automation, NextWave Web Design is an excellent choice!"],
   ['Carlo Munifo', "We had a great experience with NextWave Web Design! Finding someone who understands both modern website design and the technology behind growing a business can be difficult, but they really deliver.\n\nThe website design is clean, professional, fast, and easy to navigate on both desktop and mobile. They also understand the importance of SEO and making sure your business can be found online by potential customers.\n\nWhat really impressed us was their understanding of AI technology and how it can be used to help businesses automate everyday tasks, respond to customers, and generate more leads.\n\nIf you're a business owner in the Sacramento area looking to improve your online presence, build a new website, or take advantage of AI solutions, definitely give NextWave Web Design a look!\n\nExcellent service and highly recommended!"],
 ];
 

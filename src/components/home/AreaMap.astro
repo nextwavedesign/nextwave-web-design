@@ -1,0 +1,30 @@
+---
+/* Every city page, with a map drawn from real coordinates. The list holds the links; the map follows it. */
+import { slug } from '../../config';
+import { PLACES, RIVERS } from '../../data/home';
+const W = 640, k = 610, L = -121.83, T = 38.94, sq = 1.28;
+const X = (lon: number) => +((lon - L) * k).toFixed(1), Y = (lat: number) => +((T - lat) * k * sq).toFixed(1);
+const H = Y(38.22);
+const path = (pts: [number, number][]) => { const p = pts.map(([a, b]) => [X(b), Y(a)]); let d = `M${p[0].join(' ')}`; for (let i = 1; i < p.length - 1; i++) d += `Q${p[i].join(' ')} ${((p[i][0] + p[i + 1][0]) / 2).toFixed(1)} ${((p[i][1] + p[i + 1][1]) / 2).toFixed(1)}`; return d + `L${p.at(-1)!.join(' ')}`; };
+const pos = { r: [11, 5, 'start'], l: [-11, 5, 'end'], b: [0, 23, 'middle'], t: [0, -13, 'middle'], '': [11, 5, 'start'] } as const;
+---
+<div class="area">
+  <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+    {RIVERS.map((r, i) => <path class={`rv${i}`} d={path(r)} />)}
+    {PLACES.map(([n, a, b, side]) => { const [dx, dy, an] = pos[side]; return (
+      <g data-c={slug(n)} class:list={[{ hide: !side, main: n === 'Sacramento' }]} transform={`translate(${X(b)} ${Y(a)})`}><circle r={n === 'Sacramento' ? 9 : 5} /><text x={n === 'Sacramento' ? 4 : dx} y={n === 'Sacramento' ? 33 : dy} text-anchor={n === 'Sacramento' ? 'start' : an}>{n}</text></g>
+    ); })}
+  </svg>
+  <div>
+    <slot />
+    <ul class="cities">{PLACES.map(([n]) => <li><a href={`/service-areas/${slug(n)}/`} data-c={slug(n)}>{n}</a></li>)}</ul>
+    <p>Not near Sacramento? We work with businesses <a class="tl" href="/service-areas/nationwide/">nationwide in all 50 states</a> by phone, video, text and email. See all <a class="tl" href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.cities a').forEach((a) => {
+    const g = document.querySelector(`.area g[data-c="${a.dataset.c}"]`);
+    const set = (on: boolean) => () => g?.classList.toggle('hot', on);
+    a.addEventListener('mouseenter', set(true)); a.addEventListener('mouseleave', set(false)); a.addEventListener('focus', set(true)); a.addEventListener('blur', set(false));
+  });
+</script>
