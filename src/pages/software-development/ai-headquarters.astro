@@ -1,0 +1,139 @@
+---
+import '../../styles/software.css';
+import Base from '../../layouts/Base.astro';
+import ScreenTour from '../../components/ScreenTour.astro';
+import { BIZ } from '../../config';
+import { byId, STATUS } from '../../data/products';
+
+const p = byId('ai-headquarters');
+const url = BIZ.URL + p.page;
+const ask = `/software-development/?product=${p.id}#project`;
+const job: [string, string][] = [
+  ['You give a task', 'Type what you need. It goes to the agent whose role fits, or to one you choose.'],
+  ['The agent works', 'Jobs run one at a time, so agents do not trip over each other. The board shows who is busy.'],
+  ['A draft comes back', 'You get the result, its web sources where there are any, and the history of the task.'],
+  ['You decide', 'Approve it, or send it back with notes. The agent gets your notes and the last draft.'],
+  ['The next step opens', 'Approved work is handed to the next agent in the project, who can build on it.'],
+];
+const now: [string, string][] = [
+  ['Command center', 'Open, finished and blocked work, money recorded and everything waiting for you, on one screen.'],
+  ['3D headquarters', 'An office you can move around in. Click a room or an agent to see its real tasks.'],
+  ['AI employees', 'Ten to start with. Change their duties, add your own instructions, or add new ones.'],
+  ['Departments and org chart', 'Seven departments, with an executive agent that can split a big job into smaller tasks.'],
+  ['Task routing and dependencies', 'Keyword rules pick the agent. A waiting task opens when the one before it is approved.'],
+  ['Handoff between agents', 'Approved work from earlier steps is passed to the next agent as background.'],
+  ['Approval checkpoints', 'Approve, send back or mark as blocked. File changes ask for permission first.'],
+  ['Recurring jobs', 'Optional daily and weekly drafts, up to five a day. Off until you turn it on.'],
+  ['Leads and clients', 'Lead scores, follow-up dates, website checks, CSV import and export, client records.'],
+  ['Reports', 'Approved work by department and workload by agent. Results can be saved as PDF.'],
+  ['Choice of AI', 'Claude, OpenAI Codex, or a model that runs on your own computer with Ollama.'],
+  ['Pause and emergency stop', 'Stops running jobs and holds the rest until you resume.'],
+];
+const custom = ['Sending email or posting for you', 'Connecting to your CRM, calendar or accounting software', 'Reading batches of documents and filling in records', 'A searchable knowledge base built from your files', 'Accounts for a whole team, with different permissions', 'Agents that discuss a task with each other', 'A version that runs on your own server'];
+const uses: [string, string, string][] = [
+  ['Marketing', 'Drafts posts, outlines and ad copy', 'Publishing to your accounts'],
+  ['SEO', 'Keyword and competitor research, website checks', 'Live ranking data from your tools'],
+  ['Sales and lead generation', 'Finds and scores prospects, drafts outreach', 'Sending, and syncing with a CRM'],
+  ['Customer service', 'Drafts replies to reviews you paste in', 'Connecting your inbox or help desk'],
+  ['Government contracting', 'Searches for bids and summarizes requirements', 'Alerts from the portals you use'],
+  ['Research', 'Web research with the sources listed', 'Research inside your own documents'],
+  ['Software development', 'Creates website files in a folder you approve', 'Working in your code repositories'],
+  ['Project coordination', 'Eleven-step projects with approvals', 'Your own steps and templates'],
+  ['Administrative work', 'Drafts, summaries and checklists', 'Filling in forms and records'],
+  ['Document management', 'Not included', 'Extraction, filing and search'],
+  ['Business intelligence', 'Counts from its own task board', 'Numbers from your business systems'],
+];
+const qa: [string, string][] = [
+  ['Is this a real product or a concept?', 'It is a real Windows application. The screens here are from the app itself, filled with made-up sample data. The company numbers and task results you see are not real.'],
+  ['Can I download it?', 'Not yet. We show it by appointment while we review security, licensing and setup for other companies.'],
+  ['Do the agents act on their own?', 'They write drafts. They cannot send, publish or buy anything. Recurring jobs are optional and limited to five a day.'],
+  ['What does the AI cost to run?', 'The app uses an AI plan you already have, within its limits, or a free model on your own computer. Paid requests are blocked by default, and if you allow them the app asks before each one.'],
+  ['Where is my information kept?', 'Tasks, leads and reports are kept in a database on your computer. When an agent works on a task, the text of that task goes to the AI service you chose, unless you use a local model.'],
+  ['Can you build one for our company?', 'Yes. We can shape the roles, steps and approvals around your team, and connect the systems you use. We scope that and quote it in writing.'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'SoftwareApplication', name: p.name, url, applicationCategory: 'BusinessApplication', applicationSubCategory: 'AI workforce management software', operatingSystem: 'Windows', description: p.solution, featureList: now.map(([h]) => h), screenshot: `${BIZ.URL}/images/software/hq-office-1080.webp`, author: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Software development', `${BIZ.URL}/software-development/`], [p.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+---
+<Base title={p.seo!.title} description={p.seo!.desc} extraSchema={schema} ogImage="/images/share-ai-headquarters.jpg">
+<div class="sx">
+  <section class="hero night" style="padding-bottom:5rem">
+    <div class="w">
+      <p class="fine" style="margin-bottom:1.4rem"><a class="tl" href="/">Home</a> / <a class="tl" href="/software-development/">Software development</a> / AI Headquarters</p>
+      <div class="top2">
+        <h1>AI workforce management you can see, direct and stop</h1>
+        <div>
+          <p class="say2">{p.name}. {p.tagline}.</p>
+          <p class="lede">{p.solution}</p>
+        </div>
+      </div>
+      <div class="acts"><a class="b1" href={ask}>Request a demo</a><a class="b2" href="#now">See what it does</a></div>
+      <p class="fine" style="margin:1.2rem 0 3rem">{STATUS[p.status].label}. {STATUS[p.status].means}</p>
+      <ScreenTour />
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>How agents take a job from start to finish</h2>
+      <ol class="jobs">{job.map(([h, t]) => <li><b>{h}</b>{t}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="tint" id="now">
+    <div class="w">
+      <h2>What the AI agent management platform does today</h2>
+      <p class="lede">Each of these is in the current build. We checked them against the source code, not a wish list.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Features in the app now"><table class="grid2"><tbody>{now.map(([h, t]) => <tr><th scope="row">{h}</th><td>{t}</td></tr>)}</tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>What we would build for you</h2>
+      <p class="lede">These are not in the app. They are the kind of custom AI agent development we can scope for a company.</p>
+      <ul class="plain" style="margin-top:2rem;color:var(--muted)">{custom.map((x) => <li>{x}</li>)}</ul>
+      <div class="acts"><a class="b1" href={ask}>Build your AI workforce</a></div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="w">
+      <h2>Where multi-agent orchestration helps a business</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Business uses"><table class="grid2"><thead><tr><th scope="col">Area</th><th scope="col">In the app now, as drafts for you</th><th scope="col">With custom work</th></tr></thead><tbody>{uses.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-l="Now">{b}</td><td data-l="Custom">{c}</td></tr>)}</tbody></table></div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="w">
+      <h2>Limits come first</h2>
+      <p class="lede">Enterprise AI automation goes wrong when nobody set the boundaries. These are built in.</p>
+      <div class="pair">
+        <div><h3>What agents may do</h3><ul class="plain"><li>Write drafts and plans</li><li>Search and read public web pages, if you allow it</li><li>Create and edit files in a folder you approved, after you say yes</li></ul></div>
+        <div><h3>What they cannot do</h3><ul class="plain"><li>Send, publish, contact or buy</li><li>Change files outside a folder you approved</li><li>Be given a system folder, a whole drive or your whole user folder</li><li>Spend on paid AI while zero-cost mode is on, which is the default</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Questions about AI Headquarters</h2>
+      <div class="qs">{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <p style="margin-top:2rem">Related: <a class="tl" href="/ai-software-development/">AI software development</a>, <a class="tl" href="/ai-chatbot/">try our AI chatbot</a>, <a class="tl" href="/software-development/">custom software development</a>.</p>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="w">
+      <h2>See it run</h2>
+      <p class="lede">Tell us what your team does and we will show you the parts that fit.</p>
+      <div class="acts"><a class="b1" href={ask}>Request a demo</a><a class="b2" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a><a class="b2" href="/contact-us/">Schedule a free consultation</a></div>
+    </div>
+  </section>
+</div>
+</Base>

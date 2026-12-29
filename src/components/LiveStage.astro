@@ -1,0 +1,30 @@
+---
+/* A product screenshot with a button. On a computer the button loads the real app in the same spot
+   (nothing loads before that). On a phone it opens the app full screen. */
+import Shot from './Shot.astro';
+import type { Product } from '../data/products';
+interface Props { p: Product; shot?: number }
+const { p, shot = 0 } = Astro.props;
+const s = p.shots[shot];
+---
+<div class="stage" data-stage data-src={p.demo!.href} data-title={`${p.name} live demo`}>
+  <div class="screen"><Shot src={s.src} alt={s.alt} max={1600} sizes="(max-width:1240px) 100vw, 1200px" /></div>
+  <div class="run">
+    <a class="b1" href={p.demo!.href}>{p.demo!.label}</a>
+    <button type="button" class="close" hidden>Close demo</button>
+    <p>{p.demo!.note}</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((st) => {
+    const run = st.querySelector<HTMLAnchorElement>('.b1')!, close = st.querySelector<HTMLButtonElement>('.close')!, screen = st.querySelector<HTMLElement>('.screen')!, name = run.textContent!;
+    run.addEventListener('click', (e) => {
+      if (!matchMedia('(min-width:900px)').matches || e.metaKey || e.ctrlKey || e.shiftKey || st.classList.contains('on')) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = st.dataset.src!; f.title = st.dataset.title!;
+      screen.append(f); st.classList.add('on'); close.hidden = false; run.textContent = 'Open full screen'; f.focus();
+    });
+    close.addEventListener('click', () => { screen.querySelector('iframe')?.remove(); st.classList.remove('on'); close.hidden = true; run.textContent = name; run.focus(); });
+  });
+</script>

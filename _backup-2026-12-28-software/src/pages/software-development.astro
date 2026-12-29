@@ -1,0 +1,259 @@
+---
+import Base from '../layouts/Base.astro';
+import { BIZ } from '../config';
+import { SOFTWARE } from '../data/software';
+
+const url = `${BIZ.URL}/software-development/`;
+const demo = '/demos/biobridge/';
+
+const specs: [string, string][] = [
+  ['9', 'workspaces'],
+  ['25', 'experimental fields'],
+  ['23', 'validation checks'],
+  ['0', 'files uploaded'],
+];
+const modules: [string, string][] = [
+  ['Mission Control', 'Every figure derived from the records actually loaded'],
+  ['Data Ingestion', 'CSV, Excel and JSON, with fields detected from the headings'],
+  ['Data Quality & Standardization', 'Findings in plain words, approved one by one'],
+  ['Predictive Model Evaluation', 'Predictions against measurements, like for like'],
+  ['Scientific Reporting', 'Methods, exclusions, limitations and checksums'],
+  ['Data Lineage', 'Source file through to report, value by value'],
+  ['Projects & Workflows', 'Save a run and replay it on the next file'],
+  ['Validation Settings', 'Thresholds set per laboratory and per assay'],
+  ['Research Needs', 'Tell us what is actually slowing the work down'],
+];
+const steps: [string, string][] = [
+  ['Ingest the data', 'It opens on a synthetic lab dataset with mixed units, duplicate records and missing results. Study, compound, biological model, assay, replicate and control fields are detected automatically. You can load your own CSV, Excel or JSON instead.'],
+  ['Review the quality findings', 'Unit conversions, inconsistent identifiers, duplicate sample IDs, replicate structure, normalisation mismatches, missing controls and potential outliers are each explained in plain words. Nothing changes until a person approves it, and every decision can be undone.'],
+  ['Evaluate the predictions', 'It compares a computational prediction set against the measurements, matching only on the same compound, model, endpoint, normalisation and conditions, then reports MAE, RMSE, bias and both correlations.'],
+  ['Produce a traceable report', 'Methods, metadata, quality findings, excluded records with reasons, the full transformation log, limitations and file checksums. Print it or save it as a PDF.'],
+];
+const builds: [string, string][] = [
+  ['Data cleanup and standardisation', 'Load the files you already have, catch the mistakes, convert the units and get back one clean dataset with the originals preserved.'],
+  ['Dashboards and reporting', 'Your numbers in one place, with a traceable report you can print, send or export.'],
+  ['Workflow automation', 'Save a processing run as a template and replay it on the next file, with approval checkpoints where they matter.'],
+  ['AI assistants', 'Chat helpers that answer from your own information and hand off to a person.'],
+];
+const live: [string, string, string, string][] = [
+  ['AI chatbot', 'A working assistant that answers questions about NextWave and takes a name and number when someone wants a call.', '/ai-chatbot/', 'Try the chatbot'],
+  ['NextWave Leads', 'Our own online product: lists of newly licensed local businesses with phone numbers, plus a click-to-call desk for sales teams.', 'https://nextwavenewleads.com', 'Visit NextWave Leads'],
+];
+const qa: [string, string][] = [
+  ['What does custom software cost?', 'It depends on what it has to do, so we quote each project in writing before any work starts. The first conversation is free.'],
+  ['Is BioBridge AI finished?', 'No. This is an early build with synthetic data. It saves projects, templates and workflows in your own browser only, has no user accounts or shared storage, and has not been validated for regulated, GxP or clinical work. It makes no FDA, SOC 2, ISO or 21 CFR Part 11 compliance claim.'],
+  ['Does the demo upload my file?', 'No. The file is read inside your browser and is never sent to us. Closing or refreshing the page clears it.'],
+  ['Can you work with the software we already use?', 'Often, yes. If your current system can export a file or offers a connection, we can usually build around it. We check that first and tell you if it will not work.'],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: 'Custom software development', serviceType: 'Software development', url, provider: { '@id': `${BIZ.URL}/#business` }, areaServed: { '@type': 'Country', name: 'United States' } },
+    { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'SoftwareApplication', name: 'BioBridge AI', applicationCategory: 'Scientific data management software',
+      applicationSubCategory: 'Laboratory data standardisation and model evaluation', operatingSystem: 'Any modern web browser',
+      url: `${BIZ.URL}/demos/biobridge/`, softwareVersion: 'Demonstration build',
+      description: 'A browser-based demonstration that ingests laboratory data files, standardises units and identifiers, flags data quality issues for researcher approval, compares computational predictions against measurements and produces a traceable report. Files are processed locally and are not uploaded.',
+      featureList: ['Data ingestion from CSV, Excel and JSON', 'Scientific unit standardisation', 'Configurable data quality validation', 'Predictive model evaluation with MAE, RMSE, MBE and correlation', 'Data lineage and transformation log', 'Traceable scientific reporting'],
+      author: { '@id': `${BIZ.URL}/#business` }, isAccessibleForFree: true },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Services', `${BIZ.URL}/services/`], ['Software development', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+---
+<Base title="Custom Software Development in Sacramento" description={`Custom software for scientific and business data: cleanup, validation, reporting and automation. Try BioBridge AI, a working demo, in your browser. Call ${BIZ.PHONE}.`} extraSchema={schema}>
+<div class="sd">
+
+  <section class="sdh">
+    <div class="wrap sdin">
+      <div>
+        <p class="eb">Software development</p>
+        <h1>Software built around how you actually work</h1>
+        <p class="sub">We build tools that take over the slow parts: cleaning up files, catching mistakes, tracking the work and writing the reports. One of ours is live below. No signup, nothing to install.</p>
+        <div class="btns">
+          <a class="bt go" href={demo}>Open the live demo</a>
+          <a class="bt gh" href="/get-free-estimate/">Get a free estimate</a>
+        </div>
+      </div>
+      <a class="win" href={demo} aria-label="Open the BioBridge AI demo">
+        <span class="bar"><i></i><i></i><i></i><em>biobridge — predictive model evaluation</em></span>
+        <img src="/images/biobridge-compare.webp" width="1280" height="900" alt="BioBridge AI evaluating predictions against laboratory measurements, showing error statistics, a predicted-against-observed plot and a residual plot" fetchpriority="high" />
+      </a>
+    </div>
+    <div class="wrap">
+      <div class="specs">
+        {specs.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eb dk">Case study</p>
+      <h2>BioBridge AI: from messy laboratory data to a traceable report</h2>
+      <p class="lead">Labs collect results from many instruments and people, and the files rarely match. BioBridge AI is a product we are developing to bring them together, with every change approved by a researcher and traceable back to the source file. The demo walks through the whole job in about three minutes, and there is a guided walkthrough built into it.</p>
+      <div class="mods">
+        {modules.map(([n, d], i) => <div><b>{String(i + 1).padStart(2, '0')}</b><div><strong>{n}</strong><span>{d}</span></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sdband">
+    <div class="wrap">
+      <p class="eb dk">How it runs</p>
+      <h2>Four steps, and a person approves every change</h2>
+      <div class="flow">
+        <ol>{steps.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
+        <a class="win lite" href={demo} aria-label="Open the BioBridge AI demo">
+          <span class="bar"><i></i><i></i><i></i><em>biobridge — data quality &amp; standardization</em></span>
+          <img src="/images/biobridge-clean.webp" width="1280" height="980" loading="lazy" alt="BioBridge AI listing data quality findings in a laboratory dataset, each with buttons for the researcher to approve or reject" />
+        </a>
+      </div>
+      <p class="warn">Early demo. All sample data is synthetic, and the validation follows configurable rules rather than an AI model.</p>
+      <div class="btns"><a class="bt go" href={demo}>Try it yourself</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eb dk">Capabilities</p>
+      <h2>What we can build for you</h2>
+      <div class="sdcards">{builds.map(([h, p]) => <div class="cd"><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sdband">
+    <div class="wrap">
+      <p class="eb dk">Already shipped</p>
+      <h2>More of our software you can use today</h2>
+      <div class="sdcards wide">{live.map(([h, p, href, t]) => <div class="cd"><h3>{h}</h3><p>{p}</p><a class="bt sm" href={href}>{t}</a></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sdband">
+    <div class="wrap">
+      <p class="eb dk">Specialisms</p>
+      <h2>Software development by industry</h2>
+      <p class="lead">Each of these is a different problem with a different vocabulary, so each has its own page rather than one list of industry names.</p>
+      <ul class="verts">
+        {SOFTWARE.map((v) => <li><a href={`/${v.slug}/`}><strong>{v.nav}</strong><span>{v.kw}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eb dk">Questions</p>
+      <h2>Common questions</h2>
+      <div class="faq">{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="sdcta">
+    <div class="wrap">
+      <h2>What job eats up your week?</h2>
+      <p>Tell us about it. We will say honestly whether software would help, and what it would take to build.</p>
+      <div class="btns">
+        <a class="bt go" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a>
+        <a class="bt gh" href="/contact-us/">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style>
+  .sd{--nv:#0b1f33;--nv2:#13304d;--tl:#0d7a72;--tl2:#0f8f86;--cy:#22d3ee;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:global(:root:not([data-theme="light"])) .sd{--tl:#2bb3a3;--tl2:#35c7b6}}
+  :global(:root[data-theme="dark"]) .sd{--tl:#2bb3a3;--tl2:#35c7b6}
+  .sd section{padding:3.4rem 0}
+  .sd h2{font-size:clamp(1.65rem,3.4vw,2.4rem);letter-spacing:-.02em;margin:0}
+  .sd h3{font-size:1.05rem;margin:0 0 .45rem}
+  .sd p{margin:0}
+  .eb{font:700 .72rem/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--cy);margin:0 0 .85rem}
+  .eb.dk{color:var(--tl)}
+  .lead{max-width:62ch;color:var(--muted);margin-top:.9rem}
+  .sdband{background:var(--surface)}
+
+  /* hero */
+  .sdh{background:linear-gradient(135deg,var(--nv) 42%,var(--nv2));color:#fff;padding:3.6rem 0 0}
+  .sdh .sdin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:2.6rem;align-items:center}
+  .sdh h1{font-size:clamp(2rem,4.3vw,3.1rem);letter-spacing:-.025em;margin:0 0 1rem}
+  .sdh .sub{max-width:34rem;font-size:1.08rem;color:#c3d4e4}
+  .btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+  .bt{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1.35rem;border-radius:8px;border:1px solid transparent;
+    font:700 .78rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .bt.go{background:var(--tl);color:#fff}
+  .bt.go:hover{background:var(--tl2)}
+  .bt.gh{border-color:rgba(255,255,255,.45);color:#fff}
+  .bt.gh:hover{border-color:#fff}
+  .bt.sm{min-height:40px;padding:.55rem 1rem;border-color:var(--line);color:var(--ink);align-self:flex-start;margin-top:auto}
+  .bt.sm:hover{border-color:var(--tl);color:var(--tl)}
+
+  /* app window frame */
+  .win{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 26px 60px rgba(3,12,22,.45);background:var(--nv2)}
+  .win .bar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
+  .win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+  .win .bar em{font:500 .68rem/1 var(--mono);letter-spacing:.06em;color:#9db2c6;font-style:normal;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .win img{display:block;width:100%;height:auto}
+  .win.lite{border-color:var(--line);box-shadow:0 18px 44px rgba(11,31,51,.17);background:var(--navy)}
+
+  /* spec strip */
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;margin:2.6rem 0 -1.9rem;position:relative;z-index:2}
+  .specs div{background:var(--bg);padding:1.05rem 1.2rem}
+  .specs b{display:block;font:700 1.85rem/1.1 var(--mono);color:var(--tl)}
+  .specs span{display:block;font-size:.84rem;color:var(--muted);margin-top:.3rem}
+
+  /* module list */
+  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:1.8rem}
+  .mods>div{background:var(--bg);display:flex;gap:.9rem;padding:1.05rem 1.2rem}
+  .mods b{font:700 .78rem/1.6 var(--mono);color:var(--tl);flex:none}
+  .mods strong{display:block;font-size:.98rem}
+  .mods span{display:block;font-size:.86rem;color:var(--muted);margin-top:.2rem}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4rem;align-items:center;margin-top:1.8rem}
+  .flow ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:1.25rem}
+  .flow li{counter-increment:s;padding-left:2.5rem;position:relative}
+  .flow li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.12rem;
+    font:700 .78rem/1 var(--mono);color:var(--tl);border-left:2px solid var(--tl);padding-left:.55rem}
+  .flow strong{display:block;font-size:1.02rem;margin-bottom:.25rem}
+  .flow span{color:var(--muted);font-size:.95rem}
+  .warn{border-left:3px solid var(--accent);background:var(--bg);color:var(--muted);padding:.8rem 1.1rem;
+    border-radius:0 8px 8px 0;font-size:.9rem;margin-top:2rem}
+
+  /* cards */
+  .sdcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.1rem;margin-top:1.8rem}
+  .sdcards.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .cd{border:1px solid var(--line);border-top:3px solid var(--tl);border-radius:10px;padding:1.2rem 1.3rem;
+    background:var(--bg);display:flex;flex-direction:column;gap:.5rem}
+  .cd p{color:var(--muted);font-size:.93rem}
+
+  .verts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;margin:1.8rem 0 0}
+  .verts a{display:block;background:var(--bg);padding:1.05rem 1.2rem;text-decoration:none;height:100%}
+  .verts a:hover{background:var(--surface)}
+  .verts strong{display:block;font-size:1rem}
+  .verts span{display:block;font:500 .74rem/1.5 var(--mono);color:var(--muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:.06em}
+
+  /* faq */
+  .faq{margin-top:1.4rem;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line);padding:.95rem 0}
+  .faq summary{font-weight:600;cursor:pointer;font-size:1rem}
+  .faq p{color:var(--muted);margin-top:.5rem;max-width:68ch;font-size:.95rem}
+
+  /* cta */
+  .sdcta{background:var(--nv);color:#fff;text-align:center}
+  .sdcta p{max-width:36rem;margin:.9rem auto 0;color:#c3d4e4}
+  .sdcta .btns{justify-content:center}
+
+  @media (max-width:860px){
+    .sdh{padding-top:2.4rem}
+    .sdh .sdin,.flow{grid-template-columns:minmax(0,1fr)}
+    .specs{grid-template-columns:repeat(2,1fr);margin-bottom:-1.4rem}
+    .sd section{padding:2.6rem 0}
+  }
+</style>

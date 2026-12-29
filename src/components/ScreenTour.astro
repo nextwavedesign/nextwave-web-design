@@ -1,0 +1,45 @@
+---
+/* Real screenshots of AI Headquarters, one at a time. Without JavaScript they are simply listed. */
+import Shot from './Shot.astro';
+const { start = 0 } = Astro.props as { start?: number };
+const I = '/images/software/';
+const views = [
+  { t: 'The office', src: I + 'hq-office', alt: 'The 3D office with ten named AI agents, room signs and a live status bar', d: 'Every agent has a desk. A label over each one says whether it is working, waiting, blocked or needs your approval.' },
+  { t: 'The agents', src: I + 'hq-agents', alt: 'AI Office screen: robot agents with their current task and progress, and an emergency stop button', d: 'What each agent is working on now and what it has finished. The red button stops all of them.' },
+  { t: 'Your approval', src: I + 'hq-review', alt: 'A finished draft with Approve and Send back buttons and a box for notes', d: 'A draft arrives with its history. Approve it, or send it back with notes and the agent tries again.' },
+  { t: 'A whole project', src: I + 'hq-production', alt: 'An eleven-step website project, with four steps approved and one waiting for review', d: 'Bigger jobs run as ordered steps across several agents. The next one unlocks when you approve the one before.' },
+  { t: 'The numbers', src: I + 'hq-analytics', alt: 'Bar charts of approved tasks by department and open tasks by agent', d: 'Approved work by department and open work by agent, counted from the task board.' },
+];
+---
+<div class="tour" data-tour data-start={start}>
+  <div class="tabs2" role="tablist" aria-label="AI Headquarters screens" hidden>
+    {views.map((v, i) => <button type="button" role="tab" id={`tt${i}`} aria-controls={`tp${i}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1}>{v.t}</button>)}
+  </div>
+  {views.map((v, i) => (
+    <div class="fig" id={`tp${i}`}>
+      <div class="screen"><Shot src={v.src} alt={v.alt} max={1600} sizes="(max-width:1240px) 100vw, 1200px" /></div>
+      <p class="cap"><strong>{v.t}.</strong> {v.d}</p>
+    </div>
+  ))}
+  <p class="fine">Real screens from the app, filled with made-up sample data.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach((t) => {
+    const list = t.querySelector<HTMLElement>('[role=tablist]')!, tabs = [...t.querySelectorAll<HTMLButtonElement>('[role=tab]')], figs = [...t.querySelectorAll<HTMLElement>('.fig')];
+    list.hidden = false;
+    figs.forEach((f, i) => { f.setAttribute('role', 'tabpanel'); f.setAttribute('aria-labelledby', `tt${i}`); });
+    const pick = (n: number, focus = false) => {
+      tabs.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; });
+      figs.forEach((f, i) => { f.hidden = i !== n; });
+      if (focus) tabs[n].focus();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('keydown', (e) => {
+        const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : NaN;
+        if (!Number.isNaN(to)) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(Number(t.dataset.start) || 0);
+  });
+</script>

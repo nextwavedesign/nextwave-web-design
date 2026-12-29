@@ -16,13 +16,13 @@ const MAX_TURNS = 6;     // how much of the chat the AI remembers
 const PER_MINUTE = 10;   // questions one visitor can ask in a minute
 const seen = new Map();  // visitor -> times of recent questions (kept in memory only, never saved)
 
-const tooMany = (ip) => {
+const tooMany = (ip, most = PER_MINUTE) => {
   const now = Date.now();
   if (seen.size > 5000) seen.clear();
   const times = (seen.get(ip) || []).filter((t) => now - t < 60000);
   times.push(now);
   seen.set(ip, times);
-  return times.length > PER_MINUTE;
+  return times.length > most;
 };
 
 // Models answer in one of two shapes. Drop any "thinking" text and stray markdown.
@@ -72,34 +72,42 @@ export default {
     // hidden "website" box: real visitors leave it empty, bots fill it in
     if (d.nw_trap) return Response.json({ ok: true });
 
+    // one visitor can send a few requests a minute, not dozens
+    if (tooMany('lead ' + (request.headers.get('CF-Connecting-IP') || 'none'), 5)) return Response.json({ ok: false, error: 'slow' }, { status: 429 });
+
+    const project = d.kind === 'project';   // sent by the software project builder
     const name = clean(d.name, 80);
+    const email = clean(d.email, 120);
+    const emailOk = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email);
     const phone = clean(d.phone, 40);
     const city = clean(d.city, 60);
     const svc = clean(d.svc, 80);
-    const msg = String(d.msg ?? '').replace(/\r/g, '').trim().slice(0, 2000);
-    if (!name || phone.replace(/\D/g, '').length < 7) {
+    const msg = String(d.msg ?? '').replace(/\r/g, '').trim().slice(0, project ? 6000 : 2000);
+    // the project builder accepts an email or a phone number; the other forms need a phone number
+    if (!name || (phone.replace(/\D/g, '').length < 7 && !(project && emailOk))) {
       return Response.json({ ok: false, error: 'missing' }, { status: 400 });
     }
 
     const body = [
-      'New request from nextwavedigitaldesign.com',
+      project ? 'New software project from nextwavedigitaldesign.com' : 'New request from nextwavedigitaldesign.com',
       '',
       `Name: ${name}`,
-      `Phone: ${phone}`,
+      `Phone: ${phone || '(none given)'}`,
+      ...(emailOk ? [`Email: ${email}`] : []),
       `City: ${city}`,
       `Service: ${svc}`,
       '',
       'Details:',
-      msg || '(none)',
+      msg.replace(/\n/g, '\r\n') || '(none)',
       '',
       '---',
-      'Call or text them back as soon as you can.',
+      phone ? 'Call or text them back as soon as you can.' : 'Email them back as soon as you can.',
     ].join('\r\n');
 
     const raw = [
       `From: NextWave Website <${FROM}>`,
       `To: ${TO}`,
-      `Subject: New lead: ${name} (${svc})`,
+      `Subject: ${project ? 'Software project' : 'New lead'}: ${name} (${svc})`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@nextwavedigitaldesign.com>`,
       'MIME-Version: 1.0',

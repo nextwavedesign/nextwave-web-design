@@ -1,259 +1,259 @@
 ---
+import '../styles/software.css';
 import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import ScreenTour from '../components/ScreenTour.astro';
+import LiveStage from '../components/LiveStage.astro';
+import DataFlow from '../components/DataFlow.astro';
+import ProjectBuilder from '../components/ProjectBuilder.astro';
 import { BIZ } from '../config';
 import { SOFTWARE } from '../data/software';
+import { PRODUCTS, FLAGSHIPS, OTHERS, STATUS, byId } from '../data/products';
 
 const url = `${BIZ.URL}/software-development/`;
-const demo = '/demos/biobridge/';
+const hq = byId('ai-headquarters'), bb = byId('biobridge-ai');
+const used = [...new Set(PRODUCTS.map((p) => p.status))];
 
-const specs: [string, string][] = [
-  ['9', 'workspaces'],
-  ['25', 'experimental fields'],
-  ['23', 'validation checks'],
-  ['0', 'files uploaded'],
+const problems: [string, string][] = [
+  ['Too much manual data entry', 'We read the files or connect the systems the numbers come from, so nobody retypes them. That means fewer typing mistakes and hours back for real work.'],
+  ['The same admin work every week', 'The steps that never change run by themselves. A person only sees the exceptions and the approvals.'],
+  ['Systems that do not talk to each other', 'We build the link between them, through an API or a file export, so one change shows up everywhere it should.'],
+  ['The business runs on spreadsheets', 'The spreadsheet becomes an application with proper records, sign-ins and history. Two people can work at once without overwriting each other.'],
+  ['Customers wait too long for an answer', 'An assistant answers the common questions from your own information and passes the rest to a person with the details already written down.'],
+  ['Reports never quite match', 'One set of rules calculates the numbers every time, and the report shows where each one came from.'],
+  ['Nobody can see where work stands', 'A shared board shows each job, who has it, what it is waiting for and what is late.'],
+  ['Paying for software you barely use', 'We look at which parts you use. Sometimes a smaller tool of your own makes sense, and sometimes it does not. We tell you which.'],
+  ['Old software nobody wants to touch', 'We replace it a piece at a time, moving the data as we go, so work does not stop for one big switch.'],
+  ['Stacks of documents to read', 'The software pulls out the fields you need and a person confirms them before they are saved.'],
+  ['Datasets too big or messy to trust', 'Checks run on every record, problems are explained in plain words, and the original values are kept.'],
+  ['Growing means hiring more admin', 'Routine steps are handled by software, so more orders or clients do not have to mean more paperwork for each one.'],
+  ['AI tools nobody is supervising', 'Agents get set roles, limits and an approval step, on one screen where you can stop them.'],
 ];
-const modules: [string, string][] = [
-  ['Mission Control', 'Every figure derived from the records actually loaded'],
-  ['Data Ingestion', 'CSV, Excel and JSON, with fields detected from the headings'],
-  ['Data Quality & Standardization', 'Findings in plain words, approved one by one'],
-  ['Predictive Model Evaluation', 'Predictions against measurements, like for like'],
-  ['Scientific Reporting', 'Methods, exclusions, limitations and checksums'],
-  ['Data Lineage', 'Source file through to report, value by value'],
-  ['Projects & Workflows', 'Save a run and replay it on the next file'],
-  ['Validation Settings', 'Thresholds set per laboratory and per assay'],
-  ['Research Needs', 'Tell us what is actually slowing the work down'],
+const services: [string, string[], string][] = [
+  ['Custom software development', ['Business management systems', 'Custom web applications', 'Windows desktop applications', 'SaaS products', 'Customer and employee portals', 'Internal tools', 'Industry-specific software', 'Enterprise applications'], 'Built this way: NextWave AI Headquarters, a desktop app, and NextWave Leads, an online product.'],
+  ['AI development', ['Custom AI applications', 'AI assistants', 'AI agents', 'Multi-agent systems', 'Assistants that answer from your documents', 'Document processing', 'AI inside existing workflows', 'Human approval steps'], 'Built this way: NextWave AI Headquarters and the NextWave AI Chatbot.'],
+  ['Business process automation', ['Repeated tasks', 'Approval workflows', 'Automatic reports', 'Scheduling and reminders', 'Email and customer follow-up'], 'Built this way: ordered steps and approvals in AI Headquarters.'],
+  ['Dashboards and data', ['Interactive dashboards', 'Data checking and cleanup', 'Custom reporting', 'Performance tracking'], 'Built this way: BioBridge AI.'],
+  ['Integration and modernization', ['API development', 'CRM and database connections', 'Data migration', 'Replacing legacy software', 'Improving software you have'], 'Scoped for each project, because it depends on the systems you run.'],
 ];
-const steps: [string, string][] = [
-  ['Ingest the data', 'It opens on a synthetic lab dataset with mixed units, duplicate records and missing results. Study, compound, biological model, assay, replicate and control fields are detected automatically. You can load your own CSV, Excel or JSON instead.'],
-  ['Review the quality findings', 'Unit conversions, inconsistent identifiers, duplicate sample IDs, replicate structure, normalisation mismatches, missing controls and potential outliers are each explained in plain words. Nothing changes until a person approves it, and every decision can be undone.'],
-  ['Evaluate the predictions', 'It compares a computational prediction set against the measurements, matching only on the same compound, model, endpoint, normalisation and conditions, then reports MAE, RMSE, bias and both correlations.'],
-  ['Produce a traceable report', 'Methods, metadata, quality findings, excluded records with reasons, the full transformation log, limitations and file checksums. Print it or save it as a PDF.'],
+const stages: [string, string, string, string][] = [
+  ['Discovery and requirements', 'We ask what the software must do, who uses it and what happens today.', 'A written list of requirements in plain words.', 'Correct it until it is right.'],
+  ['Business process analysis', 'We follow the work step by step and find where time is lost.', 'A map of the process now and the process after.', 'Confirm it matches real life, not the manual.'],
+  ['Technical architecture', 'We decide where it runs, where data lives and what it connects to.', 'A short plan with the running costs, and a written price.', 'Approve the plan and the price.'],
+  ['UI and UX design', 'We design the screens people will use every day.', 'Screens you can click through.', 'Try them with the people who will use them.'],
+  ['Prototype', 'We build the riskiest part first, so surprises come early.', 'A working piece of the software.', 'Decide whether to go on.'],
+  ['Software engineering', 'We build it in stages and show each one.', 'A version you can use at every stage.', 'Tell us what to change while it is still easy.'],
+  ['Testing and security review', 'We test the calculations, the forms, the permissions and what happens when things go wrong.', 'A list of what was tested and what was fixed.', 'Run your own real cases through it.'],
+  ['Deployment', 'We put it live, move your data and show your team how it works.', 'The live software and a short guide.', 'Give the final approval.'],
+  ['Maintenance and improvements', 'We fix problems, keep it up to date and add what you need next.', 'Updates, and a person to call.', 'Choose what comes next.'],
 ];
-const builds: [string, string][] = [
-  ['Data cleanup and standardisation', 'Load the files you already have, catch the mistakes, convert the units and get back one clean dataset with the originals preserved.'],
-  ['Dashboards and reporting', 'Your numbers in one place, with a traceable report you can print, send or export.'],
-  ['Workflow automation', 'Save a processing run as a template and replay it on the next file, with approval checkpoints where they matter.'],
-  ['AI assistants', 'Chat helpers that answer from your own information and hand off to a person.'],
+const tech: [string, string, string][] = [
+  ['Frontend', 'HTML, CSS, JavaScript, TypeScript, Astro, Three.js for 3D', 'This website, all products'],
+  ['Desktop', 'Electron for Windows', 'AI Headquarters'],
+  ['Backend and cloud', 'Cloudflare Workers, email routing', 'NextWave Leads, chatbot, this website'],
+  ['Databases', 'SQLite, Cloudflare key-value storage', 'AI Headquarters, NextWave Leads'],
+  ['Artificial intelligence', 'Claude and OpenAI Codex command-line tools, local models with Ollama, Cloudflare Workers AI', 'AI Headquarters, chatbot'],
+  ['Multi-agent work', 'Roles, task routing, ordered steps, approvals, one job at a time', 'AI Headquarters'],
+  ['Data processing', 'CSV, Excel and JSON in the browser, unit conversion, validation rules, checksums', 'BioBridge AI'],
+  ['Deployment', 'GitHub and Cloudflare, Windows installer', 'All products'],
 ];
-const live: [string, string, string, string][] = [
-  ['AI chatbot', 'A working assistant that answers questions about NextWave and takes a name and number when someone wants a call.', '/ai-chatbot/', 'Try the chatbot'],
-  ['NextWave Leads', 'Our own online product: lists of newly licensed local businesses with phone numbers, plus a click-to-call desk for sales teams.', 'https://nextwavenewleads.com', 'Visit NextWave Leads'],
-];
+const inPlace = ['AI drafts wait for a person to approve them', 'AI agents can change files only in folders you approve', 'One control pauses or stops every agent', 'Saved API keys are encrypted by Windows', 'Daily database backups, with a safety copy before any restore', 'Lab files processed on your computer, never uploaded', 'A log of every data change, with the original kept', 'Form and chat input checked and limited on the server'];
+const onRequest = ['Sign-in through your company account', 'Roles that control who sees and changes what', 'A central audit log across users', 'Encrypted cloud storage and off-site backups', 'Hosting on servers you control', 'Outside security testing', 'Documents your compliance team needs'];
 const qa: [string, string][] = [
   ['What does custom software cost?', 'It depends on what it has to do, so we quote each project in writing before any work starts. The first conversation is free.'],
+  ['Do you only work with companies in Sacramento?', 'No. We are based in Sacramento, California and work with businesses in all 50 states by phone, video, text and email.'],
+  ['Can I try the software before I talk to you?', 'You can run BioBridge AI and the chatbot right now, with no sign-up. NextWave AI Headquarters is a Windows app that we show by appointment.'],
   ['Is BioBridge AI finished?', 'No. This is an early build with synthetic data. It saves projects, templates and workflows in your own browser only, has no user accounts or shared storage, and has not been validated for regulated, GxP or clinical work. It makes no FDA, SOC 2, ISO or 21 CFR Part 11 compliance claim.'],
-  ['Does the demo upload my file?', 'No. The file is read inside your browser and is never sent to us. Closing or refreshing the page clears it.'],
+  ['Does the BioBridge demo upload my file?', 'No. The file is read inside your browser and is never sent to us. Closing or refreshing the page clears it.'],
   ['Can you work with the software we already use?', 'Often, yes. If your current system can export a file or offers a connection, we can usually build around it. We check that first and tell you if it will not work.'],
+  ['Do we need AI?', 'Not always. Many jobs are solved better by ordinary software, which costs less to run and gives the same answer every time. We say so when that is the case.'],
 ];
+const app = (p: typeof hq, extra: object) => ({ '@type': 'SoftwareApplication', name: p.name, description: p.solution, featureList: p.features, author: { '@id': `${BIZ.URL}/#business` }, ...extra });
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: 'Custom software development', serviceType: 'Software development', url, provider: { '@id': `${BIZ.URL}/#business` }, areaServed: { '@type': 'Country', name: 'United States' } },
+    { '@type': 'Service', name: 'Custom software development', serviceType: 'Software development', url, provider: { '@id': `${BIZ.URL}/#business` }, areaServed: { '@type': 'Country', name: 'United States' },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Software development services', itemListElement: services.map(([name]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) } },
+    app(hq, { url: BIZ.URL + hq.page, applicationCategory: 'BusinessApplication', operatingSystem: 'Windows' }),
+    app(bb, { url: BIZ.URL + bb.demo!.href, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Laboratory data standardisation and model evaluation', operatingSystem: 'Any modern web browser', softwareVersion: 'Demonstration build', isAccessibleForFree: true }),
     { '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    { '@type': 'SoftwareApplication', name: 'BioBridge AI', applicationCategory: 'Scientific data management software',
-      applicationSubCategory: 'Laboratory data standardisation and model evaluation', operatingSystem: 'Any modern web browser',
-      url: `${BIZ.URL}/demos/biobridge/`, softwareVersion: 'Demonstration build',
-      description: 'A browser-based demonstration that ingests laboratory data files, standardises units and identifiers, flags data quality issues for researcher approval, compares computational predictions against measurements and produces a traceable report. Files are processed locally and are not uploaded.',
-      featureList: ['Data ingestion from CSV, Excel and JSON', 'Scientific unit standardisation', 'Configurable data quality validation', 'Predictive model evaluation with MAE, RMSE, MBE and correlation', 'Data lineage and transformation log', 'Traceable scientific reporting'],
-      author: { '@id': `${BIZ.URL}/#business` }, isAccessibleForFree: true },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Services', `${BIZ.URL}/services/`], ['Software development', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ],
 };
 ---
-<Base title="Custom Software Development in Sacramento" description={`Custom software for scientific and business data: cleanup, validation, reporting and automation. Try BioBridge AI, a working demo, in your browser. Call ${BIZ.PHONE}.`} extraSchema={schema}>
-<div class="sd">
+<Base title="Custom Software Development Company in Sacramento" description={`Custom software, AI agents and automation for businesses nationwide. See our own working software, then plan your project. Call ${BIZ.PHONE}.`} extraSchema={schema}>
+<div class="sx">
 
-  <section class="sdh">
-    <div class="wrap sdin">
-      <div>
-        <p class="eb">Software development</p>
-        <h1>Software built around how you actually work</h1>
-        <p class="sub">We build tools that take over the slow parts: cleaning up files, catching mistakes, tracking the work and writing the reports. One of ours is live below. No signup, nothing to install.</p>
-        <div class="btns">
-          <a class="bt go" href={demo}>Open the live demo</a>
-          <a class="bt gh" href="/get-free-estimate/">Get a free estimate</a>
+  <section class="hero night">
+    <div class="w">
+      <div class="top2">
+        <h1>We build intelligent software that transforms businesses</h1>
+        <div>
+          <p class="say2">Custom software. AI workforce solutions. Intelligent automation.</p>
+          <p class="lede">NextWave develops custom software, AI-powered applications and automation platforms that solve hard business problems and modernize the way you work.</p>
         </div>
       </div>
-      <a class="win" href={demo} aria-label="Open the BioBridge AI demo">
-        <span class="bar"><i></i><i></i><i></i><em>biobridge — predictive model evaluation</em></span>
-        <img src="/images/biobridge-compare.webp" width="1280" height="900" alt="BioBridge AI evaluating predictions against laboratory measurements, showing error statistics, a predicted-against-observed plot and a residual plot" fetchpriority="high" />
-      </a>
-    </div>
-    <div class="wrap">
-      <div class="specs">
-        {specs.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
+      <div class="acts">
+        <a class="b1" href="#project">Start your project</a>
+        <a class="b2" href="#software">Explore our software</a>
+        <a class="b2" href="/contact-us/">Request a free consultation</a>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eb dk">Case study</p>
-      <h2>BioBridge AI: from messy laboratory data to a traceable report</h2>
-      <p class="lead">Labs collect results from many instruments and people, and the files rarely match. BioBridge AI is a product we are developing to bring them together, with every change approved by a researcher and traceable back to the source file. The demo walks through the whole job in about three minutes, and there is a guided walkthrough built into it.</p>
-      <div class="mods">
-        {modules.map(([n, d], i) => <div><b>{String(i + 1).padStart(2, '0')}</b><div><strong>{n}</strong><span>{d}</span></div></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="sdband">
-    <div class="wrap">
-      <p class="eb dk">How it runs</p>
-      <h2>Four steps, and a person approves every change</h2>
-      <div class="flow">
-        <ol>{steps.map(([h, p]) => <li><strong>{h}</strong><span>{p}</span></li>)}</ol>
-        <a class="win lite" href={demo} aria-label="Open the BioBridge AI demo">
-          <span class="bar"><i></i><i></i><i></i><em>biobridge — data quality &amp; standardization</em></span>
-          <img src="/images/biobridge-clean.webp" width="1280" height="980" loading="lazy" alt="BioBridge AI listing data quality findings in a laboratory dataset, each with buttons for the researcher to approve or reject" />
-        </a>
-      </div>
-      <p class="warn">Early demo. All sample data is synthetic, and the validation follows configurable rules rather than an AI model.</p>
-      <div class="btns"><a class="bt go" href={demo}>Try it yourself</a></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eb dk">Capabilities</p>
-      <h2>What we can build for you</h2>
-      <div class="sdcards">{builds.map(([h, p]) => <div class="cd"><h3>{h}</h3><p>{p}</p></div>)}</div>
-    </div>
-  </section>
-
-  <section class="sdband">
-    <div class="wrap">
-      <p class="eb dk">Already shipped</p>
-      <h2>More of our software you can use today</h2>
-      <div class="sdcards wide">{live.map(([h, p, href, t]) => <div class="cd"><h3>{h}</h3><p>{p}</p><a class="bt sm" href={href}>{t}</a></div>)}</div>
-    </div>
-  </section>
-
-  <section class="sdband">
-    <div class="wrap">
-      <p class="eb dk">Specialisms</p>
-      <h2>Software development by industry</h2>
-      <p class="lead">Each of these is a different problem with a different vocabulary, so each has its own page rather than one list of industry names.</p>
-      <ul class="verts">
-        {SOFTWARE.map((v) => <li><a href={`/${v.slug}/`}><strong>{v.nav}</strong><span>{v.kw}</span></a></li>)}
+      <ul class="facts">
+        <li>Call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></li>
+        <li><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">Rated 5.0 on Google</a> from {BIZ.GOOGLE_REVIEW_COUNT} reviews</li>
+        <li>Based in Sacramento, working nationwide</li>
       </ul>
+      <div class="shots">
+        <a class="a" href="#ai-headquarters"><div class="screen"><Shot src={hq.shots[0].src} alt={hq.shots[0].alt} eager max={1600} sizes="(max-width:900px) 100vw, 1030px" /></div><span>NextWave AI Headquarters</span></a>
+        <a class="b" href="#biobridge-ai"><div class="screen"><Shot src={bb.shots[1].src} alt={bb.shots[1].alt} sizes="(max-width:900px) 100vw, 530px" /></div><span>BioBridge AI</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div id="software">
+  {FLAGSHIPS.map((p) => p.id === 'ai-headquarters' ? (
+    <section class="night" id={p.id}>
+      <div class="w">
+        <div class="head">
+          <div><p class="kind">{STATUS[p.status].label}</p><h2>{p.name}, your intelligent digital workforce</h2></div>
+          <p class="lede">{p.solution}</p>
+        </div>
+        <ScreenTour start={1} />
+        <div class="facts2">
+          <div><h3>The problem</h3><p>{p.problem}</p></div>
+          <div><h3>What it does</h3><ul class="plain">{p.features.map((f) => <li>{f}</li>)}</ul></div>
+          <div><h3>How it is built</h3><ul class="plain">{p.technical.map((f) => <li>{f}</li>)}</ul></div>
+        </div>
+        <div class="acts"><a class="b1" href="#project" data-like={p.id}>Request a demo</a><a class="b2" href={p.page}>Explore AI Headquarters</a></div>
+      </div>
+    </section>
+  ) : (
+    <section class="light" id={p.id}>
+      <div class="w">
+        <div class="head">
+          <div><p class="kind">{STATUS[p.status].label}</p><h2>{p.name}: from messy laboratory data to a traceable report</h2></div>
+          <p class="lede">{p.solution}</p>
+        </div>
+        {p.demo && <LiveStage p={p} />}
+        {p.id === 'biobridge-ai' && <>
+          <h3 style="margin-top:3.6rem">Follow one row of data through it</h3>
+          <DataFlow />
+        </>}
+        <div class="facts2">
+          <div><h3>Made for</h3><p>{p.industry}, including Organ-on-a-Chip and drug discovery teams.</p></div>
+          <div><h3>What it does</h3><ul class="plain">{p.features.map((f) => <li>{f}</li>)}</ul></div>
+          <div><h3>How it is built</h3><ul class="plain">{p.technical.map((f) => <li>{f}</li>)}</ul></div>
+        </div>
+        <p class="fine" style="margin-top:2rem;max-width:80ch">Early build with synthetic data. Work is saved in your own browser only, with no accounts or shared storage. It has not been validated for regulated, GxP or clinical work, and makes no FDA, SOC 2, ISO or 21 CFR Part 11 claim.</p>
+        <div class="acts"><a class="b1" href="#project" data-like={p.id}>Request similar software</a><a class="b2" href={p.page}>Biotechnology software development</a></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="tint">
+    <div class="w">
+      <h2>More software we have built</h2>
+      <ul class="key">{used.map((s) => <li><b>{STATUS[s].label}.</b> {STATUS[s].means}</li>)}</ul>
+      {OTHERS.map((p) => (
+        <article class="prod" id={p.id}>
+          <div class="screen"><Shot src={p.shots[0].src} alt={p.shots[0].alt} sizes="(max-width:900px) 100vw, 660px" /></div>
+          <div>
+            <p class="kind">{STATUS[p.status].label}</p>
+            <h3>{p.name}</h3>
+            <p class="tag">{p.tagline}</p>
+            <dl>
+              <dt>Made for</dt><dd>{p.industry}</dd>
+              <dt>Problem</dt><dd>{p.problem}</dd>
+              <dt>Solution</dt><dd>{p.solution}</dd>
+              <dt>Features</dt><dd>{p.features.join(', ')}.</dd>
+              <dt>Technical</dt><dd>{p.technical.join('. ')}. Uses {p.tags.join(', ')}.</dd>
+            </dl>
+            <div class="acts">
+              {p.demo && <a class="b1" href={p.demo.href}>{p.demo.label}</a>}
+              <a class="b2" href="#project" data-like={p.id}>Request similar software</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  </div>
+
+  <section>
+    <div class="w">
+      <h2>Problems custom business software can solve</h2>
+      <p class="lede">Open the one that sounds like your week. We do not promise savings before we have seen how you work.</p>
+      <div class="fold">{problems.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div class="acts"><a class="b1" href="#project">Discuss your business challenge</a></div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="w">
+      <h2>Custom software development services</h2>
+      <div class="svc">{services.map(([h, l, s]) => <div><h3>{h}</h3><ul class="plain">{l.map((x) => <li>{x}</li>)}</ul><p class="seen">{s}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="w">
+      <h2>How a project runs, and where you decide</h2>
+      <p class="lede">Nine stages. You see working software early and approve each step before the next one starts.</p>
+      <ol class="stages">{stages.map(([h, a, b, c], i) => <li><details name="stage" open={i === 0}><summary>{h}</summary><div><p><b>What we do</b>{a}</p><p><b>What you receive</b>{b}</p><p><b>Your part</b>{c}</p></div></details></li>)}</ol>
+      <div class="acts"><a class="b1" href="#project">Request a software proposal</a></div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      <p class="eb dk">Questions</p>
-      <h2>Common questions</h2>
-      <div class="faq">{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <div class="w">
+      <h2>The technology behind our own products</h2>
+      <p class="lede">We list only what we have used in software you can see on this page. If your project needs something else, we say so before you commit.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Technology table"><table class="grid2"><thead><tr><th scope="col">Area</th><th scope="col">What we use</th><th scope="col">Where</th></tr></thead><tbody>{tech.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td data-l="Used in">{c}</td></tr>)}</tbody></table></div>
     </div>
   </section>
 
-  <section class="sdcta">
-    <div class="wrap">
-      <h2>What job eats up your week?</h2>
-      <p>Tell us about it. We will say honestly whether software would help, and what it would take to build.</p>
-      <div class="btns">
-        <a class="bt go" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a>
-        <a class="bt gh" href="/contact-us/">Contact us</a>
+  <section class="tint">
+    <div class="w">
+      <h2>Security and data privacy</h2>
+      <p class="lede">No software is perfectly secure, and we hold no compliance certifications. This is what we already do and what we can build for you.</p>
+      <div class="pair">
+        <div><h3>Working in our software now</h3><ul class="plain">{inPlace.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h3>Available in a custom build</h3><ul class="plain">{onRequest.map((x) => <li>{x}</li>)}</ul></div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Software development by industry</h2>
+      <p class="lede">These pages go into the detail of each field. We also build for government, manufacturing, construction, logistics, real estate, insurance, legal, retail and home service companies.</p>
+      <ul class="inds">{SOFTWARE.map((v) => <li><a href={`/${v.slug}/`}>{v.nav}</a></li>)}<li><a href="/software-development/ai-headquarters/">AI workforce management software</a></li></ul>
+    </div>
+  </section>
+
+  <section class="tint" id="project">
+    <div class="w">
+      <h2>Start your software project</h2>
+      <p class="lede">Answer what you can. It turns into a clear project summary for you and for us.</p>
+      <ProjectBuilder />
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <h2>Common questions</h2>
+      <div class="qs">{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="w">
+      <h2>Tell us which job eats up your week</h2>
+      <p class="lede">We will say honestly whether software would help, and what it would take to build.</p>
+      <div class="acts"><a class="b1" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a><a class="b2" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent('Hi NextWave, I would like to talk about a software project.')}`}>Text us</a><a class="b2" href={`mailto:${BIZ.EMAIL}`}>Email us</a></div>
+      <p class="fine" style="margin-top:1.6rem">{BIZ.EMAIL}. See our <a class="tl" href="/portfolio/">portfolio</a> and <a class="tl" href="/reviews/">Google reviews</a>, which are from website and marketing customers.</p>
     </div>
   </section>
 
 </div>
 </Base>
-
-<style>
-  .sd{--nv:#0b1f33;--nv2:#13304d;--tl:#0d7a72;--tl2:#0f8f86;--cy:#22d3ee;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
-  @media (prefers-color-scheme:dark){:global(:root:not([data-theme="light"])) .sd{--tl:#2bb3a3;--tl2:#35c7b6}}
-  :global(:root[data-theme="dark"]) .sd{--tl:#2bb3a3;--tl2:#35c7b6}
-  .sd section{padding:3.4rem 0}
-  .sd h2{font-size:clamp(1.65rem,3.4vw,2.4rem);letter-spacing:-.02em;margin:0}
-  .sd h3{font-size:1.05rem;margin:0 0 .45rem}
-  .sd p{margin:0}
-  .eb{font:700 .72rem/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--cy);margin:0 0 .85rem}
-  .eb.dk{color:var(--tl)}
-  .lead{max-width:62ch;color:var(--muted);margin-top:.9rem}
-  .sdband{background:var(--surface)}
-
-  /* hero */
-  .sdh{background:linear-gradient(135deg,var(--nv) 42%,var(--nv2));color:#fff;padding:3.6rem 0 0}
-  .sdh .sdin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:2.6rem;align-items:center}
-  .sdh h1{font-size:clamp(2rem,4.3vw,3.1rem);letter-spacing:-.025em;margin:0 0 1rem}
-  .sdh .sub{max-width:34rem;font-size:1.08rem;color:#c3d4e4}
-  .btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
-  .bt{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1.35rem;border-radius:8px;border:1px solid transparent;
-    font:700 .78rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-  .bt.go{background:var(--tl);color:#fff}
-  .bt.go:hover{background:var(--tl2)}
-  .bt.gh{border-color:rgba(255,255,255,.45);color:#fff}
-  .bt.gh:hover{border-color:#fff}
-  .bt.sm{min-height:40px;padding:.55rem 1rem;border-color:var(--line);color:var(--ink);align-self:flex-start;margin-top:auto}
-  .bt.sm:hover{border-color:var(--tl);color:var(--tl)}
-
-  /* app window frame */
-  .win{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
-    box-shadow:0 26px 60px rgba(3,12,22,.45);background:var(--nv2)}
-  .win .bar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
-  .win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
-  .win .bar em{font:500 .68rem/1 var(--mono);letter-spacing:.06em;color:#9db2c6;font-style:normal;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .win img{display:block;width:100%;height:auto}
-  .win.lite{border-color:var(--line);box-shadow:0 18px 44px rgba(11,31,51,.17);background:var(--navy)}
-
-  /* spec strip */
-  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;margin:2.6rem 0 -1.9rem;position:relative;z-index:2}
-  .specs div{background:var(--bg);padding:1.05rem 1.2rem}
-  .specs b{display:block;font:700 1.85rem/1.1 var(--mono);color:var(--tl)}
-  .specs span{display:block;font-size:.84rem;color:var(--muted);margin-top:.3rem}
-
-  /* module list */
-  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:1.8rem}
-  .mods>div{background:var(--bg);display:flex;gap:.9rem;padding:1.05rem 1.2rem}
-  .mods b{font:700 .78rem/1.6 var(--mono);color:var(--tl);flex:none}
-  .mods strong{display:block;font-size:.98rem}
-  .mods span{display:block;font-size:.86rem;color:var(--muted);margin-top:.2rem}
-
-  /* flow */
-  .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.4rem;align-items:center;margin-top:1.8rem}
-  .flow ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:1.25rem}
-  .flow li{counter-increment:s;padding-left:2.5rem;position:relative}
-  .flow li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.12rem;
-    font:700 .78rem/1 var(--mono);color:var(--tl);border-left:2px solid var(--tl);padding-left:.55rem}
-  .flow strong{display:block;font-size:1.02rem;margin-bottom:.25rem}
-  .flow span{color:var(--muted);font-size:.95rem}
-  .warn{border-left:3px solid var(--accent);background:var(--bg);color:var(--muted);padding:.8rem 1.1rem;
-    border-radius:0 8px 8px 0;font-size:.9rem;margin-top:2rem}
-
-  /* cards */
-  .sdcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.1rem;margin-top:1.8rem}
-  .sdcards.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-  .cd{border:1px solid var(--line);border-top:3px solid var(--tl);border-radius:10px;padding:1.2rem 1.3rem;
-    background:var(--bg);display:flex;flex-direction:column;gap:.5rem}
-  .cd p{color:var(--muted);font-size:.93rem}
-
-  .verts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;
-    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;margin:1.8rem 0 0}
-  .verts a{display:block;background:var(--bg);padding:1.05rem 1.2rem;text-decoration:none;height:100%}
-  .verts a:hover{background:var(--surface)}
-  .verts strong{display:block;font-size:1rem}
-  .verts span{display:block;font:500 .74rem/1.5 var(--mono);color:var(--muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:.06em}
-
-  /* faq */
-  .faq{margin-top:1.4rem;border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line);padding:.95rem 0}
-  .faq summary{font-weight:600;cursor:pointer;font-size:1rem}
-  .faq p{color:var(--muted);margin-top:.5rem;max-width:68ch;font-size:.95rem}
-
-  /* cta */
-  .sdcta{background:var(--nv);color:#fff;text-align:center}
-  .sdcta p{max-width:36rem;margin:.9rem auto 0;color:#c3d4e4}
-  .sdcta .btns{justify-content:center}
-
-  @media (max-width:860px){
-    .sdh{padding-top:2.4rem}
-    .sdh .sdin,.flow{grid-template-columns:minmax(0,1fr)}
-    .specs{grid-template-columns:repeat(2,1fr);margin-bottom:-1.4rem}
-    .sd section{padding:2.6rem 0}
-  }
-</style>

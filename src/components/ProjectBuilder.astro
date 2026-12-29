@@ -1,0 +1,142 @@
+---
+/* The software project builder. Collects requirements, writes a summary the visitor can check,
+   and sends it through the same /api/lead address as the other forms on the site. */
+import { BIZ } from '../config';
+import { PRODUCTS } from '../data/products';
+const industries = ['Biotechnology or pharmaceutical', 'Laboratory or research', 'Healthcare', 'Government', 'Manufacturing', 'Construction', 'Logistics or transportation', 'Real estate or property management', 'Insurance or legal', 'Professional services', 'Retail or e-commerce', 'Home services', 'Technology', 'Other'];
+const types = ['Business management system', 'Customer or employee portal', 'CRM', 'Dashboard or reporting', 'AI assistant or AI agents', 'Workflow automation', 'Data processing', 'Online product (SaaS)', 'Improve software we already have', 'Not sure yet'];
+const problems = ['Too much manual data entry', 'Repeated admin work', 'Systems that do not talk to each other', 'Everything lives in spreadsheets', 'Slow replies to customers', 'Reports take too long or do not match', 'Hard to see where work stands', 'Old software that needs replacing', 'Paper or PDF documents to process', 'AI tools with no oversight'];
+const features = ['User accounts and permissions', 'Dashboards', 'Approval steps', 'Email or text notifications', 'File import and export', 'Search', 'Scheduling', 'Customer records', 'PDF reports', 'Activity history'];
+const ai = ['No AI needed', 'Answers from our own documents', 'Drafts for a person to approve', 'AI agents that handle tasks', 'Pull details out of documents', 'A model that runs on our own computers', 'Not sure, please advise'];
+const security = ['Standard sign-in is enough', 'Different access for different roles', 'A record of who did what', 'Data must stay on our own systems', 'We have compliance rules to meet'];
+const steps = ['Your business', 'What it should do', 'Scope', 'Contact'];
+---
+<div class="pb" data-pb data-tel={BIZ.TEL} data-to={BIZ.EMAIL}>
+  <form novalidate>
+    <ol class="pbsteps" hidden>{steps.map((s, i) => <li aria-current={i === 0 ? 'step' : undefined}>{s}</li>)}</ol>
+
+    <fieldset data-step>
+      <legend>Your business</legend>
+      <div class="g2">
+        <label>Industry<select name="industry"><option value="">Choose one</option>{industries.map((x) => <option>{x}</option>)}</select></label>
+        <label>What do you want to build?<select name="type"><option value="">Choose one</option>{types.map((x) => <option>{x}</option>)}</select></label>
+      </div>
+      <label>Similar to one of our products? <span class="opt">Optional</span><select name="like"><option value="">None in particular</option>{PRODUCTS.map((p) => <option value={p.name} data-id={p.id}>{p.name}</option>)}</select></label>
+      <div role="group" aria-labelledby="pb-prob"><p class="q" id="pb-prob">What is going wrong today? <span class="opt">Pick any</span></p>
+        <div class="ck">{problems.map((x) => <label><input type="checkbox" name="problems" value={x} />{x}</label>)}</div></div>
+    </fieldset>
+
+    <fieldset data-step>
+      <legend>What it should do</legend>
+      <div role="group" aria-labelledby="pb-feat"><p class="q" id="pb-feat">Features you need <span class="opt">Pick any</span></p>
+        <div class="ck">{features.map((x) => <label><input type="checkbox" name="features" value={x} />{x}</label>)}</div></div>
+      <div role="group" aria-labelledby="pb-ai"><p class="q" id="pb-ai">AI <span class="opt">Pick any</span></p>
+        <div class="ck">{ai.map((x) => <label><input type="checkbox" name="ai" value={x} />{x}</label>)}</div></div>
+      <label>Software it has to work with <span class="opt">Optional</span><input name="integrations" maxlength="200" placeholder="For example QuickBooks, Excel, our own database" /></label>
+    </fieldset>
+
+    <fieldset data-step>
+      <legend>Scope</legend>
+      <div class="g2">
+        <label>How many people will use it?<select name="users"><option value="">Choose one</option><option>1 to 5</option><option>6 to 25</option><option>26 to 100</option><option>More than 100</option><option>Our customers or the public</option></select></label>
+        <label>Where should it run?<select name="platform"><option value="">Choose one</option><option>In a web browser</option><option>As a Windows desktop app</option><option>Both</option><option>Not sure yet</option></select></label>
+        <label>When do you need it?<select name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>No set date</option></select></label>
+        <label>Budget range<select name="budget"><option value="">Choose one</option><option>Not sure yet</option><option>Under $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>More than $50,000</option></select></label>
+      </div>
+      <div role="group" aria-labelledby="pb-sec"><p class="q" id="pb-sec">Security <span class="opt">Pick any</span></p>
+        <div class="ck">{security.map((x) => <label><input type="checkbox" name="security" value={x} />{x}</label>)}</div></div>
+      <label>Describe the project <span class="opt">Optional</span><textarea name="about" rows="4" maxlength="1500" placeholder="What happens today, and what should happen instead?"></textarea></label>
+      <p class="hint">Please leave out passwords, patient details and anything confidential.</p>
+    </fieldset>
+
+    <fieldset data-step>
+      <legend>Contact</legend>
+      <div class="g2">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>Company <span class="opt">Optional</span><input name="company" maxlength="80" autocomplete="organization" /></label>
+        <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
+        <label>City and state <span class="opt">Optional</span><input name="city" maxlength="60" autocomplete="address-level2" /></label>
+      </div>
+      <p class="hint">Give us an email or a phone number. We use these details only to answer you. Your answers are emailed to {BIZ.NAME}, and this website does not keep a copy.</p>
+      <input class="hp" name="nw_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" />
+    </fieldset>
+
+    <p class="err" role="alert" hidden></p>
+    <div class="nav">
+      <button type="button" class="b2" data-back hidden>Back</button>
+      <button type="button" class="b1" data-fwd hidden>Continue</button>
+      <button type="submit" class="b1" data-send>Send my project</button>
+    </div>
+  </form>
+
+  <aside aria-label="Your project summary">
+    <h3>Your project summary</h3>
+    <p class="hint" data-none>Your answers appear here as you go.</p>
+    <dl data-sum></dl>
+    <p class="hint">This is not a quote. We talk it through first, then send a price in writing.</p>
+  </aside>
+
+  <div class="sent" hidden tabindex="-1">
+    <h3 data-h></h3><p data-p></p>
+    <p class="acts"><a class="b1" data-mail hidden>Email my project</a> <button type="button" class="b2" data-copy>Copy my summary</button> <a class="b2" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pb]').forEach((root) => {
+    const form = root.querySelector('form')!, steps = [...form.querySelectorAll<HTMLElement>('[data-step]')], marks = [...form.querySelectorAll<HTMLElement>('.pbsteps li')];
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!, fwd = form.querySelector<HTMLButtonElement>('[data-fwd]')!, send = form.querySelector<HTMLButtonElement>('[data-send]')!;
+    const err = form.querySelector<HTMLElement>('.err')!, sum = root.querySelector<HTMLElement>('[data-sum]')!, sent = root.querySelector<HTMLElement>('.sent')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const LABELS: [string, string][] = [['industry', 'Industry'], ['type', 'Building'], ['like', 'Similar to'], ['problems', 'Problems'], ['features', 'Features'], ['ai', 'AI'], ['integrations', 'Works with'], ['users', 'Users'], ['platform', 'Runs'], ['timeline', 'Timing'], ['budget', 'Budget'], ['security', 'Security'], ['about', 'Description'], ['company', 'Company']];
+    let at = 0;
+    const answers = () => { const f = new FormData(form); return LABELS.map(([k, l]) => [l, f.getAll(k).map((v) => String(v).trim()).filter(Boolean).join(', ')]).filter(([, v]) => v) as [string, string][]; };
+    const text = () => answers().map(([l, v]) => `${l}: ${v}`).join('\n');
+    const show = (n: number, focus = true) => {
+      at = n;
+      steps.forEach((s, i) => { s.hidden = i !== n; });
+      marks.forEach((m, i) => { if (i === n) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current'); m.classList.toggle('done', i < n); });
+      back.hidden = n === 0; fwd.hidden = n === steps.length - 1; send.hidden = n !== steps.length - 1; err.hidden = true;
+      if (focus) { const l = steps[n].querySelector<HTMLElement>('legend')!; l.tabIndex = -1; l.focus({ preventScroll: true }); root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    };
+    const draw = () => {
+      const a = answers(); sum.textContent = '';
+      root.querySelector<HTMLElement>('[data-none]')!.hidden = a.length > 0;
+      for (const [l, v] of a) { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = l; d.textContent = v; sum.append(t, d); }
+    };
+    (form.querySelector('.pbsteps') as HTMLElement).hidden = false;
+    show(0, false);
+    form.addEventListener('input', draw); form.addEventListener('change', draw);
+    back.addEventListener('click', () => show(at - 1)); fwd.addEventListener('click', () => show(at + 1));
+
+    /* "Request similar software" links: ?product=id or data-like on a link picks that product */
+    const like = (id: string | null) => { const o = [...field('like').querySelectorAll('option')].find((x) => x.dataset.id === id); if (o) { field('like').value = o.value; draw(); } };
+    like(new URLSearchParams(location.search).get('product'));
+    document.querySelectorAll<HTMLElement>('[data-like]').forEach((a) => a.addEventListener('click', () => like(a.dataset.like!)));
+
+    const fail = (m: string, n?: string) => { err.textContent = m; err.hidden = false; form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); if (n) { field(n).setAttribute('aria-invalid', 'true'); field(n).focus(); } };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (at < steps.length - 1) return show(at + 1);
+      const v = (n: string) => field(n).value.trim(), email = v('email'), phone = v('phone');
+      if (!v('name')) return fail('Please add your name.', 'name');
+      if (!email && !phone) return fail('Please add an email or a phone number so we can answer.', 'email');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('That email address looks incomplete. Please check it.', 'email');
+      if (phone && phone.replace(/\D/g, '').length < 7) return fail('That phone number looks too short. Please check it.', 'phone');
+      err.hidden = true; send.disabled = true; send.textContent = 'Sending';
+      const msg = text();
+      const ok = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'project', name: v('name'), email, phone, city: v('city'), svc: v('type') || 'Software project', msg, nw_trap: v('nw_trap') }) }).then((r) => r.ok).catch(() => false);
+      send.disabled = false; send.textContent = 'Send my project';
+      if (ok) (window as any).gtag?.('event', 'generate_lead', { service: 'Software project' });
+      const mail = sent.querySelector<HTMLAnchorElement>('[data-mail]')!, all = `Name: ${v('name')}\nEmail: ${email}\nPhone: ${phone}\n\n${msg}`;
+      sent.querySelector('[data-h]')!.textContent = ok ? 'Project sent' : 'Your project did not send';
+      sent.querySelector('[data-p]')!.textContent = ok ? 'We have your summary and will get back to you to talk it through.' : 'Your answers are still here. Email them to us with the button below, or copy the summary and text it.';
+      mail.hidden = ok; mail.href = `mailto:${root.dataset.to}?subject=${encodeURIComponent('Software project from ' + v('name'))}&body=${encodeURIComponent(all)}`;
+      const copy = sent.querySelector<HTMLButtonElement>('[data-copy]')!;
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(all); copy.textContent = 'Copied'; } catch { copy.textContent = 'Could not copy'; } };
+      if (ok) form.hidden = true;
+      sent.hidden = false; sent.focus();
+    });
+  });
+</script>

@@ -119,7 +119,7 @@ const faq = {
             <li class="has">
               <a class:list={['l', { on: inServices }]} href="/services/" aria-current={is('/services') ? 'page' : undefined}>Services</a>
               <button class="sub" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Services menu"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
-              <div class="dd" id="dd-services"><div>{SERVICES.map((s) => <a href={`/services/${s.id}/`} aria-current={here(`/services/${s.id}/`)}>{s.n}</a>)}<a href="/software-development/" aria-current={here('/software-development/')}>Software development</a><a href="/biotechnology-software-development/" aria-current={here('/biotechnology-software-development/')}>Biotechnology software development</a><a href="/web-design/" aria-current={here('/web-design/')}>Web design by industry</a><a href="/ai-chatbot/" aria-current={here('/ai-chatbot/')}>Try our AI chatbot</a></div></div>
+              <div class="dd" id="dd-services"><div>{SERVICES.map((s) => <a href={`/services/${s.id}/`} aria-current={here(`/services/${s.id}/`)}>{s.n}</a>)}<a href="/software-development/" aria-current={here('/software-development/')}>Software development</a><a href="/software-development/ai-headquarters/" aria-current={here('/software-development/ai-headquarters/')}>NextWave AI Headquarters</a><a href="/biotechnology-software-development/" aria-current={here('/biotechnology-software-development/')}>Biotechnology software development</a><a href="/web-design/" aria-current={here('/web-design/')}>Web design by industry</a><a href="/ai-chatbot/" aria-current={here('/ai-chatbot/')}>Try our AI chatbot</a></div></div>
             </li>
             <li><a class="l" href="/pricing/" aria-current={is('/pricing') ? 'page' : undefined}>Pricing</a></li>
             <li><a class="l" href="/portfolio/" aria-current={is('/portfolio') ? 'page' : undefined}>Portfolio</a></li>
@@ -150,6 +150,7 @@ const faq = {
           <h2 class="fh">Software development</h2>
           <ul>
             <li><a href="/software-development/">Custom software development</a></li>
+            <li><a href="/software-development/ai-headquarters/">AI workforce management software</a></li>
             <li><a href="/biotechnology-software-development/">Biotechnology software development</a></li>
             <li><a href="/scientific-software-development/">Scientific software development</a></li>
             <li><a href="/laboratory-software-development/">Laboratory software development</a></li>

@@ -1,0 +1,56 @@
+---
+/* Follows one real row of BioBridge AI's synthetic sample file from import to report. The visitor makes the decision. */
+const steps = ['Import', 'Check', 'Decide', 'Compare', 'Report'];
+---
+<div class="flowx" data-flow data-at="0">
+  <ol class="rail" aria-label="Stages">
+    {steps.map((s, i) => <li><button type="button" data-go={i} aria-current={i === 0 ? 'step' : undefined}>{s}</button></li>)}
+  </ol>
+  <div class="fbody">
+    <table class="rec">
+      <caption>Row 3 of a synthetic sample file</caption>
+      <thead><tr><th scope="col">Field</th><th scope="col">As supplied</th><th scope="col">Used in analysis</th></tr></thead>
+      <tbody>
+        <tr data-fix><th scope="row">Compound</th><td>BB 101</td><td data-new="BB-101">Not decided</td></tr>
+        <tr data-fix><th scope="row">Exposure</th><td>1440 min</td><td data-new="24 h">Not decided</td></tr>
+        <tr><th scope="row">Model</th><td>Kidney-on-a-Chip</td><td data-new="Kidney-on-a-Chip">Kidney-on-a-Chip</td></tr>
+        <tr><th scope="row">Concentration</th><td>1 uM</td><td data-new="1 µM">1 µM</td></tr>
+      </tbody>
+    </table>
+    <div class="say" aria-live="polite">
+      <p data-say></p>
+      <button type="button" class="b1" data-next>Next: check it</button>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((f) => {
+    const say = f.querySelector('[data-say]')!, next = f.querySelector<HTMLButtonElement>('[data-next]')!, go = [...f.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const cells = [...f.querySelectorAll<HTMLElement>('[data-fix] td:last-child')];
+    let at = 0, ok = false;
+    const text = [
+      ['The file is read exactly as it came. The original is never changed.', 'Next: check it'],
+      ['Two things do not match the rest of the file. The compound name has a space where the others have a hyphen, and the time is in minutes while the others use hours.', 'Next: decide'],
+      ['Nothing changes until a researcher says so. Approve both corrections?', 'Approve both'],
+      ['The row now matches others measured the same way, so it can be compared with a prediction. Rows that do not match are left out, and the reason is recorded.', 'Next: report'],
+      ['The report lists both corrections and the original values, so anyone can trace this row back to the file it came from.', 'Start again'],
+    ];
+    const draw = () => {
+      f.dataset.at = String(at);
+      f.classList.toggle('ok', ok);
+      cells.forEach((c) => { c.textContent = ok ? c.dataset.new! : 'Not decided'; });
+      go.forEach((b, i) => { if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.disabled = i > 2 && !ok; });
+      const done = at === 2 && ok;
+      say.textContent = done ? 'Approved. Both decisions are written to the log and can be undone.' : text[at][0];
+      next.textContent = done ? 'Next: compare' : text[at][1];
+    };
+    next.addEventListener('click', () => {
+      if (at === 2 && !ok) ok = true;
+      else if (at === 4) { at = 0; ok = false; }
+      else at++;
+      draw();
+    });
+    go.forEach((b, i) => b.addEventListener('click', () => { at = i; if (i < 2) ok = false; draw(); }));
+    draw();
+  });
+</script>

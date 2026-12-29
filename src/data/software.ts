@@ -171,7 +171,7 @@ export const SOFTWARE: SwPage[] = [
     ['Can it run without sending data outside?', 'Yes, with a local model on hardware you control. It is usually a smaller model, so we test whether it is good enough for your task before committing to it.'],
     ['What does it cost to run?', 'It depends on whether we use a hosted or a local model, and how much it is used. We set out the running cost before building, not after.'],
   ],
-  links: [['Try our AI chatbot', '/ai-chatbot/'], ['Biotechnology software development', '/biotechnology-software-development/'], ['Scientific software development', '/scientific-software-development/'], ['Custom software development', '/software-development/']],
+  links: [['NextWave AI Headquarters', '/software-development/ai-headquarters/'], ['Try our AI chatbot', '/ai-chatbot/'], ['Biotechnology software development', '/biotechnology-software-development/'], ['Scientific software development', '/scientific-software-development/'], ['Custom software development', '/software-development/']],
 },
 ];
 export const BYSLUG = Object.fromEntries(SOFTWARE.map(s => [s.slug, s]));

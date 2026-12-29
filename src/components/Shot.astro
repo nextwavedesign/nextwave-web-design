@@ -1,0 +1,12 @@
+---
+/* A product screenshot in the right size and format. src is the name without a size, or a full image path. */
+interface Props { src: string; alt: string; sizes?: string; eager?: boolean; max?: 1080 | 1600 }
+const { src, alt, sizes = '100vw', eager = false, max = 1080 } = Astro.props;
+const one = /\.\w+$/.test(src);
+const set = [640, 1080, 1600].filter((n) => n <= max).map((n) => `${src}-${n}.avif ${n}w`).join(', ');
+---
+{one ? <img src={src} alt={alt} width="1200" height="765" loading="lazy" decoding="async" /> : (
+<picture>
+  <source type="image/avif" srcset={set} sizes={sizes} />
+  <img src={`${src}-1080.webp`} alt={alt} width="1440" height="900" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+</picture>)}
