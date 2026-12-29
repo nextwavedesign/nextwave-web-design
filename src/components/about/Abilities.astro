@@ -1,0 +1,61 @@
+---
+/* Five things we build. On a wide screen the names work as tabs and the section changes color; on a phone they open one at a time. Without JavaScript everything is shown. */
+import Shot from '../Shot.astro';
+import { ABILITIES } from '../../data/about';
+const S = '/images/portfolio/shots/', W = '/images/software/', sizes = '(max-width:1000px) 92vw, 640px';
+---
+<section class="can" data-can data-at="web" aria-labelledby="can-h">
+  <div class="w can-w">
+    <div class="can-l">
+      <h2 id="can-h">What we build</h2>
+      <div class="can-n" role="tablist" aria-label="What we build" aria-orientation="vertical" hidden>
+        {ABILITIES.map((a, i) => <button type="button" role="tab" id={`ct-${a.id}`} aria-controls={`cp-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a.h}</button>)}
+      </div>
+    </div>
+    <div class="can-r">
+      {ABILITIES.map((a) => (
+        <div class={`cp c-${a.id}`} id={`cp-${a.id}`}>
+          <h3><button type="button" class="fold" disabled>{a.h}</button></h3>
+          <div class="cp-b" id={`cb-${a.id}`}>
+          <div class="cp-v">
+            {a.id === 'web' && <><img class="d" src={`${S}ostermere-d-sm.webp`} srcset={`${S}ostermere-d-sm.webp 640w, ${S}ostermere-d.webp 1280w`} sizes={sizes} width="1280" height="613" loading="lazy" decoding="async" alt="Ostermere Floors, a flooring website design with a room visualizer" /><img class="m" src={`${S}boba-m.webp`} width="330" height="742" loading="lazy" decoding="async" alt="Blorp Boba, a drink shop website design, on a phone" /></>}
+            {a.id === 'soft' && <Shot src={`${W}bb-model`} alt="BioBridge AI comparing predicted and measured results" sizes={sizes} />}
+            {a.id === 'ai' && <Shot src={`${W}hq-agents`} alt="AI agents in NextWave AI Headquarters, each with its current task" sizes={sizes} />}
+            {a.id === 'auto' && <Shot src={`${W}hq-review`} alt="A finished draft waiting for a person to approve it or send it back" sizes={sizes} />}
+            {a.id === 'seo' && <img class="d" src={`${S}rogue-s.webp`} width="775" height="370" loading="lazy" decoding="async" alt="Rogue Junk Removal service pages, one for each kind of job" />}
+          </div>
+          <p class="cp-p">{a.p}</p>
+          <ul>{a.items.map((x) => <li>{typeof x === 'string' ? x : <a href={x[1]}>{x[0]}</a>}</li>)}</ul>
+          <p class="acts"><a class="b1" href={a.cta[1]}>{a.cta[0]}</a></p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const can = document.querySelector<HTMLElement>('[data-can]')!, list = can.querySelector<HTMLElement>('[role=tablist]')!, tabs = [...list.querySelectorAll<HTMLButtonElement>('button')], panels = [...can.querySelectorAll<HTMLElement>('.cp')];
+  const wide = matchMedia('(min-width:1000px)');
+  let at = 0;
+  const pick = (n: number, focus = false) => {
+    at = n; const on = wide.matches;
+    can.dataset.at = panels[n].id.slice(3);
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+    panels.forEach((p, i) => { p.hidden = on && i !== n; if (on) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); } else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); } });
+    if (focus) tabs[n].focus();
+  };
+  // phones: each name opens and closes its own part
+  const folds = panels.map((p) => p.querySelector<HTMLButtonElement>('.fold')!), body = panels.map((p) => p.querySelector<HTMLElement>('.cp-b')!);
+  const open = folds.map((_, i) => i === 0);
+  const fold = () => folds.forEach((f, i) => { const w = wide.matches; f.disabled = w; body[i].hidden = !w && !open[i]; if (w) { f.removeAttribute('aria-expanded'); f.removeAttribute('aria-controls'); } else { f.setAttribute('aria-expanded', String(open[i])); f.setAttribute('aria-controls', body[i].id); } });
+  folds.forEach((f, i) => f.addEventListener('click', () => { open[i] = !open[i]; fold(); }));
+  const setup = () => { list.hidden = !wide.matches; can.classList.toggle('tabbed', wide.matches); can.classList.toggle('folds', !wide.matches); pick(at); fold(); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => {
+      const to = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : NaN;
+      if (!Number.isNaN(to)) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); }
+    });
+  });
+  setup(); wide.addEventListener('change', setup);
+</script>

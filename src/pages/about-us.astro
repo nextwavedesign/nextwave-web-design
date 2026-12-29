@@ -1,58 +1,243 @@
 ---
+/* About page. Its job is trust: who owns NextWave, what we have built and how to check it. The homepage keeps "Sacramento web design" as its
+   main keyword; this page links to it and to each service page, so they do not compete in Google. Words are in data/about.ts. */
+import '../styles/software.css';
+import '../styles/home.css';
+import '../styles/about.css';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Photo from '../components/Photo.astro';
-import Cta from '../components/Cta.astro';
-import { BIZ, CITYST, PACKAGES } from '../config';
-const facts: [string, string][] = [
-  ['Business', BIZ.NAME],
-  ['Based in', `${BIZ.CITY}, California`],
-  ['You talk to', `${BIZ.OWNER}, by phone or text`],
-  ['What we do', 'Website design and hosting, local SEO, AI chatbots and Google review replies'],
-  ['Who for', 'Small and local businesses'],
-  ['Where', 'Sacramento area and all 50 states'],
-  ['Prices', `From ${PACKAGES[0].setup} setup plus ${PACKAGES[0].price} a month`],
-  ['Hours', BIZ.HOURS_SHORT],
+import Shot from '../components/Shot.astro';
+import AreaMap from '../components/home/AreaMap.astro';
+import Ring from '../components/about/Ring.astro';
+import Abilities from '../components/about/Abilities.astro';
+import HqTour from '../components/about/HqTour.astro';
+import Steps from '../components/about/Steps.astro';
+import { BIZ, CITYST, PACKAGES, REVIEWS } from '../config';
+import { AUTHORS } from '../data/blog';
+import { getPosts } from '../data/posts';
+import { PROJECTS, TYPE_LABEL } from '../data/portfolio';
+import { byId, STATUS } from '../data/products';
+import { ROGUE, LESSONS, MISSION, VISION, VALUES, WHY, NEARBY, ABOUT_FAQ, ABOUT_QUOTES } from '../data/about';
+
+const tel = `tel:${BIZ.TEL}`, sms = `sms:${BIZ.TEL}?&body=${encodeURIComponent('Hi Mike, I was reading about NextWave and have a question.')}`;
+const hq = byId('ai-headquarters'), bb = byId('biobridge-ai'), leads = byId('nextwave-leads'), chat = byId('ai-chatbot');
+const site = (id: string) => PROJECTS.find((p) => p.id === id)!;
+const S = '/images/portfolio/shots/', A = '/images/about/';
+const mike = AUTHORS.find((a) => a.id === 'mike')!;
+const hasBlog = (await getPosts()).some((p) => p.data.author === 'mike');
+const quotes = ABOUT_QUOTES.filter(([n, q]) => REVIEWS.some(([a, t]) => a === n && t.includes(q)));
+
+/* The showcase. Every item says what it is: ours, a demonstration, or a client's. */
+const big = ['nexobio', 'aurelle'].map(site);
+const card = (id: string) => { const p = site(id); return { n: p.name, k: TYPE_LABEL[p.type], d: p.short, u: p.url, img: `${S}${id}-d-sm.webp` }; };
+const groups: [string, string, { n: string; k: string; d: string; u: string; img: string }[]][] = [
+  ['Our own products', 'Built by us and online now.', [
+    { n: leads.name, k: STATUS[leads.status].label, d: leads.tagline + '.', u: leads.demo!.href, img: `${S}leads-d-sm.webp` },
+    { n: chat.name, k: STATUS[chat.status].label, d: chat.tagline + '.', u: chat.demo!.href, img: `${S}chatbot-d-sm.webp` }]],
+  ['Industry demonstrations', 'The websites work. The companies are made up.', [card('smash'), card('arcelle')]],
+  ['Real businesses', 'A client’s website and our own.', [card('gianna'), card('rogue')]],
 ];
+const ext = (u: string) => (u.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+
+const url = `${BIZ.URL}/about-us/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${BIZ.URL}/blog/about/mike/#person`, name: BIZ.OWNER, jobTitle: 'Owner', description: mike.bio, image: `${BIZ.URL}/images/mike-nextwave.webp`, url: hasBlog ? `${BIZ.URL}/blog/about/mike/` : url, worksFor: { '@id': `${BIZ.URL}/#business` }, knowsAbout: mike.knows },
+    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [['Home', `${BIZ.URL}/`], ['About us', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
 ---
-<Base title="About Our Sacramento Web Design Company" description={`${BIZ.NAME} is a locally owned Sacramento web design and local SEO company serving Roseville, Elk Grove, Folsom, Rancho Cordova and nearby cities.`}>
-  <PageHead eyebrow="About us" title="A Sacramento web design company that shows up" text="Locally owned and focused on detail." crumbs={[['About Us', '/about-us/']]} />
+<Base title="About NextWave | Sacramento Web Design, Software & AI" description="Meet NextWave Web Design, a locally owned Sacramento company specializing in custom websites, software development, AI agents and business automation." pageType="AboutPage" extraSchema={schema} ogImage="/images/share-about.jpg">
+<div class="hm ab">
+
+  <section class="ah">
+    <div class="w ah-g">
+      <div class="ah-t">
+        <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About us</li></ol></nav>
+        <h1>Sacramento web design, custom software and AI development company</h1>
+        <p class="ah-k">Built by business owners. Powered by innovation.</p>
+        <p class="ah-p">NextWave Web Design is a locally owned Sacramento technology company. We build professional websites, custom software, artificial intelligence and business automation that solve real business problems.</p>
+        <p class="acts"><a class="b1" href="/contact-us/" data-ev="consultation_request" data-label="About hero">Get a free consultation</a><a class="b2" href="/portfolio/">Explore our work</a></p>
+        <div class="ah-c"><a class="num" href={tel}>{BIZ.PHONE}</a><span><a class="pill" href={tel}>Call</a><a class="pill" href={sms}>Text</a></span></div>
+      </div>
+      <Ring />
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="w">
+      <div class="st-t">
+      <h2>We own a business, so we know what yours is up against</h2>
+      <p class="st-l">NextWave Web Design is a small, locally owned company in Sacramento. {BIZ.OWNER} owns it. He also owns Rogue Junk Removal, a hauling company that needs the phone to ring like any other local business.</p>
+      </div>
+      <div class="st-g">
+        <div><h3>Why NextWave exists</h3><p>Running a local company makes you careful with money. Before you pay for a website or a piece of software, you want to know what it costs, what it does and who answers when something breaks. NextWave is here to give other owners straight answers to those three questions.</p></div>
+        <div><h3>From websites to software and AI</h3><p>Websites came first, because that is where customers look. Then came the work around the website: answering the same questions at night, replying to reviews, keeping track of leads. We started building software to help run our own two businesses. Custom software and AI are now a full part of what we do.</p></div>
+        <div><h3>Technology that earns its cost</h3><p>If a four-page website will do the job, that is what we quote. If your spreadsheet still works, keep it. Good technology should be within reach of a small shop, so our websites start at {PACKAGES[0].setup} to set up and the price is in writing before we begin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fo" id="mike">
+    <div class="w fo-g">
+      <picture class="fo-p">
+        <source type="image/avif" srcset={`${A}mike-628.avif`} />
+        <img src="/images/mike-nextwave.webp" alt="Mike, owner of NextWave Web Design in Sacramento, with the NextWave robot" width="628" height="785" loading="lazy" decoding="async" />
+      </picture>
+      <div class="fo-t">
+        <h2>Meet Mike, the owner you will actually talk to</h2>
+        <p class="lede">No sales representative, no support department, no ticket number. You explain the job to the person who owns the company, and he is the one who answers for it.</p>
+        <dl>
+          <div><dt>Business owner</dt><dd>Owns two Sacramento companies, NextWave Web Design and Rogue Junk Removal.</dd></div>
+          <div><dt>Builder</dt><dd>Works on websites, custom software, AI agents and business automation.</dd></div>
+          <div><dt>Has to win customers too</dt><dd>Local search, reviews and the phone bring work to his own hauling company, so he knows what a missed call costs.</dd></div>
+        </dl>
+        <p class="acts"><a class="b1" href={tel}>Call Mike</a><a class="b2" href={sms}>Text Mike</a>{hasBlog && <a class="tl" href="/blog/about/mike/">Read his articles</a>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rg" id="rogue-junk-removal">
+    <div class="w">
+      <div class="rg-h">
+        <h2>Rogue Junk Removal is where our advice gets tested</h2>
+        <div>
+          <p>Rogue is our own hauling company. If its website is slow, its Google listing is wrong or a text goes unanswered, we are the ones who lose the job.</p>
+          <p>Its website has {ROGUE.servicePages} service pages and {ROGUE.areaPages} area pages, and the company holds a <a href={ROGUE.google} target="_blank" rel="noopener">5.0 rating from {ROGUE.reviews} Google reviews</a>. Those are hauling customers, not web design clients. We counted on {ROGUE.checked}.</p>
+        </div>
+      </div>
+      <div class="rg-v">
+        <a class="rg-d" href={ROGUE.url} target="_blank" rel="noopener" data-ev="view_demo" data-label="Rogue Junk Removal">
+          <picture><source type="image/avif" srcset={`${A}rogue-640.avif 640w, ${A}rogue-1280.avif 1280w`} sizes="(max-width:760px) 94vw, 1080px" /><img src={`${A}rogue-1280.webp`} width="1280" height="580" loading="lazy" decoding="async" alt="The Rogue Junk Removal website: Sacramento junk removal, with call, text and estimate buttons beside a before-and-after photo" /></picture>
+        </a>
+        <img class="rg-m" src={`${S}rogue-m.webp`} width="330" height="742" loading="lazy" decoding="async" alt="The Rogue Junk Removal website on a phone, with Call and Text us buttons fixed at the bottom" />
+      </div>
+      <h3 class="rg-s">What owning it has taught us</h3>
+      <dl class="rg-l">{LESSONS.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <p class="acts"><a class="b1" href="/portfolio/rogue-junk-removal/">Read the case study</a><a class="b2" href={ROGUE.url} target="_blank" rel="noopener">Visit roguejunkremoval.com</a></p>
+    </div>
+  </section>
+
+  <Abilities />
+
+  <section class="hq" id="ai-headquarters">
+    <div class="w">
+      <div class="hq-h">
+        <h2>Look around NextWave AI Headquarters</h2>
+        <div><p class="lede">{hq.solution}</p><p class="acts"><a class="b1" href={hq.page}>Explore AI Headquarters</a><a class="b2" href={`/software-development/?product=${hq.id}#project`} data-ev="demo_request" data-label={hq.name}>Request a demo</a></p></div>
+      </div>
+      <HqTour />
+      <p class="hq-f">Real screens from our own Windows app, filled with sample data. We show it by appointment, and it is not a public download. Agents prepare drafts for you to approve. They cannot send, publish or buy anything.</p>
+    </div>
+  </section>
+
+  <section class="sh" id="work">
+    <div class="w">
+      <div class="hd"><h2>Software and websites you can open</h2><p>Each one says what it is, so you can tell a real business from a demonstration.</p></div>
+      <div class="sh-a">
+        <a class="sh-v" href={bb.demo!.href} tabindex="-1" aria-hidden="true"><Shot src={bb.shots[0].src} alt="" sizes="(max-width:900px) 94vw, 780px" /></a>
+        <div>
+          <p class="kd">Software demonstration</p>
+          <h3>{bb.name}</h3>
+          <p>{bb.solution}</p>
+          <p class="sm">An early build with synthetic data, not validated for regulated or clinical work.</p>
+          <p class="acts"><a class="b1" href={bb.demo!.href} data-ev="view_demo" data-label={bb.name}>{bb.demo!.label}</a><a class="tl" href={bb.page}>Biotechnology software</a></p>
+        </div>
+      </div>
+      <div class="sh-b">
+        {big.map((p) => (
+          <a href={p.url} {...ext(p.url)} data-ev="view_demo" data-label={p.name}>
+            <img src={`${S}${p.id}-d-sm.webp`} srcset={`${S}${p.id}-d-sm.webp 640w, ${S}${p.id}-d.webp 1280w`} sizes="(max-width:760px) 94vw, 640px" width="1280" height="613" loading="lazy" decoding="async" alt={`${p.name} website`} />
+            <span class="kd">Interactive 3D, {TYPE_LABEL[p.type].toLowerCase()}</span><h3>{p.name}</h3><p>{p.short}</p>
+          </a>
+        ))}
+      </div>
+      <div class="sh-c">
+        {groups.map(([h, note, list]) => (
+          <div><h3>{h}</h3><p>{note}</p>
+            <ul>{list.map((x) => <li><a href={x.u} {...ext(x.u)} data-ev="view_demo" data-label={x.n}><img src={x.img} width="640" height="307" loading="lazy" decoding="async" alt="" /><span><b>{x.n}</b><small>{x.k}. {x.d}</small></span></a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="acts"><a class="b1" href="/portfolio/">Explore our portfolio</a><a class="b2" href="/software-development/#project" data-ev="demo_request" data-label="About software project">Discuss your software project</a></p>
+    </div>
+  </section>
+
+  <section class="mv">
+    <div class="w">
+      <div class="mv-a"><h2>Our mission</h2><p>{MISSION}</p></div>
+      <div class="mv-a"><h2>Our vision</h2><p>{VISION}</p></div>
+      <h2 class="mv-h">What we hold ourselves to</h2>
+      <dl>{VALUES.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wy">
+    <div class="w">
+      <div class="hd"><h2>Why choose NextWave</h2><p>Twelve things worth checking with any web or software company, and what you get from us.</p></div>
+      <dl>{WHY.map(([t, d, l]) => <div><dt>{t}</dt><dd>{d}{l && <> <a href={l[1]}>{l[0]}</a></>}</dd></div>)}</dl>
+      <p class="acts"><a class="b1" href="/get-free-estimate/" data-ev="estimate_request" data-label="About why">Get a free estimate</a></p>
+    </div>
+  </section>
+
+  <section class="tone pr7">
+    <div class="w">
+      <h2>From first call to long-term support</h2>
+      <Steps />
+    </div>
+  </section>
+
+  <section class="loc">
+    <div class="w">
+      <AreaMap only={NEARBY}>
+        <h2>A Sacramento technology company, serving businesses nationwide</h2>
+        <p class="loc-p">Sacramento comes first. For local companies we do <a href="/">Sacramento web design</a>, website development and <a href="/services/local-seo/">local SEO</a>. For teams that have outgrown their spreadsheets, we do <a href="/software-development/">custom software development</a>, <a href="/ai-software-development/">AI agent development</a> and <a href="/services/ai-business-automation/">business automation</a>.</p>
+      </AreaMap>
+    </div>
+  </section>
+
+  <section class="rev">
+    <div class="w">
+      <div class="rev-h">
+        <h2>Check us before you call</h2>
+        <p><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> <b>5.0</b> from {BIZ.GOOGLE_REVIEW_COUNT} Google reviews of NextWave Web Design. We do not write or buy reviews.</p>
+        <p class="acts"><a class="b2" href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">See us on Google</a><a class="tl" href="/reviews/">Read the reviews</a></p>
+      </div>
+      <div class="rev-q">{quotes.map(([n, q]) => <figure><blockquote><p>“{q}”</p></blockquote><figcaption>{n}, on Google</figcaption></figure>)}</div>
+    </div>
+  </section>
+
   <section>
-    <div class="wrap two">
+    <div class="w faq">
       <div>
-        <h2>Owner-led. Detail-driven.</h2>
-        <p>{BIZ.ABOUT}</p>
-        <p>When you call or text NextWave, you talk to Mike. Reach him at <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>.</p>
+        <h2>Questions about NextWave</h2>
+        <div>{ABOUT_FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <p class="acts"><a class="b2" href="/faqs/">More questions and answers</a></p>
       </div>
-      <div class="mike"><Photo k="m" /></div>
+      <aside class="gl" aria-labelledby="gl-h">
+        <h2 class="sm" id="gl-h">NextWave at a glance</h2>
+        <dl>
+          <div><dt>Company</dt><dd>{BIZ.NAME}</dd></div>
+          <div><dt>Owner</dt><dd>{BIZ.OWNER}</dd></div>
+          <div><dt>Based in</dt><dd>{CITYST}</dd></div>
+          <div><dt>Works with</dt><dd>Sacramento area and all 50 states</dd></div>
+          <div><dt>Hours</dt><dd>{BIZ.HOURS_SHORT}</dd></div>
+          <div><dt>Phone and text</dt><dd><a href={tel}>{BIZ.PHONE}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></dd></div>
+          <div><dt>Websites from</dt><dd>{PACKAGES[0].setup} setup, then {PACKAGES[0].price} a month. <a href="/pricing/">See prices</a></dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>NextWave at a glance</h2>
-      <dl class="fx">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+  <section class="end">
+    <div class="w">
+      <h2>Call or text Mike</h2>
+      <p class="big"><a href={tel}>{BIZ.PHONE}</a></p>
+      <p class="acts"><a class="b1" href="/get-free-estimate/" data-ev="estimate_request" data-label="About end">Get a free estimate</a><a class="b2" href={sms}>Text Mike</a><a class="b2" href="/contact-us/" data-ev="consultation_request" data-label="About end">Schedule a consultation</a></p>
+      <p class="em"><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a>. Based in Sacramento, California, working with businesses nationwide.</p>
     </div>
   </section>
-  <section>
-    <div class="wrap two">
-      <div>
-        <h2>We run a local business too</h2>
-        <p>We also own Rogue Junk Removal, a hauling company in the Sacramento area. We built its website, with 17 service pages and 26 area pages, and we rely on it for our own customers. <a href="/portfolio/rogue-junk-removal/">See how we built it</a>.</p>
-      </div>
-      <div>
-        <h2>What we will not do</h2>
-        <p>We do not promise rankings, sell backlinks, or write or buy reviews. You get the price in writing before work starts, and your domain is registered in your own name.</p>
-      </div>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>Explore more</h2>
-      <ul class="chips">
-        <li><a href="/faqs/">FAQs</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/services/">Services</a></li>
-      </ul>
-    </div>
-  </section>
-  <Cta />
+
+</div>
 </Base>
-<style>.fx { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem 2rem; margin: 1rem 0 0; } .fx dt { color: var(--muted); font-size: .95rem; } .fx dd { margin: 0; font-weight: 700; font-size: 1.1rem; } .mike { max-width: 380px; margin: 0 auto; } .mike :global(.pic) { aspect-ratio: 4 / 5; }</style>

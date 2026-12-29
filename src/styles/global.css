@@ -262,7 +262,7 @@ html{scroll-padding-top:5.5rem}
 #hdr .sub{display:grid;place-items:center;width:52px;height:52px;margin-right:-1rem;padding:0}
 #hdr .open>.sub{color:var(--cy)}#hdr .open>.sub svg{transform:rotate(180deg)}
 #hdr .dd{flex-basis:100%;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s,visibility 0s .26s}
-#hdr .open>.dd{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+#hdr nav.open .open>.dd{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
 #hdr .dd>div{min-height:0;overflow:hidden}
 #hdr .dd a{padding:.7rem 1rem;border-radius:8px;color:#d5e8f2}#hdr .dd a:last-child{margin-bottom:.8rem}
 }

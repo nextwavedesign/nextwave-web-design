@@ -1,7 +1,10 @@
 ---
-/* Every city page, with a map drawn from real coordinates. The list holds the links; the map follows it. */
+/* Every city page, with a map drawn from real coordinates. The list holds the links; the map follows it.
+   `only` shortens the list of links (the map keeps every city). Leave it out to list them all. */
 import { slug } from '../../config';
 import { PLACES, RIVERS } from '../../data/home';
+const { only } = Astro.props as { only?: string[] };
+const listed = only ? PLACES.filter(([n]) => only.includes(n)) : PLACES;
 const W = 640, k = 610, L = -121.83, T = 38.94, sq = 1.28;
 const X = (lon: number) => +((lon - L) * k).toFixed(1), Y = (lat: number) => +((T - lat) * k * sq).toFixed(1);
 const H = Y(38.22);
@@ -17,7 +20,7 @@ const pos = { r: [11, 5, 'start'], l: [-11, 5, 'end'], b: [0, 23, 'middle'], t: 
   </svg>
   <div>
     <slot />
-    <ul class="cities">{PLACES.map(([n]) => <li><a href={`/service-areas/${slug(n)}/`} data-c={slug(n)}>{n}</a></li>)}</ul>
+    <ul class="cities">{listed.map(([n]) => <li><a href={`/service-areas/${slug(n)}/`} data-c={slug(n)}>{n}</a></li>)}</ul>
     <p>Not near Sacramento? We work with businesses <a class="tl" href="/service-areas/nationwide/">nationwide in all 50 states</a> by phone, video, text and email. See all <a class="tl" href="/service-areas/">Sacramento, Roseville, Elk Grove, Folsom and nearby cities</a>.</p>
   </div>
 </div>

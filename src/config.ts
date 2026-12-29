@@ -50,7 +50,7 @@ export const UPDATED: Record<string, string> = {
   '/': '2026-12-28',
   '/reviews/': '2026-12-28',
   '/privacy/': '2026-12-28',
-  '/about-us/': '2026-12-26',
+  '/about-us/': '2026-12-28',
   '/ai-chatbot/': '2026-12-26',
   '/contact-us/': '2026-12-26',
   '/faqs/': '2026-12-26',

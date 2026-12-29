@@ -1,0 +1,27 @@
+---
+/* Seven steps along the NextWave wave. Choosing one moves the line to it. On phones, and without JavaScript, every step is written out in order. */
+import { STEPS } from '../../data/about';
+const N = STEPS.length, W = 1400, H = 150;
+const y = (x: number) => H / 2 - 44 * Math.sin((x / W) * Math.PI * 2.6 + 0.4);
+const line = Array.from({ length: 71 }, (_, i) => i * 20).map((x, i) => `${i ? 'L' : 'M'}${x} ${y(x).toFixed(1)}`).join('');
+const stop = (i: number) => ((i + 0.5) / N) * W;
+---
+<div class="stp" data-stp style="--k:0">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="base" d={line} vector-effect="non-scaling-stroke" /><path class="go" d={line} vector-effect="non-scaling-stroke" /></svg>
+  <ol>
+    {STEPS.map(([h, p, got], i) => (
+      <li class:list={[{ on: i === 0 }]} style={`--y:${((y(stop(i)) / H) * 100).toFixed(1)}%`}>
+        <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`st-${i}`}><i aria-hidden="true">{i + 1}</i>{h}</button></h3>
+        <div id={`st-${i}`}><p>{p}</p><p class="got"><b>You end up with:</b> {got}.</p></div>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  const s = document.querySelector<HTMLElement>('[data-stp]')!, li = [...s.querySelectorAll<HTMLElement>('li')], b = li.map((x) => x.querySelector('button')!);
+  s.classList.add('live');
+  b.forEach((x, n) => x.addEventListener('click', () => {
+    s.style.setProperty('--k', String(n));
+    li.forEach((l, i) => { l.classList.toggle('on', i === n); l.classList.toggle('past', i < n); b[i].setAttribute('aria-expanded', String(i === n)); });
+  }));
+</script>

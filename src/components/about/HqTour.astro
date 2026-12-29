@@ -1,0 +1,36 @@
+---
+/* A camera that moves around real AI Headquarters screenshots. The stops are listed in data/about.ts.
+   Without JavaScript the office picture and all nine descriptions are shown. */
+import Shot from '../Shot.astro';
+import { HQ_VIEWS } from '../../data/about';
+const shots = [...new Set(HQ_VIEWS.map((v) => v.img))];
+const ALT: Record<string, string> = {
+  'hq-office': 'The 3D office in NextWave AI Headquarters: ten named AI agents at their desks, department signs and a live status bar',
+  'hq-production': 'An eleven-step website project with four steps approved and one waiting for review',
+  'hq-review': 'A finished draft with Approve and Send back buttons and a box for notes',
+  'hq-agents': 'AI agents with their current tasks, totals for two businesses and an emergency stop button',
+  'hq-analytics': 'Bar charts of approved tasks by department and open tasks by agent',
+};
+// keeps the point in the middle of the frame without showing past the edge of the picture
+const move = (v: (typeof HQ_VIEWS)[number]) => { const f = (p: number) => Math.min(0, Math.max(100 - 100 * v.z, 50 - p * v.z)).toFixed(1); return `translate(${f(v.x)}%,${f(v.y)}%) scale(${v.z})`; };
+---
+<div class="hqt" data-hqt>
+  <div class="cam">
+    {shots.map((s, i) => <div class:list={['len', { on: i === 0 }]} data-img={s} hidden={i > 0}><Shot src={`/images/software/${s}`} alt={ALT[s]} max={1600} sizes="(max-width:1000px) 150vw, 1600px" /></div>)}
+  </div>
+  <ol class="hql">
+    {HQ_VIEWS.map((v, i) => <li class:list={[{ on: i === 0 }]}><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`hq-${i}`} data-img={v.img} data-m={move(v)}>{v.t}</button><p id={`hq-${i}`}>{v.d}</p></li>)}
+  </ol>
+</div>
+<script>
+  const t = document.querySelector<HTMLElement>('[data-hqt]')!, lens = [...t.querySelectorAll<HTMLElement>('.len')], rows = [...t.querySelectorAll<HTMLElement>('.hql li')], btn = rows.map((r) => r.querySelector('button')!);
+  t.classList.add('live');
+  // the other pictures are fetched once someone shows interest
+  const load = () => lens.forEach((l) => { l.hidden = false; });
+  t.addEventListener('pointerenter', load, { once: true }); t.addEventListener('focusin', load, { once: true }); t.addEventListener('touchstart', load, { once: true, passive: true });
+  btn.forEach((b, n) => b.addEventListener('click', () => {
+    load();
+    rows.forEach((r, i) => { r.classList.toggle('on', i === n); btn[i].setAttribute('aria-expanded', String(i === n)); });
+    lens.forEach((l) => { const me = l.dataset.img === b.dataset.img; if (me) l.style.transform = b.dataset.m!; l.classList.toggle('on', me); });
+  }));
+</script>

@@ -1,0 +1,55 @@
+---
+/* The NextWave robot inside a turning ring of real projects. Plain CSS 3D, no library.
+   It swings in once, then moves only when the visitor scrolls, drags or moves the pointer. Visitors who ask for less motion get it standing still. */
+import Robot from '../Robot.astro';
+const items = ['nexobio', 'boba', 'hq', 'aurelle', 'smash', 'bb', 'caldrey', 'ostermere', 'leads', 'solvane'];
+const I = '/images/about/ring-';
+---
+<div class="ring" data-ring>
+  <div class="ring-s" role="img" aria-label="The NextWave robot waving, surrounded by a ring of websites and software built by NextWave">
+    <div class="ring-o" style={`--n:${items.length}`}>
+      <i class="fl f1"></i><i class="fl f2"></i>
+      {items.map((n, i) => (
+        <div class="pn" style={`--i:${i}`}>
+          <picture>
+            <source type="image/avif" srcset={`${I}${n}-240.avif 240w, ${I}${n}-480.avif 480w`} sizes="(max-width:760px) 118px, 250px" />
+            <img src={`${I}${n}-480.webp`} width="480" height="267" alt="" decoding="async" draggable="false" />
+          </picture>
+        </div>
+      ))}
+      <div class="rb"><Robot /></div>
+    </div>
+  </div>
+  <p class="ring-c">Real projects from our portfolio. <span>Drag to turn.</span></p>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ring]');
+  if (root) {
+    const orbit = root.querySelector<HTMLElement>('.ring-o')!, scene = root.querySelector<HTMLElement>('.ring-s')!, bot = root.querySelector<SVGElement>('.robot');
+    const calm = matchMedia('(prefers-reduced-motion:reduce)');
+    // the robot waves hello, then rests; it waves again when someone points at it
+    let rest = 0;
+    const wave = (ms: number) => { bot?.classList.remove('off'); clearTimeout(rest); rest = window.setTimeout(() => bot?.classList.add('off'), ms); };
+    wave(4600);
+    root.querySelector('.rb')!.addEventListener('pointerenter', () => wave(3000));
+
+    let drag = 0, vel = 0, down = false, lastX = 0, px = 0, py = 0, tx = 0, ty = 0, cur = 0, raf = 0, seen = true;
+    const target = () => drag + (calm.matches ? 0 : scrollY * 0.07);
+    const tick = () => {
+      raf = 0;
+      if (!down) { drag += vel; vel *= 0.94; }
+      cur += (target() - cur) * 0.14; px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      orbit.style.setProperty('--d', `${(cur + px * 9).toFixed(2)}deg`);
+      orbit.style.setProperty('--t', `${(py * 4).toFixed(2)}deg`);
+      if (down || Math.abs(vel) > 0.02 || Math.abs(target() - cur) > 0.05 || Math.abs(tx - px) > 0.004 || Math.abs(ty - py) > 0.004) go();
+    };
+    const go = () => { if (!raf && seen) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(root);
+    addEventListener('scroll', () => { if (!calm.matches) go(); }, { passive: true });
+    if (!calm.matches && matchMedia('(pointer:fine)').matches) root.closest('section')!.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; go(); });
+    scene.addEventListener('pointerdown', (e) => { down = true; lastX = e.clientX; vel = 0; scene.classList.add('held'); scene.setPointerCapture(e.pointerId); });
+    scene.addEventListener('pointermove', (e) => { if (!down) return; vel = (e.clientX - lastX) * 0.28; drag += vel; lastX = e.clientX; go(); });
+    const up = () => { down = false; scene.classList.remove('held'); if (calm.matches) vel = 0; go(); };
+    scene.addEventListener('pointerup', up); scene.addEventListener('pointercancel', up);
+  }
+</script>

@@ -16,13 +16,14 @@ interface Props {
   canonicalUrl?: string; // only when the original lives at another address
   article?: { published: string; updated?: string; section: string };
   feed?: boolean; // announce the RSS feed
+  pageType?: 'WebPage' | 'AboutPage'; // what kind of page this is, for Google
 }
 // the Blog links appear by themselves once an article is live
 const hasBlog = (await getPosts()).length > 0;
 // Blog sits in the About menu, right after "About us"
 const menus = hasBlog ? MENUS.map((m) => (m.id === 'about' ? { ...m, also: [...(m.also ?? []), '/blog'], cols: m.cols?.map(([h, links]) => [h, links.flatMap((l) => (l[1] === '/about-us/' ? [l, ['Blog', '/blog/']] : [l]))]) } : m)) as typeof MENUS : MENUS;
 const footer = FOOTER.map(([h, links]) => [h, hasBlog && h === 'Company' ? links.flatMap((l) => (l[1] === '/about-us/' ? [l, ['Blog', '/blog/']] : [l])) : links]) as typeof FOOTER;
-const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg', noindex = false, canonicalUrl, article, feed = false } = Astro.props;
+const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg', noindex = false, canonicalUrl, article, feed = false, pageType = 'WebPage' } = Astro.props;
 const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
 // the business name is left off when it would push the title past what Google usually shows
 const withName = `${title} | ${BIZ.SHORT}`;
@@ -45,7 +46,7 @@ const business = {
   description: `${BIZ.NAME} is a Sacramento web design company that also builds custom software and AI tools. It provides ${BIZ.SERVICE} in ${CITYST} and works with businesses across the United States.`,
   areaServed: [{ '@type': 'Country', name: 'United States' }, ...CITIES.map((c) => ({ '@type': 'City', name: `${c}, ${BIZ.ST}` }))],
   address: { '@type': 'PostalAddress', addressLocality: BIZ.CITY, addressRegion: BIZ.ST, addressCountry: 'US' },
-  founder: { '@type': 'Person', name: BIZ.OWNER, jobTitle: 'Owner' },
+  founder: { '@type': 'Person', '@id': `${BIZ.URL}/blog/about/mike/#person`, name: BIZ.OWNER, jobTitle: 'Owner' }, // same id as his author page, so Google sees one person
   priceRange: BIZ.PRICE_RANGE,
   knowsAbout: [...SERVICES.map((s) => s.n), 'Custom software development', 'AI software development'],
   makesOffer: [
@@ -63,7 +64,7 @@ const webpage = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `${BIZ.URL}/#website`, url: `${BIZ.URL}/`, name: BIZ.NAME, publisher: { '@id': `${BIZ.URL}/#business` } },
-    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en-US', isPartOf: { '@id': `${BIZ.URL}/#website` }, about: { '@id': `${BIZ.URL}/#business` }, ...(UPDATED[path] ? { dateModified: UPDATED[path] } : {}) },
+    { '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en-US', isPartOf: { '@id': `${BIZ.URL}/#website` }, about: { '@id': `${BIZ.URL}/#business` }, ...(pageType === 'AboutPage' ? { mainEntity: { '@id': `${BIZ.URL}/#business` } } : {}), ...(UPDATED[path] ? { dateModified: UPDATED[path] } : {}) },
   ],
 };
 const faq = {
