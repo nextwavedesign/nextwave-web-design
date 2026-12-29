@@ -1,0 +1,44 @@
+---
+/* Author pages and the editorial standards page. */
+import '../../../styles/blog.css';
+import Base from '../../../layouts/Base.astro';
+import Row from '../../../components/blog/Row.astro';
+import { BIZ } from '../../../config';
+import { AUTHORS } from '../../../data/blog';
+import { getPosts, type Post } from '../../../data/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  if (!posts.length) return [];
+  return [{ params: { doc: 'editorial-standards' }, props: { who: null, list: [] } }, ...AUTHORS.map((who) => ({ params: { doc: who.id }, props: { who, list: posts.filter((p) => p.data.author === who.id) } })).filter((x) => x.props.list.length)];
+}
+const { who, list } = Astro.props as { who: (typeof AUTHORS)[number] | null; list: Post[] };
+const here = `${BIZ.URL}${Astro.url.pathname}`;
+const schema = who ? { '@context': 'https://schema.org', '@type': 'ProfilePage', url: here, mainEntity: { '@type': 'Person', '@id': `${here}#person`, name: who.name, jobTitle: 'Owner', description: who.bio, image: `${BIZ.URL}${who.photo}`, url: here, worksFor: { '@id': `${BIZ.URL}/#business` }, knowsAbout: who.knows } } : undefined;
+---
+{who ? (
+<Base title={`${who.name}, Owner and Author`} description={`${who.name} is the owner of ${BIZ.NAME} in ${BIZ.CITY}, California, and writes about web design, local SEO and AI for small businesses.`} extraSchema={schema}>
+  <div class="bh slim"><div class="wrap au">
+    <img src={who.photo} alt={who.name} width="120" height="120" />
+    <div><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav><h1>{who.name}</h1><p>{who.bio} Call or text him at <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>, or read more <a href="/about-us/">about NextWave</a>.</p></div>
+  </div></div>
+  <section><div class="wrap"><h2>Articles by {who.name}</h2><div class="rows">{list.map((p) => <Row post={p} />)}</div></div></section>
+</Base>
+) : (
+<Base title="Editorial Standards and Corrections" description={`How ${BIZ.NAME} researches, checks, labels and corrects the articles on its blog, including how we use AI tools.`}>
+  <div class="bh slim"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav><h1>Editorial standards</h1><p>How we decide what to publish, how we check it, and what happens when we get something wrong.</p></div></div>
+  <section><div class="wrap"><div class="prose solo">
+    <h2>What we write about</h2>
+    <p>Subjects we work with: websites, local search, software and AI for businesses. We sell some of the services we write about. When an article touches one of them, the link says where it goes.</p>
+    <h2>How we check facts</h2>
+    <p>Claims about how Google works come from Google's own documentation when it covers the question. News is linked to its source. If something is a rumor or a report, we say so. We do not publish a number we cannot trace.</p>
+    <h2>Our own examples</h2>
+    <p>We say which projects belong to real clients, which are businesses we own, and which are samples with invented names. We do not claim results we have not measured.</p>
+    <h2>How we use AI</h2>
+    <p>AI tools help us with research, first drafts and checking links. A person at NextWave reads and approves every article before it is published, and that person is responsible for what it says.</p>
+    <h2>Dates</h2>
+    <p>The date on an article is the day it was first published. We add an updated date only when the content has really changed.</p>
+    <h2>Corrections</h2>
+    <p>Found a mistake? Email <a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a> or call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>. If we got a fact wrong, we fix it and note the change in the article.</p>
+  </div></div></section>
+</Base>
+)}

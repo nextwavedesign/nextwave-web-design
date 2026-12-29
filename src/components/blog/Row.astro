@@ -1,0 +1,17 @@
+---
+/* One article in a list. data-* values are read by the search and filters. */
+import Cover from './Cover.astro';
+import { cat } from '../../data/blog';
+import { url, date, minutes, live, type Post } from '../../data/posts';
+interface Props { post: Post; level?: 'h2' | 'h3' }
+const { post, level: H = 'h3' } = Astro.props;
+const d = post.data;
+---
+<article class="row" data-post={post.id}>
+  <Cover image={d.image} sizes="(max-width: 760px) 34vw, 200px" class="row-pic" />
+  <div>
+    <H><a href={url(post)}>{d.title}</a></H>
+    <p>{d.description}</p>
+    <p class="meta"><span>{cat(d.category).n}</span><span>{minutes(post)} min read</span>{live(post) ? <time datetime={d.published.toISOString().slice(0, 10)}>{date(d.published)}</time> : <b class="draft">Draft for {date(d.published)}</b>}</p>
+  </div>
+</article>

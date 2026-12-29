@@ -1,0 +1,666 @@
+{
+ "note": "One search phrase belongs to one page. blog:check stops two pages from targeting the same phrase. No search volumes are listed because none could be verified.",
+ "pages": [
+  {
+   "keyword": "sacramento web design",
+   "page": "/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "sacramento web design company",
+   "page": "/about-us/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "small business website design sacramento",
+   "page": "/services/website-design/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "affordable web design sacramento",
+   "page": "/pricing/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "website cost sacramento",
+   "page": "/website-cost-sacramento/",
+   "intent": "Compare"
+  },
+  {
+   "keyword": "local seo sacramento",
+   "page": "/services/local-seo/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "google business profile help sacramento",
+   "page": "/services/local-seo/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "interactive 3d website design",
+   "page": "/services/interactive-3d-website-design/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "ai chatbot for small business website",
+   "page": "/services/ai-business-automation/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "web design roseville, elk grove, folsom and other towns",
+   "page": "/service-areas/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "contractor website design",
+   "page": "/web-design/general-contractors/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "dentist website design",
+   "page": "/web-design/dentists/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "restaurant website design",
+   "page": "/web-design/restaurants/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "ecommerce website design",
+   "page": "/web-design/ecommerce/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "custom software development",
+   "page": "/software-development/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "ai workforce management software",
+   "page": "/software-development/ai-headquarters/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "ai software development",
+   "page": "/ai-software-development/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "biotechnology software development",
+   "page": "/biotechnology-software-development/",
+   "intent": "Hire"
+  },
+  {
+   "keyword": "laboratory software development",
+   "page": "/laboratory-software-development/",
+   "intent": "Hire"
+  }
+ ],
+ "articles": [
+  {
+   "date": "2027-01-04",
+   "subject": "Sacramento and local SEO",
+   "title": "How to choose a web design company in Sacramento",
+   "keyword": "how to choose a web design company in sacramento",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Own pricing and portfolio",
+   "topic": "2",
+   "category": "sacramento-web-design",
+   "slug": "choose-web-design-company-sacramento",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-06",
+   "subject": "Website development",
+   "title": "What should a small business website include?",
+   "keyword": "what should a small business website include",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Rogue and Diamond Hands sites",
+   "topic": "9",
+   "category": "website-development",
+   "slug": "what-a-small-business-website-needs",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-08",
+   "subject": "AI and automation",
+   "title": "Are AI agents replacing smartphone apps? The future of mobile technology in 2027",
+   "keyword": "are ai agents replacing apps",
+   "servicePage": "/ai-software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Five news sources, linked",
+   "topic": "Your draft",
+   "category": "ai-automation",
+   "slug": "ai-agents-replacing-smartphone-apps",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-11",
+   "subject": "Sacramento and local SEO",
+   "title": "How Sacramento businesses can improve their Google Maps visibility",
+   "keyword": "google maps visibility sacramento",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Business Profile Help",
+   "topic": "11",
+   "category": "local-seo",
+   "slug": "google-maps-visibility-sacramento",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-13",
+   "subject": "Sacramento and local SEO",
+   "title": "When should your Sacramento business redesign its website?",
+   "keyword": "website redesign sacramento",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Google Search Central",
+   "topic": "5",
+   "category": "sacramento-web-design",
+   "slug": "when-to-redesign-business-website",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-15",
+   "subject": "Custom software",
+   "title": "When does your business need custom software?",
+   "keyword": "when does a business need custom software",
+   "servicePage": "/software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Own projects",
+   "topic": "41",
+   "category": "custom-software",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-01-18",
+   "subject": "Sacramento and local SEO",
+   "title": "Why your business is not showing up on Google",
+   "keyword": "why is my business not showing up on google",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Search Central",
+   "topic": "14",
+   "category": "local-seo",
+   "slug": "business-not-showing-up-on-google",
+   "status": "Draft ready"
+  },
+  {
+   "date": "2027-01-20",
+   "subject": "Website development",
+   "title": "Website templates vs. custom development: which one fits?",
+   "keyword": "website template vs custom website",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Own build process",
+   "topic": "23",
+   "category": "website-development",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-01-22",
+   "subject": "AI and automation",
+   "title": "What AI agents can really do for a small business",
+   "keyword": "ai agents for small business",
+   "servicePage": "/ai-software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "AI Headquarters, in use",
+   "topic": "31",
+   "category": "ai-automation",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-01-25",
+   "subject": "Sacramento and local SEO",
+   "title": "Google Business Profile setup, field by field",
+   "keyword": "google business profile setup checklist",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Business Profile Help",
+   "topic": "12",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-01-27",
+   "subject": "Sacramento and local SEO",
+   "title": "Is a Facebook page enough for a Sacramento business?",
+   "keyword": "do i need a website if i have a facebook page",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Local examples",
+   "topic": "3",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-01-29",
+   "subject": "AI and automation",
+   "title": "AI chatbots vs. AI phone receptionists: what each does well",
+   "keyword": "ai chatbot vs ai receptionist",
+   "servicePage": "/ai-chatbot/",
+   "goal": "Try the chatbot",
+   "sourcePlan": "Vendor documentation",
+   "topic": "33",
+   "category": "ai-automation",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-01",
+   "subject": "Sacramento and local SEO",
+   "title": "What Sacramento homeowners look for on a contractor website",
+   "keyword": "what to put on a contractor website",
+   "servicePage": "/web-design/general-contractors/",
+   "goal": "Website estimate",
+   "sourcePlan": "State license board rules",
+   "topic": "6, 26",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-03",
+   "subject": "Website development",
+   "title": "How website speed affects whether people call",
+   "keyword": "website speed and conversions",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Published studies, linked",
+   "topic": "24",
+   "category": "website-security-performance",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-05",
+   "subject": "Custom software",
+   "title": "Moving off spreadsheets: when it helps and when it does not",
+   "keyword": "replace spreadsheets with custom software",
+   "servicePage": "/software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Own lead tools",
+   "topic": "46",
+   "category": "custom-software",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-08",
+   "subject": "Sacramento and local SEO",
+   "title": "How customer reviews affect local search",
+   "keyword": "do google reviews help local seo",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google review policy",
+   "topic": "15",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-10",
+   "subject": "Sacramento and local SEO",
+   "title": "How website design supports local SEO",
+   "keyword": "website design and local seo",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Search Central",
+   "topic": "16",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-12",
+   "subject": "AI and automation",
+   "title": "Human approval in AI automation: where to put the brakes",
+   "keyword": "human in the loop ai for business",
+   "servicePage": "/software-development/ai-headquarters/",
+   "goal": "Demo request",
+   "sourcePlan": "AI Headquarters approval flow",
+   "topic": "40",
+   "category": "ai-automation",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-15",
+   "subject": "Sacramento and local SEO",
+   "title": "How to show up for \"near me\" searches",
+   "keyword": "near me searches optimization",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Business Profile Help",
+   "topic": "18",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-17",
+   "subject": "Website development",
+   "title": "What new patients check on a dental website",
+   "keyword": "what should a dental website include",
+   "servicePage": "/web-design/dentists/",
+   "goal": "Website estimate",
+   "sourcePlan": "Interview a dental office",
+   "topic": "27",
+   "category": "website-development",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-19",
+   "subject": "Biotech",
+   "title": "How custom software can support laboratory workflows",
+   "keyword": "laboratory workflow software",
+   "servicePage": "/laboratory-software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Peer-reviewed and NIST sources",
+   "topic": "49",
+   "category": "biotech-software",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-22",
+   "subject": "Sacramento and local SEO",
+   "title": "Ten website mistakes we see on Sacramento business sites",
+   "keyword": "small business website mistakes",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "A documented review of local sites",
+   "topic": "10",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-24",
+   "subject": "Sacramento and local SEO",
+   "title": "Why our junk removal website has 17 service pages",
+   "keyword": "service pages for local seo",
+   "servicePage": "/portfolio/rogue-junk-removal/",
+   "goal": "Website estimate",
+   "sourcePlan": "Rogue Junk Removal, own data",
+   "topic": "Case study",
+   "category": "case-studies",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-02-26",
+   "subject": "AI and automation",
+   "title": "Introducing NextWave AI Headquarters",
+   "keyword": "ai headquarters",
+   "servicePage": "/software-development/ai-headquarters/",
+   "goal": "Demo request",
+   "sourcePlan": "The app itself",
+   "topic": "36, 37",
+   "category": "ai-headquarters",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-01",
+   "subject": "Sacramento and local SEO",
+   "title": "Local SEO checklist for Sacramento small businesses",
+   "keyword": "local seo checklist small business",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google documentation",
+   "topic": "13",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-03",
+   "subject": "Website development",
+   "title": "Restaurant websites: menus, hours and orders done right",
+   "keyword": "what should a restaurant website include",
+   "servicePage": "/web-design/restaurants/",
+   "goal": "Website estimate",
+   "sourcePlan": "Interview a restaurant owner",
+   "topic": "29",
+   "category": "website-development",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-05",
+   "subject": "Custom software",
+   "title": "Custom software vs. off-the-shelf: how to decide",
+   "keyword": "custom software vs off the shelf",
+   "servicePage": "/software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Worked cost example",
+   "topic": "42, 48",
+   "category": "custom-software",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-08",
+   "subject": "Sacramento and local SEO",
+   "title": "How Sacramento businesses can get more leads from their website",
+   "keyword": "get more leads from website",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Own contact data",
+   "topic": "7, 19",
+   "category": "small-business-growth",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-10",
+   "subject": "Sacramento and local SEO",
+   "title": "New Sacramento business? Your first 30 days online",
+   "keyword": "new business website checklist",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "City and county sites",
+   "topic": "New idea",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-12",
+   "subject": "AI and automation",
+   "title": "Which repetitive tasks to hand to AI first",
+   "keyword": "automate repetitive tasks with ai small business",
+   "servicePage": "/services/ai-business-automation/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Own automations",
+   "topic": "34, 38",
+   "category": "ai-automation",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-15",
+   "subject": "Sacramento and local SEO",
+   "title": "Get your website ready before the Sacramento summer rush",
+   "keyword": "hvac website before summer",
+   "servicePage": "/web-design/hvac/",
+   "goal": "Website estimate",
+   "sourcePlan": "Interview an HVAC company",
+   "topic": "New idea",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-17",
+   "subject": "Website development",
+   "title": "What is an interactive 3D website, and who needs one?",
+   "keyword": "what is a 3d website",
+   "servicePage": "/services/interactive-3d-website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Own 3D samples",
+   "topic": "21",
+   "category": "website-development",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-19",
+   "subject": "Website development",
+   "title": "How to track website leads with Google Analytics",
+   "keyword": "track website leads google analytics",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google Analytics Help",
+   "topic": "20",
+   "category": "small-business-growth",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-22",
+   "subject": "Sacramento and local SEO",
+   "title": "Should you make a page for every city you serve?",
+   "keyword": "service area pages seo",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google spam policies",
+   "topic": "New idea",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-24",
+   "subject": "Sacramento and local SEO",
+   "title": "Local SEO vs. traditional SEO",
+   "keyword": "local seo vs seo",
+   "servicePage": "/services/local-seo/",
+   "goal": "Local SEO inquiry",
+   "sourcePlan": "Google documentation",
+   "topic": "17",
+   "category": "local-seo",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-26",
+   "subject": "Biotech",
+   "title": "Introducing BioBridge AI: a lab data demonstration",
+   "keyword": "lab data validation software",
+   "servicePage": "/biotechnology-software-development/",
+   "goal": "Try the demonstration",
+   "sourcePlan": "The demonstration itself",
+   "topic": "50",
+   "category": "biotech-software",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-29",
+   "subject": "Sacramento and local SEO",
+   "title": "DIY website builder or a local designer?",
+   "keyword": "diy website builder vs web designer",
+   "servicePage": "/services/website-design/",
+   "goal": "Website estimate",
+   "sourcePlan": "Published builder prices",
+   "topic": "8",
+   "category": "sacramento-web-design",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-03-31",
+   "subject": "Website development",
+   "title": "What an online store needs before launch day",
+   "keyword": "ecommerce website checklist",
+   "servicePage": "/web-design/ecommerce/",
+   "goal": "Website estimate",
+   "sourcePlan": "Stripe documentation",
+   "topic": "30",
+   "category": "website-development",
+   "slug": "",
+   "status": "Planned"
+  },
+  {
+   "date": "2027-04-02",
+   "subject": "Custom software",
+   "title": "What is an API integration, in plain words?",
+   "keyword": "what is api integration",
+   "servicePage": "/software-development/",
+   "goal": "Software inquiry",
+   "sourcePlan": "Own integrations",
+   "topic": "45",
+   "category": "custom-software",
+   "slug": "",
+   "status": "Planned"
+  }
+ ],
+ "onHold": [
+  {
+   "topic": "1",
+   "title": "How Much Does a Website Cost in Sacramento?",
+   "why": "Already live at /website-cost-sacramento/. Improve that page instead."
+  },
+  {
+   "topic": "4",
+   "title": "Affordable Website Design for Sacramento Businesses",
+   "why": "A buying search. /pricing/ should answer it."
+  },
+  {
+   "topic": "22",
+   "title": "How Much Does a Custom Website Cost?",
+   "why": "Overlaps the cost guide. Revisit if you want a nationwide version."
+  },
+  {
+   "topic": "25",
+   "title": "What Makes a Luxury Website Look Premium?",
+   "why": "Good later, using the hotel, watch and law firm samples."
+  },
+  {
+   "topic": "28",
+   "title": "Website Design for Real Estate Companies",
+   "why": "/web-design/real-estate-agents/ covers the buying search. Write after an agent interview."
+  },
+  {
+   "topic": "32",
+   "title": "What Is an AI Workforce Management Platform?",
+   "why": "Already covered by /software-development/ai-headquarters/."
+  },
+  {
+   "topic": "35",
+   "title": "What Is Multi-Agent AI Orchestration?",
+   "why": "Low local value. Next quarter."
+  },
+  {
+   "topic": "39",
+   "title": "How AI Can Support Customer Service",
+   "why": "Merged into the chatbot comparison on Jan 29."
+  },
+  {
+   "topic": "43",
+   "title": "How Much Does Custom Software Development Cost?",
+   "why": "Needs your real price ranges first."
+  },
+  {
+   "topic": "44",
+   "title": "How Custom Dashboards Improve Business Visibility",
+   "why": "Next quarter."
+  },
+  {
+   "topic": "47",
+   "title": "What Is SaaS Development?",
+   "why": "Very broad, dominated by large sites. Next quarter at best."
+  }
+ ]
+}

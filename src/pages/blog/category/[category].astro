@@ -1,0 +1,29 @@
+---
+import '../../../styles/blog.css';
+import Base from '../../../layouts/Base.astro';
+import Row from '../../../components/blog/Row.astro';
+import { BIZ } from '../../../config';
+import { CATEGORIES } from '../../../data/blog';
+import { getPosts, catUrl, url, THIN, live, type Post } from '../../../data/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return CATEGORIES.map((c) => ({ params: { category: c.id }, props: { c, list: posts.filter((p) => p.data.category === c.id), cats: CATEGORIES.filter((x) => x !== c && posts.some((p) => p.data.category === x.id)) } })).filter((x) => x.props.list.length);
+}
+const { c, list, cats } = Astro.props as { c: (typeof CATEGORIES)[number]; list: Post[]; cats: typeof CATEGORIES };
+const here = `${BIZ.URL}${catUrl(c)}`;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'CollectionPage', '@id': `${here}#list`, url: here, name: c.h1, description: c.desc, isPartOf: { '@id': `${BIZ.URL}/blog/#blog` }, hasPart: list.map((p) => ({ '@id': `${BIZ.URL}${url(p)}#article` })) },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Blog', `${BIZ.URL}/blog/`], [c.n, here]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+] };
+---
+<Base title={c.h1} description={c.desc} extraSchema={schema} noindex={list.filter(live).length < THIN} feed>
+  <div class="bh slim"><div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>{c.h1}</h1>
+    <p>{c.intro} Need the service itself? See <a href={c.hub[1]}>{c.hub[0]}</a>.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="rows">{list.map((p) => <Row post={p} level="h2" />)}</div>
+    {cats.length > 0 && <nav class="cats end" aria-label="Other categories"><h2>Other categories</h2><ul>{cats.map((x) => <li><a href={catUrl(x)}>{x.n}</a></li>)}</ul></nav>}
+  </div></section>
+</Base>

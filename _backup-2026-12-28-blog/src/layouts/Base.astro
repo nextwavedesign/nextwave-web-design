@@ -1,0 +1,257 @@
+---
+import '../styles/global.css';
+import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, UPDATED, slug } from '../config';
+import { MENUS, FOOTER } from '../data/nav';
+
+interface Props {
+  title: string; // page-specific title (the business name is added automatically)
+  description: string;
+  home?: boolean;
+  faqSchema?: boolean;
+  extraSchema?: object;
+  ogImage?: string; // picture shown when the page is shared
+}
+const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg' } = Astro.props;
+const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
+// the business name is left off when it would push the title past what Google usually shows
+const withName = `${title} | ${BIZ.SHORT}`;
+const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : withName.length <= 62 ? withName : title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+// header: a page that sits in a dropdown also marks the menu item above it
+const here = (p: string) => (path === p ? 'page' : undefined);
+const within = (list: string[] = []) => list.some(is);
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': BIZ.SCHEMA_TYPE,
+  '@id': `${BIZ.URL}/#business`,
+  name: BIZ.NAME,
+  telephone: BIZ.TEL,
+  email: BIZ.EMAIL,
+  url: BIZ.URL,
+  description: `${BIZ.NAME} is a Sacramento web design company that also builds custom software and AI tools. It provides ${BIZ.SERVICE} in ${CITYST} and works with businesses across the United States.`,
+  areaServed: [{ '@type': 'Country', name: 'United States' }, ...CITIES.map((c) => ({ '@type': 'City', name: `${c}, ${BIZ.ST}` }))],
+  address: { '@type': 'PostalAddress', addressLocality: BIZ.CITY, addressRegion: BIZ.ST, addressCountry: 'US' },
+  founder: { '@type': 'Person', name: BIZ.OWNER, jobTitle: 'Owner' },
+  priceRange: BIZ.PRICE_RANGE,
+  knowsAbout: [...SERVICES.map((s) => s.n), 'Custom software development', 'AI software development'],
+  makesOffer: [
+    ...SERVICES.map((s) => [s.n, s.s, `/services/${s.id}/`]),
+    ['Custom software development', 'Desktop and web applications, dashboards, portals and integrations.', '/software-development/'],
+    ['AI software development', 'AI agents, assistants and workflow automation with human approval.', '/ai-software-development/'],
+  ].map(([name, description, url]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: BIZ.URL + url } })),
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
+  logo: `${BIZ.URL}/images/logo.png`,
+  image: `${BIZ.URL}/images/logo.png`,
+  ...(BIZ.SCHEMA_HOURS ? { openingHours: BIZ.SCHEMA_HOURS } : {}),
+};
+// ties each page to the site and the business, with a date only where one is recorded in config.ts
+const webpage = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${BIZ.URL}/#website`, url: `${BIZ.URL}/`, name: BIZ.NAME, publisher: { '@id': `${BIZ.URL}/#business` } },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: 'en-US', isPartOf: { '@id': `${BIZ.URL}/#website` }, about: { '@id': `${BIZ.URL}/#business` }, ...(UPDATED[path] ? { dateModified: UPDATED[path] } : {}) },
+  ],
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={BIZ.NAME} />
+    <meta property="og:image" content={new URL(ogImage, BIZ.URL).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#031423" />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    <script type="application/ld+json" set:html={JSON.stringify(webpage)} />
+    {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
+    {BIZ.GA4_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${BIZ.GA4_ID}`} />}
+    {BIZ.GA4_ID && <script is:inline define:vars={{ id: BIZ.GA4_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      // count calls, texts and emails
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');
+        if (a) return window.gtag('event', 'contact_click', { method: a.getAttribute('href').split(':')[0] });
+        // demo views, demo requests and estimate buttons carry a data-ev name; no personal details are sent
+        const d = e.target.closest && e.target.closest('[data-ev]');
+        if (d) window.gtag('event', d.dataset.ev, { label: d.dataset.label || document.title });
+      });
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="top" aria-label="Location and phone">
+      <div class="wrap">
+        <span>Based in {BIZ.CITY} · Building websites nationwide</span>
+        <span>{BIZ.HOURS_SHORT}. Call or text <a class="tp" href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span>
+      </div>
+    </aside>
+    <header id="hdr">
+      <div class="wrap bar">
+        <a class="logo" href="/" aria-label={`${BIZ.NAME} home`}>
+          <img src="/images/logo-header.webp" alt={BIZ.NAME} width="344" height="44" />
+        </a>
+        <button class="mb" id="mb" aria-expanded="false" aria-controls="nav"><span class="vh">Menu</span><i aria-hidden="true"></i></button>
+        <nav id="nav" aria-label="Main">
+          <ul>
+            {MENUS.map((m) => m.cols ? (
+              <li class:list={['has', { mega: m.cols.length > 1 }]}>
+                <a class:list={['l', { on: within(m.also) }]} href={m.href} aria-current={here(m.href)}>{m.label}</a>
+                <button class="sub" type="button" aria-expanded="false" aria-controls={`dd-${m.id}`} aria-label={`${m.label} menu`}><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
+                <div class="dd" id={`dd-${m.id}`}><div>{m.cols.map(([h, links]) => <div class="col"><p>{h}</p>{links.map(([t, u]) => <a href={u} aria-current={here(u)}>{t}</a>)}</div>)}</div></div>
+              </li>
+            ) : <li><a class="l" href={m.href} aria-current={is(m.href.slice(0, -1)) ? 'page' : undefined}>{m.label}</a></li>)}
+            <li class="mcta"><a class="btn hbtn" href="/get-free-estimate/">Free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a></li>
+          </ul>
+        </nav>
+        <a class="btn hbtn" href="/get-free-estimate/">Free estimate<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5" /></svg></a>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer id="ftr">
+      <div class="wrap fcols">
+        <div class="fb">
+          <a href="/" aria-label={`${BIZ.NAME} home`}><img src="/images/logo-header.webp" alt={BIZ.NAME} width="344" height="44" loading="lazy" /></a>
+          <p>A Sacramento web design company that also builds custom software and AI tools.</p>
+          <p><a class="fp" href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a><br /><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></p>
+          <p><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">Google profile</a> <a href="https://www.youtube.com/@NextWaveWebDesign" target="_blank" rel="noopener">YouTube</a></p>
+        </div>
+        {FOOTER.map(([h, links]) => <div><h2 class="fh">{h}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}
+      </div>
+      <div class="wrap"><p class="fend">Sacramento, California. Serving businesses nationwide. © {new Date().getFullYear()} {BIZ.NAME}.</p></div>
+    </footer>
+    <div class="sticky-call" role="region" aria-label="Call or text us">
+      <a class="btn" href={`tel:${BIZ.TEL}`}>Call</a>
+      <a class="btn alt" href={`sms:${BIZ.TEL}?&body=${encodeURIComponent(BIZ.SMS_BODY)}`}>Text us</a>
+    </div>
+
+    <script>
+      // header menus: hover and keyboard focus open the dropdowns on wide screens (CSS), taps open them in the mobile menu
+      const mb = document.getElementById('mb');
+      const nav = document.getElementById('nav');
+      const wide = matchMedia('(min-width:1161px)');
+      const setMenu = (open: boolean) => {
+        const bar = document.getElementById('hdr');
+        if (open && bar && nav) nav.style.setProperty('--room', `${innerHeight - bar.getBoundingClientRect().bottom}px`);
+        nav?.classList.toggle('open', open);
+        mb?.setAttribute('aria-expanded', String(open));
+      };
+      mb?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
+      nav?.querySelectorAll<HTMLElement>('li.has').forEach((li) => {
+        const sub = li.querySelector<HTMLButtonElement>('.sub')!;
+        const sync = () => sub.setAttribute('aria-expanded', String(wide.matches ? !li.classList.contains('shut') && li.matches(':hover,:focus-within') : li.classList.contains('open')));
+        if (!wide.matches && li.querySelector('.on,[aria-current]')) li.classList.add('open');
+        sync();
+        sub.addEventListener('click', (e) => {
+          if (!wide.matches) li.classList.toggle('open');
+          else li.classList.toggle('shut', e.detail === 0 && !li.classList.contains('shut'));
+          sync();
+        });
+        li.addEventListener('mouseenter', sync);
+        li.addEventListener('focusin', sync);
+        li.addEventListener('mouseleave', () => { li.classList.remove('shut'); sync(); });
+        li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node | null)) li.classList.remove('shut'); setTimeout(sync); });
+        li.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape' || !wide.matches) return;
+          if (li.querySelector('.dd')!.contains(document.activeElement)) li.querySelector<HTMLElement>('.l')!.focus();
+          li.classList.add('shut'); sync();
+        });
+        wide.addEventListener('change', () => { li.classList.remove('open', 'shut'); sync(); });
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) { setMenu(false); mb?.focus(); } });
+      document.addEventListener('click', (e) => { if (nav?.classList.contains('open') && !document.getElementById('hdr')?.contains(e.target as Node)) setMenu(false); });
+      wide.addEventListener('change', () => setMenu(false));
+      // header shadow on scroll
+      const hdr = document.getElementById('hdr');
+      addEventListener('scroll', () => hdr?.classList.toggle('sc', scrollY > 10), { passive: true });
+      // hero industry links: hovering or tabbing to one shows its description, clicking opens its page
+      document.querySelectorAll<HTMLAnchorElement>('.tabs > a').forEach((a) => {
+        const show = () => {
+          document.querySelectorAll('.tabs > a').forEach((x) => x.classList.toggle('on', x === a));
+          const t = document.getElementById('tabtxt');
+          if (t) { t.querySelector('span')!.textContent = a.dataset.t || ''; t.querySelector('a')!.href = a.href; }
+        };
+        a.addEventListener('mouseenter', show);
+        a.addEventListener('focus', show);
+      });
+      // fade-in on scroll
+      const els = document.querySelectorAll('.card, .feat > div, .strip, .frame, details:not(.pj-more)');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { threshold: 0.12 });
+        els.forEach((e) => { e.classList.add('rise'); io.observe(e); });
+      }
+      // quote form: prefill from ?service=&city=, then send the request to the owner's email
+      document.querySelectorAll<HTMLFormElement>('form.qf').forEach((form) => {
+        const q = new URLSearchParams(location.search);
+        const svc = form.elements.namedItem('svc') as HTMLSelectElement | null;
+        const city = form.elements.namedItem('city') as HTMLInputElement | null;
+        if (svc && q.get('service')) svc.value = q.get('service')!;
+        if (city && q.get('city')) city.value = q.get('city')!;
+        const msg = form.elements.namedItem('msg') as HTMLTextAreaElement | null;
+        const like = q.get('like'); // from "Get a website like this" on the portfolio
+        if (msg && like && !msg.value) msg.value = `I would like a website like ${like.slice(0, 60)}.`;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const f = new FormData(form);
+          const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+          if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+          const box = form.parentElement!;
+          const show = (cls: string) => {
+            form.style.display = 'none';
+            box.querySelectorAll<HTMLElement>('.done > div').forEach((d) => { d.hidden = !d.classList.contains(cls); });
+            (box.querySelector('.done') as HTMLElement).style.setProperty('display', 'block');
+          };
+          const text = `Estimate request from ${f.get('name')} (${f.get('phone')}). ${f.get('svc')} in ${f.get('city')}. ${f.get('msg') || ''}`;
+          const sms = `sms:${form.dataset.tel || ''}?&body=${encodeURIComponent(text)}`;
+          const mailto = (to?: string) => `mailto:${to}?subject=${encodeURIComponent('Estimate request from ' + f.get('name'))}&body=${encodeURIComponent(text)}`;
+          box.querySelectorAll<HTMLAnchorElement>('.sms').forEach((a) => { a.href = sms; });
+          box.querySelectorAll<HTMLAnchorElement>('.mail').forEach((a) => { a.href = mailto(a.dataset.to); });
+          const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && matchMedia('(pointer:coarse)').matches);
+          // copy to the owner's email in the background (works on any device)
+          const sent = fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(f.entries())),
+          }).then((r) => {
+            if (r.ok) (window as any).gtag?.('event', 'generate_lead', { service: f.get('svc') });
+            return r.ok;
+          }).catch(() => false);
+          if (phone) {
+            // phones: open their text app with the request filled in
+            show('txt');
+            setTimeout(() => { window.location.href = sms; }, 200);
+          } else if (await sent) {
+            show('ok');
+          } else {
+            show('fb');
+            setTimeout(() => { window.location.href = mailto(form.parentElement?.querySelector<HTMLAnchorElement>('.mail')?.dataset.to); }, 200);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

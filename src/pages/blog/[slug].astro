@@ -1,0 +1,74 @@
+---
+import '../../styles/blog.css';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/blog/Cover.astro';
+import Row from '../../components/blog/Row.astro';
+import { render } from 'astro:content';
+import { BIZ } from '../../config';
+import { cat, author, CTAS } from '../../data/blog';
+import { getPosts, url, catUrl, date, iso, minutes, words, live, html, type Post } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const d = post.data, c = cat(d.category), who = author(d.author), cta = CTAS[d.cta];
+const { headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const here = `${BIZ.URL}${url(post)}`;
+const related = [...d.related.map((s) => posts.find((p) => p.id === s)), ...posts.filter((p) => p.data.category === d.category)].filter((p, i, a): p is Post => !!p && p !== post && a.indexOf(p) === i).slice(0, 3);
+const kind = { guide: '', announcement: 'Company announcement', demonstration: 'Product demonstration' }[d.kind];
+const share = encodeURIComponent(here), text = encodeURIComponent(d.title);
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BlogPosting', '@id': `${here}#article`, headline: d.title, description: d.description, url: here, mainEntityOfPage: { '@id': `${here}#webpage` }, isPartOf: { '@id': `${BIZ.URL}/blog/#blog` }, datePublished: iso(d.published), dateModified: iso(d.updated ?? d.published), articleSection: c.n, keywords: d.tags.join(', '), wordCount: words(post), inLanguage: 'en-US', image: { '@type': 'ImageObject', url: `${BIZ.URL}/images/blog/${d.image}-share.jpg`, width: 1200, height: 630 }, author: { '@type': 'Person', '@id': `${BIZ.URL}/blog/about/${who.id}/#person`, name: who.name, jobTitle: 'Owner', url: `${BIZ.URL}/blog/about/${who.id}/`, worksFor: { '@id': `${BIZ.URL}/#business` } }, publisher: { '@id': `${BIZ.URL}/#business` }, ...(d.sources.length ? { citation: d.sources.map((s) => s.url) } : {}) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Blog', `${BIZ.URL}/blog/`], [c.n, `${BIZ.URL}${catUrl(c)}`], [d.title, here]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+---
+<Base title={d.seoTitle} description={d.description} extraSchema={schema} ogImage={`/images/blog/${d.image}-share.jpg`} noindex={!live(post)} canonicalUrl={d.canonical} article={{ published: iso(d.published), updated: d.updated ? iso(d.updated) : undefined, section: c.n }} feed>
+  <div class="prog" aria-hidden="true"></div>
+  <article>
+    <header class="ah">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href={catUrl(c)}>{c.n}</a></nav>
+        {!live(post) && <p class="draft">Draft. Not on the public site.</p>}
+        {kind && <p class="kind">{kind}</p>}
+        <h1>{d.title}</h1>
+        <p class="dek">{d.description}</p>
+        <div class="by"><img src={who.photo} alt="" width="48" height="48" /><p><a href={`/blog/about/${who.id}/`} rel="author">{who.name}</a>, {who.role}<br /><time datetime={iso(d.published)}>{live(post) ? date(d.published) : `Planned for ${date(d.published)}`}</time>{d.updated && <>, updated <time datetime={iso(d.updated)}>{date(d.updated)}</time></>}, {minutes(post)} minute read</p></div>
+      </div>
+    </header>
+    <div class="wrap"><Cover image={d.image} alt={d.imageAlt} sizes="(max-width: 1140px) 100vw, 1060px" eager class="ah-pic" /></div>
+    <div class="wrap ab">
+      {toc.length > 3 && <aside class="toc"><details open><summary>On this page</summary><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details></aside>}
+      <div class="prose">
+        <Fragment set:html={html(post, posts)} />
+        {d.sources.length > 0 && <section class="src" aria-labelledby="sources"><h2 id="sources">Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul></section>}
+        <aside class="acta"><h2>{cta.h}</h2><p>{cta.p}</p><p><a class="btn" href={cta.href} data-cta={d.cta}>{cta.b}</a> <span>or call or text <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a></span></p></aside>
+        <div class="svc"><h2>Related services</h2><ul class="tl">{d.services.map((s) => <li><a href={s.href} data-service>{s.label}</a></li>)}</ul></div>
+        <div class="bio"><img src={who.photo} alt={`${who.name}, ${who.role}`} width="88" height="88" loading="lazy" decoding="async" /><div><h2>About {who.name}</h2><p>{who.bio}</p><p><a href={`/blog/about/${who.id}/`}>More about {who.name}</a> and <a href="/blog/about/editorial-standards/">how we check articles</a></p></div></div>
+        <p class="share"><span>Share this article:</span><a href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} rel="noopener" target="_blank">Facebook</a><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${share}`} rel="noopener" target="_blank">LinkedIn</a><a href={`https://x.com/intent/post?url=${share}&text=${text}`} rel="noopener" target="_blank">X</a><a href={`mailto:?subject=${text}&body=${share}`}>Email</a><button type="button" id="cp" data-u={here}>Copy link</button></p>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && <section class="band"><div class="wrap"><h2>Read next</h2><div class="rows">{related.map((p) => <Row post={p} />)}</div></div></section>}
+  <script>
+    const cp = document.getElementById('cp') as HTMLButtonElement | null;
+    cp?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(cp.dataset.u!); cp.textContent = 'Link copied'; } catch { cp.textContent = cp.dataset.u!; } });
+    if (matchMedia('(max-width: 1000px)').matches) document.querySelector('.toc details')?.removeAttribute('open');
+    // counted only when Google Analytics is switched on in config.ts; no personal details are sent
+    const send = (name: string, more: object) => (window as any).gtag?.('event', name, { article: location.pathname, ...more });
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest?.('a'); if (!a) return;
+      const p = a.pathname;
+      if (a.dataset.cta) send('blog_cta_click', { cta: a.dataset.cta });
+      else if (a.origin === location.origin && p.startsWith('/portfolio')) send('blog_portfolio_click', { to: p });
+      else if (a.origin === location.origin && a.closest('main') && !p.startsWith('/blog') && p !== '/') send('blog_service_click', { to: p });
+    });
+    const end = document.querySelector('.acta');
+    if (end) new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { send('blog_read_to_end', {}); io.disconnect(); } }).observe(end);
+  </script>
+</Base>

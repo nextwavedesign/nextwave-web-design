@@ -1,6 +1,8 @@
 import { BIZ, SERVICES, CITIES, FAQS, PACKAGES, TRADES, firstYear } from '../config';
+import { getPosts, url } from '../data/posts';
 
-export const GET = () => {
+export const GET = async () => {
+  const posts = await getPosts();
   const lines = [
     `# ${BIZ.NAME}`,
     '',
@@ -40,6 +42,7 @@ export const GET = () => {
     `- [Pharmaceutical software development](${BIZ.URL}/pharmaceutical-software-development/)`,
     `- [AI software development](${BIZ.URL}/ai-software-development/)`,
     `- [Get a free estimate](${BIZ.URL}/get-free-estimate/)`,
+    ...(posts.length ? ['', '## Articles', ...posts.map((p) => `- [${p.data.title}](${BIZ.URL}${url(p)}): ${p.data.description}`)] : []),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

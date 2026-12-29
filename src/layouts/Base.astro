@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { BIZ, CITYST, SERVICES, CITIES, FAQS, SAME_AS, UPDATED, slug } from '../config';
 import { MENUS, FOOTER } from '../data/nav';
+import { getPosts } from '../data/posts';
 
 interface Props {
   title: string; // page-specific title (the business name is added automatically)
@@ -10,13 +11,22 @@ interface Props {
   faqSchema?: boolean;
   extraSchema?: object;
   ogImage?: string; // picture shown when the page is shared
+  /* used by the blog */
+  noindex?: boolean; // keep this page out of Google
+  canonicalUrl?: string; // only when the original lives at another address
+  article?: { published: string; updated?: string; section: string };
+  feed?: boolean; // announce the RSS feed
 }
-const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg' } = Astro.props;
+// the Blog links appear by themselves once an article is live
+const hasBlog = (await getPosts()).length > 0;
+const menus = hasBlog ? MENUS.flatMap((m) => (m.href === '/about-us/' ? [{ label: 'Blog', href: '/blog/' }, m] : [m])) as typeof MENUS : MENUS;
+const footer = FOOTER.map(([h, links]) => [h, hasBlog && h === 'Company' ? links.flatMap((l) => (l[1] === '/about-us/' ? [l, ['Blog', '/blog/']] : [l])) : links]) as typeof FOOTER;
+const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg', noindex = false, canonicalUrl, article, feed = false } = Astro.props;
 const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
 // the business name is left off when it would push the title past what Google usually shows
 const withName = `${title} | ${BIZ.SHORT}`;
 const fullTitle = home ? (BIZ.HOME_TITLE || `${BIZ.NAME} | ${BIZ.SERVICE} in ${CITYST}`) : withName.length <= 62 ? withName : title;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 // header: a page that sits in a dropdown also marks the menu item above it
@@ -69,8 +79,13 @@ const faq = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {feed && <link rel="alternate" type="application/rss+xml" title={`${BIZ.NAME} blog`} href="/blog/rss.xml" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article?.updated && <meta property="article:modified_time" content={article.updated} />}
+    {article && <meta property="article:section" content={article.section} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -116,7 +131,7 @@ const faq = {
         <button class="mb" id="mb" aria-expanded="false" aria-controls="nav"><span class="vh">Menu</span><i aria-hidden="true"></i></button>
         <nav id="nav" aria-label="Main">
           <ul>
-            {MENUS.map((m) => m.cols ? (
+            {menus.map((m) => m.cols ? (
               <li class:list={['has', { mega: m.cols.length > 1 }]}>
                 <a class:list={['l', { on: within(m.also) }]} href={m.href} aria-current={here(m.href)}>{m.label}</a>
                 <button class="sub" type="button" aria-expanded="false" aria-controls={`dd-${m.id}`} aria-label={`${m.label} menu`}><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.2 6 6.4l5-5.2" /></svg></button>
@@ -140,7 +155,7 @@ const faq = {
           <p><a class="fp" href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a><br /><a href={`mailto:${BIZ.EMAIL}`}>{BIZ.EMAIL}</a></p>
           <p><a href={BIZ.GOOGLE_MAPS_URL} target="_blank" rel="noopener">Google profile</a> <a href="https://www.youtube.com/@NextWaveWebDesign" target="_blank" rel="noopener">YouTube</a></p>
         </div>
-        {FOOTER.map(([h, links]) => <div><h2 class="fh">{h}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}
+        {footer.map(([h, links]) => <div><h2 class="fh">{h}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}
       </div>
       <div class="wrap"><p class="fend">Sacramento, California. Serving businesses nationwide. © {new Date().getFullYear()} {BIZ.NAME}.</p></div>
     </footer>

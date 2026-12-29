@@ -1,0 +1,203 @@
+---
+/* The blog home page, plus /blog/page/2/ and so on when there are enough articles.
+   Nothing here is built until at least one article is live. */
+import '../../styles/blog.css';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/blog/Cover.astro';
+import Row from '../../components/blog/Row.astro';
+import RiverMap from '../../components/blog/RiverMap.astro';
+import { BIZ, TRADES, GROUPS } from '../../config';
+import { CATEGORIES, CASE_STUDIES, POPULAR, cat, author } from '../../data/blog';
+import { getPosts, inGroup, url, catUrl, date, minutes, live, iso, type Post } from '../../data/posts';
+
+const FIRST = 8, EACH = 12;
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  if (!posts.length) return [];
+  const rest = Math.max(0, posts.length - 1 - 8);
+  return [{ params: { page: undefined }, props: { n: 1 } }, ...Array.from({ length: Math.ceil(rest / 12) }, (_, i) => ({ params: { page: `page/${i + 2}` }, props: { n: i + 2 } }))];
+}
+const { n } = Astro.props;
+const posts = await getPosts();
+const top = posts.find((p) => p.data.featured) ?? posts[0];
+const others = posts.filter((p) => p !== top);
+const pages = 1 + Math.ceil(Math.max(0, others.length - FIRST) / EACH);
+const list = n === 1 ? others.slice(0, FIRST) : others.slice(FIRST + (n - 2) * EACH, FIRST + (n - 1) * EACH);
+const local = inGroup(posts, 'local');
+const web = inGroup(posts, 'web');
+const smart = inGroup(posts, 'ai', 'software');
+const popular = POPULAR.map((s) => posts.find((p) => p.id === s)).filter(Boolean) as Post[];
+const cats = CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.id));
+const uniq = (a: string[]) => [...new Set(a)].sort();
+const industries = uniq(posts.map((p) => p.data.industry));
+const tags = uniq(posts.flatMap((p) => p.data.tags));
+const at = (i: number) => (i === 1 ? '/blog/' : `/blog/page/${i}/`);
+const home = `${BIZ.URL}/blog/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Blog', '@id': `${home}#blog`, url: home, name: `${BIZ.NAME} blog`, description: 'Sacramento web design, local SEO, custom software and AI for business owners.', inLanguage: 'en-US', publisher: { '@id': `${BIZ.URL}/#business` }, blogPost: (n === 1 ? [top, ...list] : list).map((p) => ({ '@type': 'BlogPosting', '@id': `${BIZ.URL}${url(p)}#article`, headline: p.data.title, url: `${BIZ.URL}${url(p)}`, datePublished: iso(p.data.published) })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Blog', home]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ],
+};
+const t = top.data;
+---
+<Base title={n === 1 ? 'Sacramento Business Website, SEO and AI Blog' : `Blog, page ${n}`} description={n === 1 ? 'Expert insights on Sacramento web design, local SEO, custom software development, artificial intelligence and business automation.' : `More articles on Sacramento web design, local SEO, software and AI from ${BIZ.NAME}. Page ${n} of ${pages}.`} extraSchema={schema} ogImage={`/images/blog/${t.image}-share.jpg`} feed>
+{n === 1 ? (
+<>
+  <div class="bh">
+    <div class="wrap">
+      <div class="bh-top">
+        <h1>Insights. Innovation. Digital Growth.</h1>
+        <p>Expert insights on Sacramento web design, local SEO, custom software development, artificial intelligence and business automation.</p>
+      </div>
+      <article class="lead">
+        <a class="lead-pic" href={url(top)} tabindex="-1" aria-hidden="true"><Cover image={t.image} sizes="(max-width: 900px) 100vw, 860px" eager /></a>
+        <div class="lead-txt">
+          <h2><a href={url(top)}>{t.title}</a></h2>
+          <p>{t.description}</p>
+          <p class="meta"><span>{cat(t.category).n}</span><span>{minutes(top)} min read</span>{live(top) ? <time datetime={iso(t.published)}>{date(t.published)}</time> : <b class="draft">Draft for {date(t.published)}</b>}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <section class="bf" aria-label="Find an article">
+    <div class="wrap">
+      <form id="bs" class="bs" role="search">
+        <label class="bs-q"><span>Search articles</span><input id="bs-q" type="search" autocomplete="off" placeholder="Try reviews, redesign or domain" /></label>
+        <label><span>Category</span><select id="bs-c"><option value="">All</option>{cats.map((c) => <option value={c.id}>{c.n}</option>)}</select></label>
+        <label><span>Topic</span><select id="bs-t"><option value="">All</option>{tags.map((x) => <option>{x}</option>)}</select></label>
+        {industries.length > 1 && <label><span>Industry</span><select id="bs-i"><option value="">All</option>{industries.map((x) => <option>{x}</option>)}</select></label>}
+        <label><span>Show</span><select id="bs-s"><option value="new">Latest first</option><option value="featured">Featured first</option></select></label>
+      </form>
+      <nav class="cats" aria-label="Article categories"><ul>{cats.map((c) => <li><a href={catUrl(c)}>{c.n}</a></li>)}</ul></nav>
+      <div id="bs-out" hidden>
+        <p id="bs-n" role="status"></p>
+        <div id="bs-list" class="rows"></div>
+      </div>
+    </div>
+  </section>
+
+  {list.length > 0 && (
+  <section class="latest" id="latest">
+    <div class="wrap">
+      <h2>Latest articles</h2>
+      <div class="lt">
+        <div class="rows">{list.map((p) => <Row post={p} />)}</div>
+        <div class="peek" aria-hidden="true">{list.map((p, i) => <div class:list={['peek-i', { on: i === 0 }]} data-peek={p.id}><Cover image={p.data.image} sizes="(max-width: 900px) 1px, 520px" /></div>)}</div>
+      </div>
+      {pages > 1 && <p class="more"><a href={at(2)}>Older articles</a></p>}
+    </div>
+  </section>)}
+
+  {local.length > 0 && (
+  <section class="sac">
+    <div class="wrap sac-g">
+      <div class="sac-map"><RiverMap /></div>
+      <div>
+        <h2>For Sacramento business owners</h2>
+        <p>We are based here and build for businesses from Woodland to Folsom. Pick your town on the map, or start with one of these.</p>
+        <ul class="tl">
+          {local.slice(0, 4).map((p) => <li><a href={url(p)}>{p.data.title}</a></li>)}
+          <li><a href="/website-cost-sacramento/">What a small business website costs in Sacramento</a></li>
+          <li><a href="/services/local-seo/">Local SEO help in Sacramento</a></li>
+        </ul>
+        <p class="more"><a href="/service-areas/">All Sacramento-area towns we serve</a></p>
+      </div>
+    </div>
+  </section>)}
+
+  <section class="subj">
+    <div class="wrap two">
+      <div>
+        <h2>Website development</h2>
+        <p class="muted">What to build, and what to leave out.</p>
+        <ul class="tl">{web.slice(0, 5).map((p) => <li><a href={url(p)}>{p.data.title}</a></li>)}<li><a href="/services/interactive-3d-website-design/">Interactive 3D website design, with working examples</a></li><li><a href="/services/website-design/">How we build a small business website</a></li></ul>
+      </div>
+      <div>
+        <h2>AI and software</h2>
+        <p class="muted">What works today, and what is still a promise.</p>
+        <ul class="tl">{smart.slice(0, 5).map((p) => <li><a href={url(p)}>{p.data.title}</a></li>)}<li><a href="/software-development/ai-headquarters/">NextWave AI Headquarters: ten agents, one task board</a></li><li><a href="/demos/biobridge/">BioBridge AI: try the lab data demonstration</a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  {popular.length > 0 && <section><div class="wrap"><h2>Most read</h2><div class="rows">{popular.map((p) => <Row post={p} />)}</div></div></section>}
+
+  <section class="band cs">
+    <div class="wrap">
+      <h2>Case studies</h2>
+      <div class="cs-g">{CASE_STUDIES.map((c) => (
+        <a href={c.href}><img src={c.img} alt={c.alt} width="775" height="371" loading="lazy" decoding="async" /><span><strong>{c.n}</strong><em>{c.kind}</em><span>{c.p}</span></span></a>
+      ))}</div>
+      <p class="more"><a href="/portfolio/">See the full portfolio</a></p>
+    </div>
+  </section>
+
+  <section class="ind">
+    <div class="wrap">
+      <h2>Find your industry</h2>
+      <dl>{GROUPS.map(([g, label]) => <div><dt>{label}</dt><dd>{TRADES.filter((x) => (x.g || 'trades') === g).map((x) => <a href={`/web-design/${x.id}/`}>{x.n}</a>)}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="endcta">
+    <div class="wrap">
+      <h2>Rather just talk it through?</h2>
+      <p>Call or text {BIZ.OWNER} at <a href={`tel:${BIZ.TEL}`}>{BIZ.PHONE}</a>. The first conversation is free, and you will talk to the person who does the work.</p>
+      <p><a class="btn" href="/get-free-estimate/" data-cta="blog-home">Get a free website estimate</a></p>
+      <p class="fine">Follow along by <a href="/blog/rss.xml">RSS feed</a>. Read our <a href="/blog/about/editorial-standards/">editorial standards</a>.</p>
+    </div>
+  </section>
+
+  <script>
+    // search and filters: the article list is only downloaded when someone starts using them
+    type P = { t: string; d: string; u: string; c: string; cn: string; i: string; g: string[]; h: string; img: string; m: number; f: boolean; w: string };
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+    const q = $<HTMLInputElement>('bs-q')!, c = $<HTMLSelectElement>('bs-c')!, tag = $<HTMLSelectElement>('bs-t')!, ind = $<HTMLSelectElement>('bs-i'), s = $<HTMLSelectElement>('bs-s')!;
+    const out = $('bs-out')!, list = $('bs-list')!, num = $('bs-n')!, latest = $('latest');
+    let data: Promise<P[]> | undefined;
+    const load = () => (data ??= fetch('/blog/search.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { data = undefined; throw e; }));
+    const el = (tagName: string, text = '', cls = '') => { const e = document.createElement(tagName); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+    let run = 0;
+    const go = async () => {
+      const me = ++run;
+      const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const on = terms.length || c.value || tag.value || ind?.value || s.value !== 'new';
+      out.hidden = !on; if (latest) latest.hidden = !!on;
+      if (!on) return;
+      let all: P[];
+      try { all = await load(); } catch { num.textContent = 'Search could not load. Check your connection, or browse by category above.'; return; }
+      if (me !== run) return;
+      const score = (p: P) => terms.reduce((n, w) => { const hit = (p.t.toLowerCase().includes(w) ? 6 : 0) + (p.g.join(' ').toLowerCase().includes(w) ? 4 : 0) + (p.d.toLowerCase().includes(w) ? 2 : 0) + (p.h.toLowerCase().includes(w) ? 1 : 0); return hit && n >= 0 ? n + hit : -1; }, 0);
+      const found = all.filter((p) => (!c.value || p.c === c.value) && (!tag.value || p.g.includes(tag.value)) && (!ind?.value || p.i === ind.value)).map((p) => ({ p, n: score(p) })).filter((x) => x.n >= 0)
+        .sort((a, b) => (s.value === 'featured' ? Number(b.p.f) - Number(a.p.f) : 0) || b.n - a.n);
+      num.textContent = found.length ? `${found.length} article${found.length === 1 ? '' : 's'}` : 'No articles match. Try a shorter word, or clear a filter.';
+      list.replaceChildren(...found.map(({ p }) => {
+        const row = el('article', '', 'row'), pic = el('picture', '', 'row-pic'), img = document.createElement('img');
+        img.src = p.img; img.alt = ''; img.width = 1600; img.height = 900; pic.append(img);
+        const box = el('div'), h = el('h3'), a = el('a', p.t) as HTMLAnchorElement; a.href = p.u; h.append(a);
+        const meta = el('p', '', 'meta'); meta.append(el('span', p.cn), el('span', `${p.m} min read`), el('span', p.w));
+        box.append(h, el('p', p.d), meta); row.append(pic, box); return row;
+      }));
+    };
+    $<HTMLFormElement>('bs')!.addEventListener('submit', (e) => { e.preventDefault(); go(); });
+    q.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
+    q.addEventListener('input', go);
+    [c, tag, ind, s].forEach((x) => x?.addEventListener('change', go));
+    // latest list: pointing at or tabbing to a title shows its picture alongside
+    document.querySelectorAll<HTMLElement>('#latest .row').forEach((r) => {
+      const show = () => document.querySelectorAll<HTMLElement>('.peek-i').forEach((x) => x.classList.toggle('on', x.dataset.peek === r.dataset.post));
+      r.addEventListener('mouseenter', show); r.addEventListener('focusin', show);
+    });
+  </script>
+</>
+) : (
+<>
+  <div class="bh slim"><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></p><h1>All articles, page {n}</h1></div></div>
+  <section><div class="wrap"><div class="rows">{list.map((p) => <Row post={p} level="h2" />)}</div></div></section>
+</>
+)}
+{pages > 1 && n > 1 && <nav class="wrap pager" aria-label="Pages"><a href={at(n - 1)} rel="prev">Newer articles</a><span>Page {n} of {pages}</span>{n < pages && <a href={at(n + 1)} rel="next">Older articles</a>}</nav>}
+</Base>

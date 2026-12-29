@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "blog:new": "node blog-desk/new.mjs",
+    "blog:check": "node blog-desk/check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
