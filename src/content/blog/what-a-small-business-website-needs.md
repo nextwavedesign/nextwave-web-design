@@ -6,8 +6,8 @@ category: website-development
 industry: All local businesses
 tags: [Website planning, Service pages, Conversion]
 author: mike
-published: 2027-01-06
-draft: true
+published: 2026-12-28
+draft: false
 featured: false
 order: 2
 image: what-to-include

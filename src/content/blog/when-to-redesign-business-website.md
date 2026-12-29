@@ -6,8 +6,8 @@ category: sacramento-web-design
 industry: All local businesses
 tags: [Website redesign, Redirects, Mobile]
 author: mike
-published: 2027-01-13
-draft: true
+published: 2026-12-28
+draft: false
 featured: false
 order: 5
 image: redesign

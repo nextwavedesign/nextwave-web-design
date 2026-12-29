@@ -6,8 +6,8 @@ category: sacramento-web-design
 industry: All local businesses
 tags: [Hiring a designer, Quotes, Domains]
 author: mike
-published: 2027-01-04
-draft: true
+published: 2026-12-28
+draft: false
 featured: true
 order: 1
 image: choose-company

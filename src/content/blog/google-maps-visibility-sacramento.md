@@ -6,8 +6,8 @@ category: local-seo
 industry: All local businesses
 tags: [Google Maps, Google Business Profile, Reviews]
 author: mike
-published: 2027-01-11
-draft: true
+published: 2026-12-28
+draft: false
 featured: false
 order: 4
 image: google-maps

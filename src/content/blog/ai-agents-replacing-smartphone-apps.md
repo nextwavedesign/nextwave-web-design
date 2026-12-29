@@ -6,8 +6,8 @@ category: ai-automation
 industry: All businesses
 tags: [AI agents, Mobile, Human approval]
 author: mike
-published: 2027-01-08
-draft: true
+published: 2026-12-28
+draft: false
 featured: false
 order: 3
 image: ai-agents

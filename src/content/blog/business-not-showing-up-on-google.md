@@ -6,8 +6,8 @@ category: local-seo
 industry: All local businesses
 tags: [Google Search, Search Console, Google Business Profile]
 author: mike
-published: 2027-01-18
-draft: true
+published: 2026-12-28
+draft: false
 featured: false
 order: 6
 image: not-showing

@@ -14,7 +14,7 @@ export const live = (p: Post) => !p.data.draft && day(p.data.published) <= today
 let cache: Promise<Post[]> | undefined;
 export const getPosts = () => (cache ??= getCollection('blog').then((all) => all
   .filter((p) => SHOW_DRAFTS || live(p))
-  .sort((a, b) => +b.data.published - +a.data.published)));
+  .sort((a, b) => +b.data.published - +a.data.published || a.data.order - b.data.order))); // newest first, then by `order`
 
 export const url = (p: Post | string) => `/blog/${typeof p === 'string' ? p : p.id}/`;
 export const catUrl = (c: Category | string) => `/blog/category/${typeof c === 'string' ? c : c.id}/`;
