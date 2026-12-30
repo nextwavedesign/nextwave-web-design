@@ -3,17 +3,17 @@ import { TYPE_LABEL, HOVER, NO_PHONE, type Project } from '../data/portfolio';
 interface Props { p: Project; big?: boolean; eager?: boolean; sizes?: string }
 const { p, eager = false, sizes = '(max-width: 760px) 92vw, 560px' } = Astro.props;
 const img = `/images/portfolio/shots/${p.id}`;
-const service = p.filters.includes('3d') ? 'Interactive 3D website' : 'Website design';
+const service = p.section === 'software' || p.id === 'leads' ? 'Custom software' : p.filters.includes('3d') ? 'Interactive 3D website' : 'Website design';
 const quote = `/get-free-estimate/?service=${encodeURIComponent(service)}&like=${encodeURIComponent(p.name)}`;
 const out = p.url.startsWith('http');
 const ext = out ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <article class="pj" data-id={p.id} data-cats={p.filters.join(' ')}>
-  <a class="pj-v" href={p.url} {...ext} tabindex="-1">
+  <a class="pj-v" href={p.url} {...ext} data-ev="view_demo" tabindex="-1">
     <span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="pj-scr">
       <img src={`${img}-d-sm.webp`} srcset={`${img}-d-sm.webp 640w, ${img}-d.webp 1280w`} sizes={sizes} width="1280" height="613"
-        alt={`${p.name}: ${p.kind.charAt(0).toLowerCase() + p.kind.slice(1)} on a computer screen`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        alt={`${p.name}: ${p.kind.charAt(0).toLowerCase() + p.kind.slice(1)} on a computer screen`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
       {HOVER.has(p.id) && <img class="pj-2" data-src={`${img}-s.webp`} alt="" width="775" height="370" />}
     </span>
     {!NO_PHONE.has(p.id) && <img class="pj-ph" src={`${img}-m.webp`} width="330" height="742" alt={`${p.name} on a phone`} loading="lazy" decoding="async" />}
@@ -29,8 +29,8 @@ const ext = out ? { target: '_blank', rel: 'noopener' } : {};
       <p><strong>{p.kind}.</strong> {p.about}</p>
     </details>
     <div class="pj-b">
-      <a class="pj-go" href={p.url} {...ext}>{p.type === 'demo' ? 'Try the demo' : 'View live website'}<span class="sr">: {p.name}</span></a>
-      <a class="pj-like" href={quote}>{p.type === 'demo' ? 'Ask for one like this' : 'Get a website like this'}<span class="sr">: {p.name}</span></a>
+      <a class="pj-go" href={p.url} {...ext} data-ev="view_demo">{p.type === 'demo' ? 'Try the demo' : 'View live website'}<span class="sr">: {p.name}</span></a>
+      <a class="pj-like" href={quote} data-ev="like_this">{p.type === 'demo' ? 'Ask for one like this' : 'Get a website like this'}<span class="sr">: {p.name}</span></a>
     </div>
     <a class="pj-l" href={p.link[1]}>{p.link[0]} →</a>
   </div>

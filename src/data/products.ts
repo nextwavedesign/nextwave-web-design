@@ -76,7 +76,7 @@ const ALL: Product[] = [
       { src: '/images/software/bb-model', alt: 'BioBridge AI comparing predicted with measured cell viability, showing error, bias and correlation' },
     ],
     demo: { href: '/demos/biobridge/', label: 'Run BioBridge AI', note: 'Synthetic data. Your own files stay in your browser.' },
-    page: '/biotechnology-software-development/',
+    page: '/software-development/biobridge-ai/',
   },
   {
     id: 'nextwave-leads', name: 'NextWave Leads', tagline: 'Newly licensed local businesses, with a call desk',

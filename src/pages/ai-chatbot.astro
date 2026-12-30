@@ -115,15 +115,15 @@ const schema = {
   call.addEventListener('click', () => { lead.hidden = !lead.hidden; call.setAttribute('aria-expanded', String(!lead.hidden)); if (!lead.hidden) lead.querySelector('input')!.focus(); });
   lead.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const b = lead.querySelector('button')!, f = new FormData(lead); b.disabled = true;
+    const b = lead.querySelector('button')!, f = new FormData(lead); if (b.disabled || lead.hidden) return; b.disabled = true;
     const asked = turns.filter((t) => t.role === 'user').map((t) => `- ${t.content}`).join('\n');
     let ok = false;
     try {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.get('name'), phone: f.get('phone'), nw_trap: f.get('nw_trap'), city: '', svc: 'Website chat', msg: `Sent from the AI chatbot page.${asked ? `\nThey asked:\n${asked}` : ''}` }) });
-      ok = r.ok && (await r.json()).ok;
+      ok = r.ok && (await r.json()).delivered === true;
     } catch { /* shown below */ }
     b.disabled = false;
-    if (ok) { lead.hidden = true; call.hidden = true; say('Got it. We will call or text you soon.', 'b'); }
+    if (ok) { (window as any).gtag?.('event', 'generate_lead', { form_type: 'chatbot' }); lead.hidden = true; call.hidden = true; say('Got it. We will call or text you soon.', 'b'); }
     else say(`That did not send. Check the number and try again, or call or text ${data.phone}.`, 'b');
   });
   new IntersectionObserver(([e]) => bot.querySelector('.robot')!.classList.toggle('off', !e.isIntersecting)).observe(bot);

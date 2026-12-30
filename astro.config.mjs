@@ -10,6 +10,7 @@ const changed = Object.fromEntries(live.map((p) => [`/blog/${p.slug}/`, p.update
 const newest = Object.values(changed).sort().at(-1);
 const inSitemap = (page) => {
   const path = new URL(page).pathname;
+  if (path.startsWith('/demos/') || path.startsWith('/samples/') || path === '/404/') return false;
   const category = path.match(/^\/blog\/category\/([^/]+)\/$/)?.[1];
   if (category) return live.filter((p) => p.category === category).length >= THIN;
   const article = path.match(/^\/blog\/([^/]+)\/$/)?.[1];
@@ -21,6 +22,6 @@ export default defineConfig({
   site: BIZ.URL,
   integrations: [
     // real change dates only (see UPDATED in config.ts)
-    sitemap({ customPages: [BIZ.URL + '/demos/biobridge/'], filter: inSitemap, serialize: (item) => { const path = new URL(item.url).pathname; const d = UPDATED[path] || changed[path] || (path === '/blog/' ? newest : undefined); return d ? { ...item, lastmod: d } : item; } }),
+    sitemap({ filter: inSitemap, serialize: (item) => { const path = new URL(item.url).pathname; const d = UPDATED[path] || changed[path] || (path === '/blog/' ? newest : undefined); return d ? { ...item, lastmod: d } : item; } }),
   ],
 });

@@ -7,3 +7,9 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Interactive samples are inspectable but not search landing pages.
+/demos/*
+  X-Robots-Tag: noindex, follow
+/samples/*
+  X-Robots-Tag: noindex, follow

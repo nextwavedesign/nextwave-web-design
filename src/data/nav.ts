@@ -8,7 +8,7 @@ export const MENUS: Menu[] = [
     ['By industry', [['Contractors', '/web-design/general-contractors/'], ['Dentists', '/web-design/dentists/'], ['Restaurants', '/web-design/restaurants/'], ['Law firms', '/web-design/law-firms/'], ['Real estate', '/web-design/real-estate-agents/'], ['Every industry', '/web-design/']]],
   ] },
   { label: 'Software', href: '/software-development/', id: 'software', also: ['/software-development', '/biotechnology-software-development', '/scientific-software-development', '/laboratory-software-development', '/pharmaceutical-software-development'], cols: [
-    ['Software development', [['Custom software development', '/software-development/'], ['NextWave AI Headquarters', '/software-development/ai-headquarters/'], ['Run the BioBridge AI demo', '/demos/biobridge/']]],
+    ['Software development', [['Custom software development', '/software-development/'], ['NextWave AI Headquarters', '/software-development/ai-headquarters/'], ['BioBridge AI research software demo', '/software-development/biobridge-ai/']]],
     ['By field', [['Biotechnology', '/biotechnology-software-development/'], ['Laboratory', '/laboratory-software-development/'], ['Pharmaceutical', '/pharmaceutical-software-development/'], ['Scientific', '/scientific-software-development/']]],
   ] },
   { label: 'AI Solutions', href: '/ai-software-development/', id: 'ai', also: ['/ai-software-development', '/ai-chatbot', '/services/ai-business-automation'], cols: [

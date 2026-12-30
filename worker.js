@@ -65,12 +65,14 @@ export default {
     if (url.pathname === '/api/chat') return chat(request, env, url);
     if (url.pathname !== '/api/lead') return new Response('Not found', { status: 404 });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+    if (request.headers.get('Origin') !== url.origin) return new Response('Forbidden', { status: 403 });
 
     let d;
     try { d = await request.json(); } catch { return new Response('Bad request', { status: 400 }); }
 
     // hidden "website" box: real visitors leave it empty, bots fill it in
-    if (d.nw_trap) return Response.json({ ok: true });
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return Response.json({ ok: false }, { status: 400 });
+    if (d.nw_trap) return Response.json({ ok: true, delivered: false });
 
     // one visitor can send a few requests a minute, not dozens
     if (tooMany('lead ' + (request.headers.get('CF-Connecting-IP') || 'none'), 5)) return Response.json({ ok: false, error: 'slow' }, { status: 429 });
@@ -120,7 +122,7 @@ export default {
 
     try {
       await env.LEADS.send(new EmailMessage(FROM, TO, raw));
-      return Response.json({ ok: true });
+      return Response.json({ ok: true, delivered: true });
     } catch (e) {
       return Response.json({ ok: false, error: 'send' }, { status: 502 });
     }

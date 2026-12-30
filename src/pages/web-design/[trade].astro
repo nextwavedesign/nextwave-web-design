@@ -3,12 +3,16 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CityChips from '../../components/CityChips.astro';
 import Cta from '../../components/Cta.astro';
+import { INDUSTRY_GROWTH } from '../../data/industry-growth';
 import { BIZ, TRADES, lc, sc } from '../../config';
 
 export function getStaticPaths() {
   return TRADES.map((t) => ({ params: { trade: t.id }, props: { t } }));
 }
 const { t } = Astro.props;
+const growth = INDUSTRY_GROWTH[t.id];
+if (!growth) throw new Error('Missing industry copy: ' + t.id);
+const qa = [...(t.qa || []), growth.faq];
 const first = lc(t.services[0]);
 const low = lc(t.kw);
 const who = t.who || lc(t.n);
@@ -24,7 +28,7 @@ const schema = {
   '@graph': [
     { '@type': 'Service', name: title, serviceType: `${t.kw} website design`, description: t.intro || t.note, url, audience: { '@type': 'BusinessAudience', name: who }, areaServed: [{ '@type': 'City', name: `${BIZ.CITY}, ${BIZ.ST}` }, { '@type': 'Country', name: 'United States' }], provider: { '@id': `${BIZ.URL}/#business` } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Who we serve', `${BIZ.URL}/web-design/`], [t.n, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-    ...(t.qa ? [{ '@type': 'FAQPage', mainEntity: t.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+    ...(qa.length ? [{ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],
 };
 ---
@@ -45,14 +49,17 @@ const schema = {
           <span><strong>{t.sample.n}</strong><span style="padding:0">{t.sample.t}</span><b>{t.sample.url.startsWith('/portfolio') ? 'Read how it is built →' : 'Open the site →'}</b></span>
         </a>
       </>}
+      <h2 style="margin-top:2.5rem">Plan a website around your customers</h2>
+      <div class="feat f2"><div><h3>From visit to inquiry</h3><p>{growth.conversion}</p></div><div><h3>Trust, usability and search visibility</h3><p>{growth.proof}</p></div></div>
+      <p class="muted">Compare <a href="/services/website-design/">our website design service</a>, <a href="/services/local-seo/">local SEO options</a> and <a href="/website-cost-sacramento/">the website cost guide</a>. The final scope depends on the content, integrations and features you need.</p>
       <h2 style="margin-top:2.5rem">Pages we build for your business</h2>
       <ul class="ck-list">{t.services.map((s) => <li>{s}</li>)}</ul>
       <h2 style="margin-top:2rem">Searches your customers make</h2>
       <ul class="ck-list">{find.map((s) => <li>{s}</li>)}</ul>
       <p class="muted">We aim to help you show up for searches like these and the same searches in nearby cities.</p>
-      {t.qa && <>
+      {qa.length > 0 && <>
         <h2 style="margin-top:2rem">Common questions about {low} websites</h2>
-        <div>{t.qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
         <p class="muted" style="margin-top:1rem">Wondering about cost? See <a href="/pricing/">website packages and pricing</a>.</p>
       </>}
       {more.length > 0 && <>

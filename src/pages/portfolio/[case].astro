@@ -18,7 +18,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       <div>
         <h2>What it needed to do</h2>
         <p>{c.goal}</p>
-        <a class="btn" href={c.url} target="_blank" rel="noopener">Open the live site</a>
+        <a class="btn" href={c.url} target="_blank" rel="noopener" data-ev="view_demo">Open the site</a>
+        <p><a href={`/get-free-estimate/?service=Website%20design&like=${encodeURIComponent(c.n)}`} data-ev="like_this">Request a website like this</a></p>
       </div>
       <img class="cs-i" src={`/images/portfolio/${c.img}.webp`} alt={`${c.n} website shown on a laptop and a phone`} width="1200" height="765" decoding="async" />
     </div>

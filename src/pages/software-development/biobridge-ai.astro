@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import Shot from '../../components/Shot.astro';
+import { BIZ } from '../../config';
+import { byId } from '../../data/products';
+const p = byId('biobridge-ai');
+const url = BIZ.URL + '/software-development/biobridge-ai/';
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebPage', '@id': url + '#product-overview', name: 'BioBridge AI prototype', description: p.solution, url, about: { '@type': 'SoftwareApplication', name: p.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', description: p.solution } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', BIZ.URL + '/'], ['Software development', BIZ.URL + '/software-development/'], [p.name, url]].map(([name,item], i) => ({ '@type': 'ListItem', position: i+1, name,item })) }
+] };
+---
+<Base title="BioBridge AI – Laboratory Data Quality Software Demo" description="Explore NextWave’s BioBridge AI prototype for laboratory data validation, model comparison and traceable reporting. Run a demo with synthetic data." extraSchema={schema}>
+  <PageHead eyebrow="Software prototype" title="BioBridge AI: laboratory data quality and reporting" text="Explore an early browser-based research software prototype, built to help teams inspect data, review changes and compare results." crumbs={[['Software development','/software-development/'],['BioBridge AI','/software-development/biobridge-ai/']]} />
+  <section><div class="wrap two"><div>
+    <h2>From inconsistent files to a reviewable report</h2>
+    <p>{p.problem} {p.solution}</p>
+    <p>Built for exploration by biotechnology, pharmaceutical and research teams, the demonstration uses synthetic sample data. It is not validated for regulated, GxP, diagnostic or clinical use. No regulatory compliance certification is claimed.</p>
+    <p class="rc"><a class="btn" href="/demos/biobridge/" data-ev="view_demo">Run BioBridge AI</a> <a class="btn alt" href="/software-development/?product=biobridge-ai#project" data-ev="demo_request">Discuss a research workflow</a></p>
+  </div><div class="bb-shot"><Shot src={p.shots[0].src} alt={p.shots[0].alt} eager={true} sizes="(max-width: 760px) 92vw, 600px" /></div></div></section>
+  <section class="band"><div class="wrap"><h2>What the demonstration shows</h2><ul class="ck-list">{p.features.map(f => <li>{f}</li>)}</ul>
+    <p>Start with the demonstration data to see how the review workflow works. The browser demo processes files locally; avoid using confidential, identifiable or regulated data for exploration.</p>
+  </div></section>
+  <section><div class="wrap two"><div><h2>Review choices before comparing results</h2><p>Inspect quality findings, review suggested changes and compare model predictions against measurements. The example reports metrics together rather than relying on one score.</p><p>For a production application, we would define the input formats, validation rules, data controls, testing and approval requirements with your team before building. A working prototype is not a validated laboratory information system.</p></div><div class="bb-shot"><Shot src={p.shots[1].src} alt={p.shots[1].alt} sizes="(max-width: 760px) 92vw, 600px" /></div></div></section>
+  <section class="band"><div class="wrap"><h2>Related development services</h2><ul class="chips"><li><a href="/software-development/">Custom software development</a></li><li><a href="/biotechnology-software-development/">Biotechnology software</a></li><li><a href="/laboratory-software-development/">Laboratory workflow software</a></li><li><a href="/scientific-software-development/">Scientific software development</a></li></ul></div></section>
+  <Cta />
+</Base>
+
+<style>
+  .bb-shot { min-width:0; max-width:100%; }
+  .bb-shot :global(picture) { display:block; max-width:100%; }
+  .bb-shot :global(img) { display:block; width:100%; height:auto; border-radius:8px; }
+  .two > div { min-width:0; }
+</style>

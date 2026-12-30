@@ -211,7 +211,7 @@ export const PROJECTS: Project[] = [
     short: 'Cleans and checks lab data in your browser, then compares model predictions with measurements.',
     features: ['Data quality checks', 'Model evaluation', 'Audit trail', 'Report export'],
     about: 'An early demonstration build of research software, running on invented sample data. It is not validated software and is not for clinical or regulated use.',
-    link: ['Custom software development', '/software-development/'] },
+    link: ['BioBridge AI product overview', '/software-development/biobridge-ai/'] },
   { id: 'chatbot', name: 'NextWave AI Chatbot', section: 'software', type: 'demo', industry: 'AI customer service',
     score: [20, 13, 17, 14, 9, 10], filters: ['ai'],
     url: '/ai-chatbot/', kind: 'AI chatbot demo',

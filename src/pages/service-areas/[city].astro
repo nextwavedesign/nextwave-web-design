@@ -6,6 +6,7 @@ import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
 import { BIZ, CITIES, CITY_INFO, slug } from '../../config';
 import { CITY_COPY } from '../../data/cities';
+import { CITY_GROWTH } from '../../data/city-growth';
 import { CITY_MORE } from '../../data/city-more';
 import { AREAS } from '../../data/areas';
 import { PROJECTS, TYPE_LABEL } from '../../data/portfolio';
@@ -17,7 +18,8 @@ const { c } = Astro.props;
 const info = CITY_INFO[c];
 const copy = CITY_COPY[c];
 const more = CITY_MORE[c];
-const qa = more ? [copy.qa, ...more.qa] : [copy.qa];
+const growth = CITY_GROWTH[c];
+const qa = more ? [copy.qa, ...more.qa] : growth ? [copy.qa, growth.faq] : [copy.qa];
 const work = (more?.work ?? []).map(([id, why]) => { const p = PROJECTS.find((x) => x.id === id); if (!p) throw new Error(`data/city-more.ts: there is no project called ${id}`); return { p, why }; });
 // smaller places nearby that do not have their own page
 const also = AREAS.filter((a) => a.see === c).map((a) => a.n);
@@ -34,7 +36,7 @@ const schema = {
   '@graph': [
     { '@type': 'Service', name: `Web design in ${c}, CA`, serviceType: more ? ['Website design', 'Local SEO', 'Custom software development', 'AI and business automation'] : 'Website design and local SEO', url, areaServed: { '@type': 'City', name: `${c}, CA` }, provider: { '@id': `${BIZ.URL}/#business` } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${BIZ.URL}/`], ['Service Areas', `${BIZ.URL}/service-areas/`], [c, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-    ...(more ? [{ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+    ...(qa.length ? [{ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],
 };
 ---
@@ -46,7 +48,7 @@ const schema = {
       <div class="wrap">
         <p class="lede">{copy.about}</p>
         <p class="rc"><a class="btn" href={estimate} data-ev="estimate_request" data-label={`City page: ${c}`}>Get a free estimate</a><a class="btn alt" href={`tel:${BIZ.TEL}`}>Call {BIZ.PHONE}</a><a class="btn alt" href={sms}>Text us</a></p>
-        <h2 style="margin-top:3.2rem">What we would put on a {c} website</h2>
+        <h2 style="margin-top:3.2rem">What we would put on your {c} website</h2>
         <div class="feat">{copy.ideas.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
       </div>
     </section>
@@ -106,15 +108,22 @@ const schema = {
   <section>
     <div class="wrap">
       <p class="muted" style="max-width:44rem;font-size:1.12rem">{copy.about}</p>
-      <h2 style="margin-top:2.5rem">What we would put on a {c} website</h2>
+      <h2 style="margin-top:2.5rem">What we would put on your {c} website</h2>
       <div class="feat">{copy.ideas.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
       <p style="margin-top:2rem"><a class="btn" href={estimate} data-ev="estimate_request" data-label={`City page: ${c}`}>Get a free estimate in {c}</a></p>
     </div>
   </section>
+  {growth && <section class="band"><div class="wrap">
+    <h2>{growth.heading}</h2><p class="muted" style="max-width:70ch">{growth.intro}</p>
+    <div class="feat f2">{growth.links.map(([label, href, text]) => <div><h3><a href={href}>{label}</a></h3><p>{text}</p></div>)}</div>
+    <h2 style="margin-top:2rem">How we would approach your website</h2><p class="muted" style="max-width:70ch">{growth.plan}</p>
+    <p><a href={growth.example[1]}>{growth.example[0]}</a> — {growth.example[2]}</p>
+    <p>Compare <a href="/pricing/">website packages</a> or <a href={estimate}>request a project estimate for {c}</a>. We work from Sacramento and do not claim an office in {c}.</p>
+  </div></section>}
   <section class="band">
     <div class="wrap">
-      <h2>Quick answer for {c} businesses</h2>
-      <details open><summary>{copy.qa[0]}</summary><p>{copy.qa[1]}</p></details>
+      <h2>Questions for {c} businesses</h2>
+      {qa.map(([q,a],i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
       <p class="muted" style="margin-top:1.6rem;max-width:44rem">See <a href="/services/website-design/">small business website design</a>, <a href="/services/local-seo/">local SEO and Google Business Profile help</a>, <a href="/pricing/">pricing</a> or <a href="/web-design/">websites by industry</a>.</p>
       <p class="muted">Nearby: {info.near.map((n, i) => <><a href={`/service-areas/${slug(n)}/`}>{n}</a>{i < info.near.length - 1 ? ', ' : ''}</>)}. {also.length > 0 && <>We also work in {also.join(' and ')}. </>}<a href="/service-areas/">See every city we serve</a>.</p>
     </div>

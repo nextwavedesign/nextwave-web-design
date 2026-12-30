@@ -24,6 +24,8 @@ const hasBlog = (await getPosts()).length > 0;
 const menus = hasBlog ? MENUS.map((m) => (m.id === 'about' ? { ...m, also: [...(m.also ?? []), '/blog'], cols: m.cols?.map(([h, links]) => [h, links.flatMap((l) => (l[1] === '/about-us/' ? [l, ['Blog', '/blog/']] : [l]))]) } : m)) as typeof MENUS : MENUS;
 const footer = FOOTER.map(([h, links]) => [h, hasBlog && h === 'Company' ? links.flatMap((l) => (l[1] === '/about-us/' ? [l, ['Blog', '/blog/']] : [l])) : links]) as typeof FOOTER;
 const { title, description: rawDesc, home = false, faqSchema = false, extraSchema, ogImage = '/images/share.jpg', noindex = false, canonicalUrl, article, feed = false, pageType = 'WebPage' } = Astro.props;
+const configuredGA4 = (import.meta.env.PUBLIC_GA4_ID || BIZ.GA4_ID || '').trim();
+const ga4Id = /^G-[A-Z0-9]+$/.test(configuredGA4) ? configuredGA4 : '';
 const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
 // the business name is left off when it would push the title past what Google usually shows
 const withName = `${title} | ${BIZ.SHORT}`;
@@ -101,20 +103,34 @@ const faq = {
     <script type="application/ld+json" set:html={JSON.stringify(webpage)} />
     {extraSchema && <script type="application/ld+json" set:html={JSON.stringify(extraSchema)} />}
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faq)} />}
-    {BIZ.GA4_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${BIZ.GA4_ID}`} />}
-    {BIZ.GA4_ID && <script is:inline define:vars={{ id: BIZ.GA4_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', id);
-      // count calls, texts and emails
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');
-        if (a) return window.gtag('event', 'contact_click', { method: a.getAttribute('href').split(':')[0] });
-        // demo views, demo requests and estimate buttons carry a data-ev name; no personal details are sent
-        const d = e.target.closest && e.target.closest('[data-ev]');
-        if (d) window.gtag('event', d.dataset.ev, { label: d.dataset.label || document.title });
-      });
+    {ga4Id && !noindex && <script is:inline define:vars={{ id: ga4Id }}>
+      // Only send anonymous, fixed event categories. Never send contact details,
+      // form values, text messages, chat contents or query-string values.
+      if (location.hostname === 'nextwavedigitaldesign.com') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        const safeUrl = (raw) => { try { const u = new URL(raw); return u.origin + u.pathname; } catch { return ''; } };
+        window.gtag('js', new Date());
+        window.gtag('config', id, {
+          page_location: safeUrl(location.href), page_referrer: safeUrl(document.referrer),
+          allow_google_signals: false, allow_ad_personalization_signals: false
+        });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+        document.head.appendChild(tag);
+        const contactEvents = { tel: 'phone_click', sms: 'sms_click', mailto: 'email_click' };
+        const clickEvents = { view_demo: 'portfolio_demo_click', like_this: 'estimate_click', estimate_request: 'estimate_click', demo_request: 'demo_request_click', consultation_request: 'consultation_click' };
+        document.addEventListener('click', (e) => {
+          const el = e.target.closest?.('a, [data-ev]');
+          if (!el) return;
+          const href = el.getAttribute('href') || '';
+          const method = href.split(':')[0];
+          const ev = contactEvents[method] || clickEvents[el.dataset.ev]
+            || (href.startsWith('/get-free-estimate/') ? 'estimate_click' : '');
+          if (ev) window.gtag('event', ev, { page_location: safeUrl(location.href) });
+        });
+      }
     </script>}
   </head>
   <body>
@@ -229,12 +245,18 @@ const faq = {
         if (svc && [...svc.options].some((o) => o.value === q.get('service'))) svc.value = q.get('service')!;
         if (city && q.get('city')) city.value = q.get('city')!;
         const msg = form.elements.namedItem('msg') as HTMLTextAreaElement | null;
+        form.parentElement?.querySelector('[data-retry]')?.addEventListener('click', () => {
+          form.style.display = '';
+          (form.parentElement!.querySelector('.done') as HTMLElement).style.display = 'none';
+          form.querySelector('button')?.focus();
+        });
         const like = q.get('like'); // from "Get a website like this" on the portfolio
         if (msg && like && !msg.value) msg.value = `I would like a website like ${like.slice(0, 60)}.`;
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const f = new FormData(form);
           const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+          if (btn?.disabled) return;
           if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
           const box = form.parentElement!;
           const show = (cls: string) => {
@@ -247,25 +269,18 @@ const faq = {
           const mailto = (to?: string) => `mailto:${to}?subject=${encodeURIComponent('Estimate request from ' + f.get('name'))}&body=${encodeURIComponent(text)}`;
           box.querySelectorAll<HTMLAnchorElement>('.sms').forEach((a) => { a.href = sms; });
           box.querySelectorAll<HTMLAnchorElement>('.mail').forEach((a) => { a.href = mailto(a.dataset.to); });
-          const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && matchMedia('(pointer:coarse)').matches);
-          // copy to the owner's email in the background (works on any device)
-          const sent = fetch('/api/lead', {
+          // Wait for actual delivery before showing success or counting a lead.
+          const sent = await fetch('/api/lead', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify(Object.fromEntries(f.entries())),
-          }).then((r) => {
-            if (r.ok) (window as any).gtag?.('event', 'generate_lead', { service: f.get('svc'), city: String(f.get('city') || '').slice(0, 60) });
-            return r.ok;
-          }).catch(() => false);
-          if (phone) {
-            // phones: open their text app with the request filled in
-            show('txt');
-            setTimeout(() => { window.location.href = sms; }, 200);
-          } else if (await sent) {
+          }).then(async (r) => r.ok && (await r.json()).delivered === true).catch(() => false);
+          if (sent) {
+            (window as any).gtag?.('event', 'generate_lead', { form_type: 'estimate' });
             show('ok');
           } else {
             show('fb');
-            setTimeout(() => { window.location.href = mailto(form.parentElement?.querySelector<HTMLAnchorElement>('.mail')?.dataset.to); }, 200);
+            if (btn) { btn.disabled = false; btn.textContent = 'Send my request'; }
           }
         });
       });
