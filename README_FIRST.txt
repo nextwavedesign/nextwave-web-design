@@ -1,41 +1,25 @@
-NEXTWAVE LEGAL INTELLIGENCE — BIOBRIDGE-STYLE WEBSITE UPDATE
+NEXTWAVE LEGAL INTELLIGENCE – NARRATED VIDEO UPDATE
 
-Use this package with the EXISTING nextwave-web-design GitHub directory.
-Do not create a new repository. The actual PC application is NOT included.
+This is an update to the existing Astro website, not a new repository.
+1. Extract this ZIP anywhere outside your website repository.
+2. Double-click UPDATE_LEGAL_VIDEO.bat. It will find your existing
+   Documents\GitHub\nextwave-web-design folder and verify the previous update.
+3. Confirm Y. The script backs up any replaced files and stops on unexpected
+   customizations rather than overwriting them.
+4. In your existing repo, review the changes in GitHub Desktop. Run npm run build
+   from that repo, then commit and push to your normal deployment branch.
+5. Once Cloudflare finishes, visit:
+   https://nextwavedigitaldesign.com/software-development/
+   https://nextwavedigitaldesign.com/software-development/legal-intelligence/
+   https://nextwavedigitaldesign.com/demos/legal-intelligence/
+   Press play to hear the narration; captions are available in the player.
 
-WINDOWS:
-1. Extract this ZIP to Downloads (or another folder outside GitHub).
-2. Remove only the old "legal-intelligence" folder and "DEPLOY_README" that
-   were copied from the earlier standalone premium showcase into the root
-   of the website repository. Do not delete src, public, or any site files.
-   Keep your original standalone ZIP as a backup if desired.
-3. Double-click ADD_TO_NEXTWAVE.bat. It locates
-   Documents\GitHub\nextwave-web-design, checks the project, and asks
-   before applying the updates. If a different repository path is used,
-   type it when prompted. The script requires Node.js.
-4. If the check reports a conflict, STOP and ask Claude Code to merge
-   the update against current files. Do not overwrite the website.
-5. Review the changes in GitHub Desktop. Run npm run build inside the
-   website repository and preview the new product page and demo.
-6. Commit and push using your existing website deployment process.
-   This installer does not automatically deploy or commit.
+The portfolio preview is a full-width video on desktop; the product hero and
+interactive demo are full width too. Visitors can update sample statuses,
+review fictional evidence and see live recalculated counts. Changes are held
+in session memory only. No PC app source, real client data, server actions,
+file uploads or software logins are included.
 
-NEW PRODUCT PAGE:
-https://nextwavedigitaldesign.com/software-development/legal-intelligence/
-
-READ-ONLY DEMO:
-https://nextwavedigitaldesign.com/demos/legal-intelligence/
-
-The product page follows the same existing Base, PageHead, Shot and Cta
-components as your BioBridge page. It appears under Software on the
-existing site's header/footer and the Software development flagship listing.
-The guided demo opens from the product page and the existing demo component.
-All screenshots and metrics are fictional. No interactive PC app, uploads,
-live AI, credentials or executable downloads are included.
-
-If using Claude Code: provide this ZIP and ask Claude to run
-  node apply-update.mjs "C:\Users\Michael\Documents\GitHub\nextwave-web-design" --check
-then run without --check after confirming the merge. The script is intentionally
-guarded by matching the site's current structure and refuses to overwrite
-different existing product/demo files. After applying, run npm run build
-and check the two routes, navigation, mobile layout, video, and other products.
+If the update stops because a file changed, ask your coding assistant to merge
+the payload plus the single conditional video block from apply-video-update.mjs
+into the current source, preserving your other site changes.
