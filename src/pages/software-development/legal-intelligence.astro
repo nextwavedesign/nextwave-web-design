@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import Shot from '../../components/Shot.astro';
+import { BIZ } from '../../config';
+import { byId } from '../../data/products';
+const p = byId('legal-intelligence');
+const url = BIZ.URL + '/software-development/legal-intelligence/';
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebPage', '@id': url + '#product-overview', name: p.name + ' desktop software concept', description: p.solution, url },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', BIZ.URL + '/'], ['Software development', BIZ.URL + '/software-development/'], [p.name, url]].map(([name,item], i) => ({ '@type': 'ListItem', position: i+1, name,item })) }
+] };
+---
+<Base title="NextWave Legal Intelligence – Law Firm Operations Software" description="Explore the NextWave Legal Intelligence Windows desktop concept for medical records, evidence timelines, case workflow and operational reporting. Watch a fictional-data demo." extraSchema={schema}>
+  <PageHead eyebrow="Desktop software · In development" title="NextWave Legal Intelligence: legal operations, reimagined" text="A dedicated Windows desktop software concept for document-intensive law firms, designed to bring case workflows, evidence review, records requests and operational reporting together." crumbs={[['Software development','/software-development/'],['NextWave Legal Intelligence','/software-development/legal-intelligence/']]} />
+  <section class="legal-hero"><div class="wrap two">
+    <div class="legal-copy">
+      <h2>From complex records to clear operational decisions</h2>
+      <p>{p.problem} {p.solution}</p>
+      <p>Designed for elder abuse, personal injury, wrongful death and other document-intensive legal practices. The public walkthrough uses fictional data only; the actual PC application is separate and still in development.</p>
+      <p class="rc"><a class="btn" href="/demos/legal-intelligence/" data-ev="view_demo">Explore Legal Intelligence demo</a> <a class="btn alt" href="/software-development/?product=legal-intelligence#project" data-ev="demo_request">Discuss a legal workflow</a></p>
+    </div>
+    <div class="legal-shot"><Shot src={p.shots[0].src} alt={p.shots[0].alt} eager={true} sizes="(max-width: 760px) 92vw, 600px" /></div>
+  </div></section>
+  <section class="band legal-video" id="preview"><div class="wrap">
+    <div class="legal-title"><div><p class="eyebrow">Product walkthrough</p><h2>See the desktop concept in action</h2></div><p>28-second silent preview · fictional case data</p></div>
+    <div class="legal-player"><video controls playsinline preload="metadata" width="1280" height="720" poster="/demos/legal-intelligence/assets/preview-poster.png" aria-label="Legal Intelligence 28-second concept video"><source src="/demos/legal-intelligence/assets/nextwave-legal-preview.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
+    <details><summary>Video description</summary><p>The walkthrough illustrates the executive overview, records tracker, source-linked evidence timeline, case exceptions and reporting targets. All records and example metrics are fictional.</p></details>
+    <p class="rc"><a class="btn" href="/demos/legal-intelligence/" data-ev="view_demo">Explore the guided demo</a></p>
+  </div></section>
+  <section><div class="wrap"><h2>What the demonstration shows</h2>
+    <ul class="ck-list">{p.features.map(f => <li>{f}</li>)}</ul>
+    <p>Move through the public demo's preset screens to see how the planned desktop application could support an office. It is a read-only concept presentation: no logins, case editing, file upload, real AI processing or software download.</p>
+  </div></section>
+  <section class="band"><div class="wrap two"><div>
+    <h2>Make missing records and case delays easier to see</h2><p>Track provider requests, outstanding documents, task ownership and time-sensitive obligations. The concept surfaces exceptions without attempting to determine legal deadlines independently.</p><p>Follow-up drafts and workflow escalations are intended for authorized staff review.</p>
+  </div><div class="legal-shot"><Shot src={p.shots[1].src} alt={p.shots[1].alt} sizes="(max-width: 760px) 92vw, 600px" /></div></div></section>
+  <section><div class="wrap two"><div>
+    <h2>Review the evidence, not just a summary</h2><p>Present events with source-page references and a review status so staff can check the underlying records. AI-assisted extraction is a planned aid, not independent legal or medical judgment.</p><p>For a production deployment, define security, source verification, permissions, data retention and quality measures together with the firm before real information is processed.</p>
+  </div><div class="legal-shot"><Shot src={p.shots[2].src} alt={p.shots[2].alt} sizes="(max-width: 760px) 92vw, 600px" /></div></div></section>
+  <section class="band"><div class="wrap two"><div>
+    <h2>Measure the results of improvements</h2><p>Compare manually established baselines with pilot outcomes such as time per request, quality, completion rate, workload and utilization. The screenshots use illustrative targets, not verified savings.</p><p>The public demo is not a production legal system and does not claim certification, compliance or validated business outcomes.</p>
+  </div><div class="legal-shot"><Shot src={p.shots[3].src} alt={p.shots[3].alt} sizes="(max-width: 760px) 92vw, 600px" /></div></div></section>
+  <section><div class="wrap"><h2>Related development services</h2><ul class="chips"><li><a href="/software-development/">Custom software development</a></li><li><a href="/ai-software-development/">AI software development</a></li><li><a href="/web-design/law-firms/">Law firm website design</a></li><li><a href="/services/ai-business-automation/">Business automation</a></li></ul></div></section>
+  <Cta />
+</Base>
+<style>
+.legal-shot,.two>div{min-width:0;max-width:100%}
+.legal-shot :global(picture){display:block;max-width:100%}
+.legal-shot :global(img){display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(85,105,130,.35);box-shadow:0 16px 55px #07111d22}
+.legal-hero{background:radial-gradient(ellipse at 100% 20%,rgba(60,140,220,.12),transparent 65%)}
+.legal-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.legal-title h2{margin-bottom:0}
+.legal-title p{font-size:.85rem;margin:0}
+.legal-player{max-width:1080px;margin:0 auto 15px;background:#081323;border:1px solid #3c526c;border-radius:13px;overflow:hidden;box-shadow:0 20px 60px #07111d30}
+.legal-player video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#081323}
+.legal-video details{max-width:1080px;margin:0 auto;font-size:.9rem}
+.legal-video summary{cursor:pointer}
+@media(max-width:760px){.legal-title{display:block}.legal-title>p{margin-top:8px}}
+</style>

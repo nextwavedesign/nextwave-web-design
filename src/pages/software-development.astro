@@ -131,7 +131,7 @@ const schema = {
     <section class="light" id={p.id}>
       <div class="w">
         <div class="head">
-          <div><p class="kind">{STATUS[p.status].label}</p><h2>{p.name}: from messy laboratory data to a traceable report</h2></div>
+          <div><p class="kind">{STATUS[p.status].label}</p><h2>{p.id === 'biobridge-ai' ? p.name + ": from messy laboratory data to a traceable report" : p.name + ": " + p.tagline}</h2></div>
           <p class="lede">{p.solution}</p>
         </div>
         {p.demo && <LiveStage p={p} />}
@@ -140,12 +140,12 @@ const schema = {
           <DataFlow />
         </>}
         <div class="facts2">
-          <div><h3>Made for</h3><p>{p.industry}, including Organ-on-a-Chip and drug discovery teams.</p></div>
+          <div><h3>Made for</h3><p>{p.industry}{p.id === "biobridge-ai" ? ", including Organ-on-a-Chip and drug discovery teams." : "."}</p></div>
           <div><h3>What it does</h3><ul class="plain">{p.features.map((f) => <li>{f}</li>)}</ul></div>
           <div><h3>How it is built</h3><ul class="plain">{p.technical.map((f) => <li>{f}</li>)}</ul></div>
         </div>
-        <p class="fine" style="margin-top:2rem;max-width:80ch">Early build with synthetic data. Work is saved in your own browser only, with no accounts or shared storage. It has not been validated for regulated, GxP or clinical work, and makes no FDA, SOC 2, ISO or 21 CFR Part 11 claim.</p>
-        <div class="acts"><a class="b1" href="#project" data-like={p.id}>Request similar software</a><a class="b2" href={p.page}>Explore BioBridge AI</a> <a class="b2" href="/biotechnology-software-development/">Biotechnology software development</a></div>
+        <p class="fine" style="margin-top:2rem;max-width:80ch">{p.id === "biobridge-ai" ? "Early build with synthetic data. Work is saved in your own browser only, with no accounts or shared storage. It has not been validated for regulated, GxP or clinical work, and makes no FDA, SOC 2, ISO or 21 CFR Part 11 claim." : "Read-only desktop concept with fictional records. The separate Windows application is in development. No live software access, file upload, certification or tested operational savings are claimed."}</p>
+        <div class="acts"><a class="b1" href="#project" data-like={p.id}>Request similar software</a><a class="b2" href={p.page}>Explore {p.name}</a> {p.id === "biobridge-ai" && <a class="b2" href="/biotechnology-software-development/">Biotechnology software development</a>}</div>
       </div>
     </section>
   ))}

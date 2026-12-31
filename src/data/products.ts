@@ -46,6 +46,28 @@ export type Product = {
 
 const ALL: Product[] = [
   {
+    // NextWave Legal Intelligence update v1
+    id: 'legal-intelligence', name: 'NextWave Legal Intelligence', tagline: 'Legal operations, reimagined',
+    status: 'demo', featured: true, published: true, reviewed: '2026-12-30',
+    score: { technical: 8, business: 15, working: 4, visual: 12, commercial: 5, ux: 7, speed: 4, original: 4 },
+    categories: ['Industry-specific software', 'Data analytics', 'Business automation'],
+    industry: 'Elder abuse, personal injury, wrongful death and other document-intensive law firms',
+    problem: 'Law offices can lose time chasing records, tracking deadlines and searching through scattered documents.',
+    solution: 'NextWave Legal Intelligence is designed to connect those administrative workflows in a dedicated PC workspace, with source references and human review.',
+    features: ['Executive dashboard showing illustrative active matters and exception queues', 'Medical records request tracking with overdue and missing-record indicators', 'Source-linked evidence timelines with explicit verification status', 'Case workflow tracking and staff ownership', 'Intake follow-up and approval concepts', 'Operational reporting and baseline-versus-pilot measurement'],
+    technical: ['The public walkthrough uses preset fictional screens and a video', 'No data entry, file uploads, live AI processing, application downloads or logins in the public demo', 'The separate Windows desktop software is in development; capabilities require testing before production use'],
+    tags: ['HTML', 'JavaScript', 'MP4 product preview'],
+    shots: [
+      { src: '/images/software/legal-overview.png', alt: 'Fictional executive overview with matter progression, records and workflow exceptions' },
+      { src: '/images/software/legal-records.png', alt: 'Fictional medical records request tracker with outstanding requests and human-approved follow-up concepts' },
+      { src: '/images/software/legal-evidence.png', alt: 'Fictional evidence timeline beside a source document and verification status' },
+      { src: '/images/software/legal-reporting.png', alt: 'Illustrative reporting screen showing example baseline and pilot targets' },
+    ],
+    demo: { href: '/demos/legal-intelligence/', label: 'Explore Legal Intelligence demo', note: 'Read-only guided desktop concept with fictional data. No app access or document upload.' },
+    page: '/software-development/legal-intelligence/',
+  },
+
+  {
     id: 'ai-headquarters', name: 'NextWave AI Headquarters', tagline: 'Your intelligent digital workforce',
     status: 'working', featured: true, published: true, reviewed: '2026-12-28',
     score: { technical: 18, business: 16, working: 13, visual: 14, commercial: 8, ux: 8, speed: 4, original: 5 },
