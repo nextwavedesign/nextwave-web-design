@@ -55,7 +55,7 @@ const ALL: Product[] = [
     problem: 'Law offices can lose time chasing records, tracking deadlines and searching through scattered documents.',
     solution: 'NextWave Legal Intelligence is designed to connect those administrative workflows in a dedicated PC workspace, with source references and human review.',
     features: ['Executive dashboard showing illustrative active matters and exception queues', 'Medical records request tracking with overdue and missing-record indicators', 'Source-linked evidence timelines with explicit verification status', 'Case workflow tracking and staff ownership', 'Intake follow-up and approval concepts', 'Operational reporting and baseline-versus-pilot measurement'],
-    technical: ['The public walkthrough uses preset fictional screens and a video', 'No data entry, file uploads, live AI processing, application downloads or logins in the public demo', 'The separate Windows desktop software is in development; capabilities require testing before production use'],
+    technical: ['Interactive browser simulation with fictional records, sample status changes and a narrated two-minute video', 'No real client data, file uploads, live AI processing, application downloads or logins in the public demo', 'The separate Windows desktop software is in development; capabilities require testing before production use'],
     tags: ['HTML', 'JavaScript', 'MP4 product preview'],
     shots: [
       { src: '/images/software/legal-overview.png', alt: 'Fictional executive overview with matter progression, records and workflow exceptions' },
@@ -63,7 +63,7 @@ const ALL: Product[] = [
       { src: '/images/software/legal-evidence.png', alt: 'Fictional evidence timeline beside a source document and verification status' },
       { src: '/images/software/legal-reporting.png', alt: 'Illustrative reporting screen showing example baseline and pilot targets' },
     ],
-    demo: { href: '/demos/legal-intelligence/', label: 'Explore Legal Intelligence demo', note: 'Read-only guided desktop concept with fictional data. No app access or document upload.' },
+    demo: { href: '/demos/legal-intelligence/', label: 'Explore Legal Intelligence demo', note: 'Interactive sample workspace, with fictional data only. No real app access, document upload or data persistence.' },
     page: '/software-development/legal-intelligence/',
   },
 
